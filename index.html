@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ハート＆ソウル 攻略＆ポケモン図鑑</title>
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --bg-card: #fffdf9;
+      --bg-soft: #f2ece0;
+      --bg-nav: rgba(255, 253, 249, 0.94);
+      --text: #272b30;
+      --text-muted: #5d646d;
+      --border: #e4dbc8;
+      --gold: #c78d18;
+      --gold-soft: #fdf3d7;
+      --silver: #566a80;
+      --silver-soft: #e9eff5;
+      --teal: #2d8fa5;
+      --teal-soft: #e3f3f7;
+      --rose: #c9647a;
+      --rose-soft: #fbeaf0;
+      --green: #3a8c5c;
+      --green-soft: #e6f4ec;
+      --danger: #c04848;
+      --danger-soft: #fceaea;
+      --shadow: 0 6px 20px rgba(60, 48, 25, 0.07);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max-w: 1100px;
+    }
+
+    [data-theme="night"] {
+      --bg: #141922;
+      --bg-card: #1d2432;
+      --bg-soft: #252e40;
+      --bg-nav: rgba(20, 25, 34, 0.94);
+      --text: #edf1f7;
+      --text-muted: #a4b0c2;
+      --border: #313c52;
+      --gold: #f0bd4d;
+      --gold-soft: #3a311b;
+      --silver: #a7bed6;
+      --silver-soft: #283446;
+      --teal: #5bc2d9;
+      --teal-soft: #1b3642;
+      --rose: #e68aa0;
+      --rose-soft: #3d232d;
+      --green: #69c58d;
+      --green-soft: #1d3629;
+      --danger: #ef7676;
+      --danger-soft: #3e2225;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 52px;
+      background-image:
+        radial-gradient(rgba(199, 141, 24, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(86, 106, 128, 0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--gold-soft) 0%, var(--bg-card) 52%, var(--silver-soft) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px 14px;
+    }
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 3px; }
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: clamp(21px, 4vw, 29px);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+    .logo-heart { color: var(--gold); }
+    .logo-amp { color: var(--teal); }
+    .logo-soul { color: var(--silver); }
+
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-group {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .pill-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .pill-btn.active[data-player="me"] { background: var(--teal); color: #fff; }
+    .pill-btn.active[data-player="partner"] { background: var(--rose); color: #fff; }
+    .pill-btn.active#modeAtk, .pill-btn.active#modeDef { background: var(--teal); color: #fff; }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Sticky Tabs */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-tabs {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s;
+    }
+    .tab-btn:hover { background: var(--bg-soft); color: var(--text); }
+    .tab-btn.active {
+      background: var(--text);
+      color: var(--bg-card);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+    }
+
+    /* Main */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+    .panel { display: none; animation: fadeIn 0.2s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Status bar */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .status-bar.partner-mode { border-left-color: var(--rose); }
+    .status-text { font-size: 14px; font-weight: 800; }
+    .status-sub { font-size: 12.2px; color: var(--text-muted); }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 210px;
+      flex: 1;
+      max-width: 330px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+    .progress-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      min-width: 82px;
+      text-align: right;
+    }
+
+    /* Cards & Grids */
+    .grid { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 17px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .grid > .card { margin-bottom: 0; }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .card h3 { margin: 13px 0 6px; font-size: 14.5px; }
+    .card p { margin: 0 0 9px; font-size: 13.8px; }
+    .card p:last-child { margin-bottom: 0; }
+    .muted { color: var(--text-muted); font-size: 12.8px; }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.4px;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+    }
+    .callout-tip { background: var(--teal-soft); border-color: var(--teal); }
+    .callout-gold { background: var(--gold-soft); border-color: var(--gold); }
+    .callout-rose { background: var(--rose-soft); border-color: var(--rose); }
+
+    ul.clean-list { margin: 6px 0 0; padding-left: 18px; font-size: 13.6px; }
+    ul.clean-list li { margin-bottom: 6px; }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); }
+    .badge-silver { background: var(--silver-soft); color: var(--silver); border: 1px solid var(--silver); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose); }
+
+    .type-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 11.2px;
+      font-weight: 800;
+      color: #fff;
+      margin: 2px 3px 2px 0;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.26);
+      white-space: nowrap;
+    }
+
+    /* Tables */
+    .table-scroll { overflow-x: auto; }
+    table.info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.4px;
+      margin-top: 6px;
+    }
+    table.info-table th, table.info-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.info-table th {
+      color: var(--text-muted);
+      font-weight: 700;
+      background: var(--bg-soft);
+      white-space: nowrap;
+    }
+
+    /* Badge dots */
+    .badge-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .badge-dot {
+      width: 31px; height: 31px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .badge-dot.earned-johto {
+      background: var(--gold); border-color: var(--gold); color: #fff;
+      box-shadow: 0 2px 6px rgba(199,141,24,0.35);
+    }
+    .badge-dot.earned-kanto {
+      background: var(--silver); border-color: var(--silver); color: #fff;
+      box-shadow: 0 2px 6px rgba(86,106,128,0.35);
+    }
+
+    /* Checklist */
+    .check-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .check-item:hover { background: var(--bg-soft); }
+    .check-item.done {
+      background: var(--green-soft);
+      border-color: rgba(58,140,92,0.38);
+    }
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .check-item input[type="checkbox"] {
+      width: 19px; height: 19px; margin-top: 2px;
+      accent-color: var(--teal); cursor: pointer; flex: 0 0 auto;
+    }
+    .partner-mode .check-item input[type="checkbox"] { accent-color: var(--rose); }
+    .check-title { font-weight: 800; font-size: 14.3px; }
+    .check-desc { font-size: 12.8px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Controls & Search */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .search-input, .select-input {
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input { flex: 1; min-width: 210px; }
+    .search-input:focus, .select-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-soft);
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    /* Pokedex Cards */
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .poke-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .poke-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+    .poke-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .poke-no {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .poke-name {
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .fav-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+    .fav-btn.faved {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+    .poke-meta {
+      font-size: 12.2px;
+      color: var(--text-muted);
+    }
+    .poke-meta strong { color: var(--text); }
+
+    .stat-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 2px;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: 38px 28px 1fr;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .stat-lbl { color: var(--text-muted); font-weight: 700; }
+    .stat-val { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+    .stat-bar-bg {
+      height: 7px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .stat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .poke-locs {
+      background: var(--bg-soft);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 11.8px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .poke-locs-title {
+      font-weight: 800;
+      font-size: 11.4px;
+      color: var(--teal);
+      margin-bottom: 2px;
+    }
+    .loc-toggle {
+      border: 0;
+      background: transparent;
+      color: var(--teal);
+      font-family: inherit;
+      font-size: 11.4px;
+      font-weight: 800;
+      padding: 2px 0 0;
+      cursor: pointer;
+    }
+    .bst-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+      font-weight: 800;
+    }
+
+    /* Type Checker */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 7px;
+      margin: 12px 0;
+    }
+    .type-chip {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.28);
+    }
+    .type-chip.selected {
+      border-color: var(--text);
+      box-shadow: 0 0 0 2px var(--bg-card), 0 4px 10px rgba(0,0,0,0.2);
+      transform: scale(1.03);
+    }
+    .matchup-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      background: var(--bg-soft);
+      margin-top: 10px;
+    }
+    .matchup-row { margin-bottom: 10px; }
+    .matchup-row:last-child { margin-bottom: 0; }
+    .matchup-label { font-size: 12.5px; font-weight: 800; color: var(--text-muted); margin-bottom: 4px; }
+
+    /* Memo */
+    .kbd {
+      display: inline-block;
+      padding: 1px 7px;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+    }
+    textarea.memo-area {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .action-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .action-btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .action-btn.danger { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 10px auto 0;
+      padding: 0 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 14px 12px 10px; }
+      .card { padding: 13px; }
+      .progress-wrap { min-width: 100%; }
+      .dex-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <div class="brand-tag">ぼうけんメモ ＆ ポケモン図鑑</div>
+        <h1 class="brand-title">
+          ポケットモンスター <span class="logo-heart">ハート</span><span class="logo-amp">&amp;</span><span class="logo-soul">ソウル</span>
+        </h1>
+      </div>
+      <div class="hero-controls">
+        <button class="theme-btn" id="themeToggle" type="button">☀️ ひる</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap" aria-label="メニュー">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="beginner" type="button">🌱 はじめてガイド</button>
+      <button class="tab-btn" data-tab="home" type="button">🏠 便利ボタンまとめ</button>
+      <button class="tab-btn" data-tab="johto" type="button">🥇 ジョウト攻略</button>
+      <button class="tab-btn" data-tab="kanto" type="button">🥈 カントー＆クリア後</button>
+      <button class="tab-btn" data-tab="dex" type="button">📘 ポケモン図鑑</button>
+      <button class="tab-btn" data-tab="evo" type="button">✨ 進化＆伝説リスト</button>
+      <button class="tab-btn" data-tab="tools" type="button">🧮 タイプ相性＆メモ</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="status-bar" id="statusBar">
+      <div>
+        <div class="status-text" id="activePlayerLabel">進捗チェックリスト</div>
+        <div class="status-sub">チェック・おきにいり・メモはこのブラウザに自動保存されます</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressFill"></div>
+        </div>
+        <div class="progress-label" id="overallProgressLabel">0 / 0</div>
+      </div>
+    </div>
+
+    <!-- BEGINNER GUIDE (FOR HEART & SOUL) -->
+    <section class="panel active" id="panel-beginner">
+      <div class="card">
+        <h2>🌱 はじめてのポケモントレーナーへ（ハート＆ソウル版）</h2>
+        <p>ポケカやアニポケを知っているなら、もうバッチリ楽しめます！ここではゲーム本編ならではのコツだけを、ハート＆ソウルに合わせてギュッとまとめました。</p>
+      </div>
+
+      <div class="card">
+        <h2>① 最初の1匹の選び方（ジョウト御三家）</h2>
+        <p class="muted">見た目や「この子と旅したい！」で選んで全然OK。序盤の特徴だけ参考にどうぞ。</p>
+        <div class="grid grid-2">
+          <div class="callout callout-tip" style="margin:0;">
+            <strong>🌿 チコリータ（くさ）</strong><br />
+            ぼうぎょ・とくぼうが高いまもり型。序盤のひこう・むしジムは少し大変なので、<strong>メリープ（でんき）</strong>や<strong>イシツブテ（いわ）</strong>を一緒に育てると安定！
+          </div>
+          <div class="callout callout-gold" style="margin:0;">
+            <strong>🔥 ヒノアラシ（ほのお）</strong><br />
+            すばやさ・とくこうが高くて攻めやすい！序盤のむし・くさに強く、ストーリー全体を通してとても使いやすいエース候補。
+          </div>
+          <div class="callout callout-rose" style="margin:0;">
+            <strong>💧 ワニノコ（みず）</strong><br />
+            こうげきが高く、物理わざが得意。序盤から頼れて、水の上を進む「なみのり」も覚えられるので旅がとてもラク！
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h2>② バトルの基本コツ（ポケカとのちがい）</h2>
+          <ul class="clean-list">
+            <li><strong>タイプは全部で18種類</strong>：ポケカの「雷」「超」より細かく分かれています（例：じめん・いわ・どく・ゴースト・ひこう・こおり等）。</li>
+            <li><strong>タイプ一致は威力1.5倍！</strong>：みずタイプが「みず技」を使うと、いつもの1.5倍のダメージ！</li>
+            <li><strong>ぶつり vs とくしゅ</strong>：直接なぐる技は「こうげき」、ビームや炎をとばす技は「とくこう」が大事。図鑑の棒グラフが高い方を活かそう。</li>
+            <li><strong>すばやさが高い方が先攻</strong>：相手より先に動けると、ダメージを受ける前に倒せるのでとても有利！</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>③ 野生ポケモンの捕まえ方</h2>
+          <ul class="clean-list">
+            <li><strong>HPを赤ゲージまで減らす</strong>（倒さないように注意！）。</li>
+            <li><strong>「ねむり」や「まひ」にする</strong>と、グッと捕まりやすくなります。</li>
+            <li>戦闘中に <span class="kbd">START</span> を押すと、<strong>相手のHPが数字で見える</strong>ので調整がカンタン！</li>
+            <li>夜しか出ない子を探したいときは、<strong>せってい →「じかんたい」を「よる」</strong>にすればOK。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>④ 旅パーティ（6匹）のバランス例</h2>
+        <p class="muted">同じタイプが重ならないように組むと、どのジムリーダーにも勝ちやすいよ！</p>
+        <div class="table-scroll">
+          <table class="info-table">
+            <thead><tr><th>枠</th><th>おすすめタイプ</th><th>役割のイメージ</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1匹目</strong></td><td>ほのお／みず／くさ</td><td>選んだ御三家（旅のエース）</td></tr>
+              <tr><td><strong>2匹目</strong></td><td>でんき（例：メリープ）</td><td>みず・ひこう対策。まひで捕獲役にも◎</td></tr>
+              <tr><td><strong>3匹目</strong></td><td>ひこう（例：ポッポ・ホーホー）</td><td>くさ・むし・かくとうに強い</td></tr>
+              <tr><td><strong>4匹目</strong></td><td>じめん／いわ（例：イシツブテ・ウパー）</td><td>でんき無効（じめん）＆物理に硬い</td></tr>
+              <tr><td><strong>5匹目</strong></td><td>エスパー／ゴースト／フェアリー</td><td>かくとう・ドラゴン・どく対策</td></tr>
+              <tr><td><strong>6匹目</strong></td><td><strong>すきな推しポケモン！</strong></td><td>かわいい子・カッコいい子と自由に冒険♡</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⑤ 状態異常かんたん表（ポケカと似てるよ！）</h2>
+        <div class="table-scroll">
+          <table class="info-table">
+            <thead><tr><th>状態</th><th>なにが起きる？</th><th>なおし方</th></tr></thead>
+            <tbody>
+              <tr><td><strong>どく</strong></td><td>毎ターンダメージ</td><td>どくけし／ポケセン</td></tr>
+              <tr><td><strong>やけど</strong></td><td>毎ターンダメージ＋<strong>こうげき半減</strong></td><td>やけどなおし／ポケセン</td></tr>
+              <tr><td><strong>まひ</strong></td><td>たまに動けない＋<strong>すばやさ低下</strong></td><td>まひなおし／ポケセン</td></tr>
+              <tr><td><strong>ねむり</strong></td><td>数ターン動けない（捕獲しやすさ大！）</td><td>ねむけざまし／ポケセン</td></tr>
+              <tr><td><strong>こおり</strong></td><td>溶けるまで動けない</td><td>こおりなおし／ポケセン</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⑥ ハート＆ソウルだから安心なこと</h2>
+        <ul class="clean-list">
+          <li><strong>ひでんわざは覚えさせなくてOK</strong>：バッジとひでんマシンがあれば、手持ちのわざ枠をつぶさずに使えます。</li>
+          <li><strong>「まけたら → やりなおす」設定</strong>：バトルせっていから選ぶと、負けても戦う前の状態に戻ってすぐ再戦できます。</li>
+          <li><strong>コガネデパート5F</strong>で「せいかく」を無料で何度でも変更できます。</li>
+          <li><strong>技のまちがいも大丈夫</strong>：手持ちの「そのほか」→「わすれる／おもいだす」でいつでも調整できます。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- HOME (SHORTCUTS & GAME FEATURES) -->
+    <section class="panel" id="panel-home">
+      <div class="card">
+        <h2>⚡ ぼうけんがラクになるボタン</h2>
+        <div class="table-scroll">
+          <table class="info-table">
+            <tbody>
+              <tr><th><span class="kbd">L</span></th><td>手持ちのポケモンをすぐ開く</td></tr>
+              <tr><th><span class="kbd">R</span></th><td>バッグをすぐ開く</td></tr>
+              <tr><th><span class="kbd">START</span>（戦闘中）</th><td>相手のHPを数字で見られる（タイプも常時表示）</td></tr>
+              <tr><th><span class="kbd">START</span>（わざ画面）</th><td>忘れたわざ・進化前のわざを思い出せる</td></tr>
+              <tr><th>スタート → パソコン</th><td>どこでもボックス（ポケモンを入れ替えられる）</td></tr>
+              <tr><th>スタート → でるポケモン</th><td>いまいる場所の野生・つり・ずつき確認</td></tr>
+              <tr><th><span class="kbd">R</span>（ポケギアマップ）</th><td>選んだ町へ <strong>そらをとぶ</strong></td></tr>
+              <tr><th><span class="kbd">A</span>（ポケギアマップ）</th><td>きょうできること＆出現ポケモン一覧</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>✨ このゲームだけのやさしい機能</h2>
+        <ul class="clean-list">
+          <li><strong>昼と夜を自由に切り替え</strong>：「せってい → じかんたい」で、現実の時間に関係なく「あさ・ひる・よる」を選べるので、夜にしか出ないポケモンもすぐ探せます。</li>
+          <li><strong>負けたらやりなおせる</strong>：「バトルせってい → まけたら」を「やりなおす」にすると、ポケモンセンターに戻されず戦う前の状態からすぐ再戦できます。</li>
+          <li><strong>わざマシンの回数無限＆つり100%ヒット</strong>：わざマシン全92個は何度でも使えて、つりざおはいつでも必ずかかります。</li>
+          <li><strong>タマゴの歩数が半分</strong>：「あと やく ○ほ」が画面に出て、見つかったらそだてやのじいさんが電話で教えてくれます。</li>
+          <li><strong>きのみの木は枯れない</strong>：実がなったら取るまでずっと残ります。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- JOHTO -->
+    <section class="panel" id="panel-johto">
+      <div class="card">
+        <h2>🥇 ジョウト地方 攻略チャート（バッジ1〜8個目）</h2>
+        <p class="muted"><strong>4個目（エンジュ）のあとの5〜7個目は好きな順番</strong>で回れます！</p>
+        <div class="check-list" id="johtoChecklist"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔀 5〜7個目のジムは好きな順番でOK！</h2>
+        <div class="callout callout-tip">
+          エンジュのジム（4個目）をクリアすると、<strong>タンバ（シジマ）・アサギ（ミカン）・チョウジ（ヤナギ）</strong>のどこから行っても大丈夫です。相手の強さは<strong>今持っているバッジの数</strong>に合わせて変わります。
+        </div>
+        <ul class="clean-list">
+          <li><strong>タンバシティ（シジマ）</strong>：アサギシティの西の海を「なみのり」で渡った先。くすりやで<strong>「ひでんのくすり」</strong>をもらおう。</li>
+          <li><strong>アサギシティ（ミカン）</strong>：最初はアサギのとうだいの上にいてジムにいません。タンバの「ひでんのくすり」を届けるとジムに戻ります。</li>
+          <li><strong>チョウジタウン（ヤナギ）</strong>：エンジュ東の42ばんどうろ（スリバチやま経由）。いつでも挑戦OK。</li>
+          <li><strong>7個目を取ったあと</strong>：ウツギはかせから電話がかかり、<strong>コガネシティのラジオ塔占拠イベント</strong>が発生！終わると8個目のフスベジムに入れます。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>🛍️ ジョウトのお役立ちスポット</h2>
+        <div class="grid grid-2">
+          <div class="callout callout-gold" style="margin:0;">
+            <strong>コガネデパート 5F（せいかく変更）</strong><br />
+            ポケモンの「せいかく」を<strong>何度でもタダ</strong>で変えてもらえます！
+          </div>
+          <div class="callout callout-tip" style="margin:0;">
+            <strong>ヒワダタウン（ガンテツ）</strong><br />
+            きのみを渡すと、特別なモンスターボールを作ってくれます。
+          </div>
+          <div class="callout callout-gold" style="margin:0;">
+            <strong>そだてや（34ばんどうろ）</strong><br />
+            預けているポケモンの今のレベルを教えてくれる＆タマゴ発見で電話が来る！
+          </div>
+          <div class="callout callout-tip" style="margin:0;">
+            <strong>しぜんこうえん（むしとりたいかい）</strong><br />
+            <strong>毎日開催！</strong> 捕まえたむしポケモンは全部パソコンへ送られ、一番立派な子で審査されます。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KANTO -->
+    <section class="panel" id="panel-kanto">
+      <div class="card">
+        <h2>🥈 カントー地方 ＆ クリア後（バッジ9〜16個目）</h2>
+        <p class="muted">殿堂入りのあと、カントーの8つのジムとたくさんの追加イベントが待っています。</p>
+        <div class="check-list" id="kantoChecklist"></div>
+      </div>
+
+      <div class="card">
+        <h2>🏝️ 特別な島へ行けるチケット（アサギの港から）</h2>
+        <div class="table-scroll">
+          <table class="info-table">
+            <thead>
+              <tr><th>行き先</th><th>チケット</th><th>入手場所</th><th>出会えるポケモン</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>みなみのことう</strong></td>
+                <td>むげんのチケット</td>
+                <td>殿堂入り後、セキチクシティ・サファリゾーン入口の<strong>ダイゴ</strong></td>
+                <td>ラティアス／ラティオス<br /><span class="muted">（1匹はカントー徘徊）</span></td>
+              </tr>
+              <tr>
+                <td><strong>たんじょうのしま</strong></td>
+                <td>オーロラチケット</td>
+                <td>殿堂入り後、アサギシティの女の人</td>
+                <td>デオキシス</td>
+              </tr>
+              <tr>
+                <td><strong>さいはてのことう</strong></td>
+                <td>ふるびたかいず</td>
+                <td>クチバシティに落ちている</td>
+                <td>ミュウ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>✨ クリア後のお楽しみ</h2>
+        <ul class="clean-list">
+          <li><strong>ジムリーダー16人と再戦</strong>＆カントーのトレーナー再戦・交換イベント。</li>
+          <li><strong>ホウエン地方のポケモン</strong>：カントーの道路で5%出現（ラジオ「ホウエンの しらべ」で出やすくなる）。</li>
+          <li><strong>トキワのもり</strong>：ギザみみピチューのイベント。</li>
+          <li><strong>ワカバタウンの自室</strong>：ぬいぐるみで模様替え。</li>
+          <li><strong>アローラの島など</strong>：アローラ・ヒスイ・パルデアのすがたが出現！</li>
+          <li><strong>バトルフロンティア＆バトルテント</strong>：やり込みバトル施設。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- POKEDEX (FROM REAL ROM) -->
+    <section class="panel" id="panel-dex">
+      <div class="card">
+        <h2>📘 ポケモン図鑑（ゲーム実データ収録）</h2>
+        <p class="muted">種族値・タイプ・とくせい・進化先・<strong>野生のでる場所（昼夜・なみのり・つり・いわくだき）</strong>を収録！場所名での検索もできるよ。</p>
+        <div class="controls-row">
+          <input type="text" class="search-input" id="dexSearch" placeholder="なまえ・とくせい・場所名で検索（例：ピカチュウ、29ばんどうろ、夜、釣）" />
+          <select class="select-input" id="dexTypeFilter" aria-label="タイプ絞り込み">
+            <option value="">すべてのタイプ</option>
+          </select>
+          <select class="select-input" id="dexSort" aria-label="並び替え">
+            <option value="id">図鑑順</option>
+            <option value="bst">合計つよさ順</option>
+            <option value="hp">HP順</option>
+            <option value="atk">こうげき順</option>
+            <option value="def">ぼうぎょ順</option>
+            <option value="spa">とくこう順</option>
+            <option value="spd">とくぼう順</option>
+            <option value="spe">すばやさ順</option>
+          </select>
+        </div>
+        <div class="controls-row">
+          <button class="filter-btn active" data-gen="all" type="button">すべて</button>
+          <button class="filter-btn" data-gen="1" type="button">カントー</button>
+          <button class="filter-btn" data-gen="2" type="button">ジョウト</button>
+          <button class="filter-btn" data-gen="3" type="button">ホウエン</button>
+          <button class="filter-btn" data-gen="4" type="button">追加進化・伝説</button>
+          <button class="filter-btn" data-gen="fav" type="button">♡ おきにいり</button>
+          <span class="muted" id="dexCount" style="margin-left:auto;"></span>
+        </div>
+        <div class="muted" style="font-size:11.8px; margin:-4px 0 8px;">📍 記号の見かた：<strong>昼</strong>＝ひる　<strong>夜</strong>＝よる　<strong>波</strong>＝なみのり　<strong>釣</strong>＝つり　<strong>岩</strong>＝いわくだき</div>
+        <div class="dex-grid" id="dexGrid"></div>
+        <div class="btn-row" style="justify-content:center; margin-top:14px;">
+          <button class="action-btn" id="dexMoreBtn" type="button" style="display:none;">もっと見る</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVO & RARE -->
+    <section class="panel" id="panel-evo">
+      <div class="card">
+        <h2>✨ 進化＆レアポケモンの入手ガイド</h2>
+        <p class="muted">このゲームでは<strong>通信交換なしで全482匹がゲーム内だけで揃います！</strong></p>
+        <div class="controls-row">
+          <input type="text" class="search-input" id="evoSearch" placeholder="検索（例：ゲンガー、メタルコート、ミロカロス、ガラル）" />
+        </div>
+        <div class="controls-row">
+          <button class="filter-btn active" data-ecat="all" type="button">すべて</button>
+          <button class="filter-btn" data-ecat="level" type="button">レベル進化（旧通信）</button>
+          <button class="filter-btn" data-ecat="item" type="button">どうぐ使用進化</button>
+          <button class="filter-btn" data-ecat="regional" type="button">リージョンフォーム</button>
+          <button class="filter-btn" data-ecat="special" type="button">特殊入手</button>
+        </div>
+        <div class="table-scroll">
+          <table class="info-table">
+            <thead><tr><th>種類</th><th>ポケモン／どうぐ</th><th>進化・入手方法</th></tr></thead>
+            <tbody id="evoTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🌟 伝説・幻チェックリスト</h2>
+        <p class="muted">万が一倒してしまっても、<strong>殿堂入りするたびにまた出てきます</strong>（捕まえた後は出ません）。</p>
+        <div class="check-list" id="legendChecklist"></div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="panel" id="panel-tools">
+      <div class="card">
+        <h2>🧮 タイプ相性チェッカー</h2>
+        <div class="pill-group" role="group" aria-label="相性モード">
+          <button class="pill-btn active" id="modeAtk" type="button">こうげき（せめ）</button>
+          <button class="pill-btn" id="modeDef" type="button">ぼうぎょ（うけ）</button>
+        </div>
+        <p class="muted" style="margin-top:8px;">タイプをタップすると「ばつぐん／いまひとつ／こうかなし」が出ます。</p>
+        <div class="type-grid" id="typeGrid"></div>
+        <div class="matchup-box" id="matchupBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>📝 メモ帳</h2>
+        <p class="muted">手持ちにしたい子や、次に行く場所などを自由にメモできます。</p>
+        <textarea class="memo-area" id="playerMemo" placeholder="例：手持ちに入れたい子／次はタンバジムに行く！／色ちがい狙い…"></textarea>
+        <div class="btn-row">
+          <button class="action-btn primary" id="exportBtn" type="button">📋 進捗＆メモをコピー（共有用）</button>
+          <button class="action-btn" id="importBtn" type="button">📥 コピーしたデータを読み込む</button>
+          <button class="action-btn danger" id="resetPlayerBtn" type="button">🗑️ この人の記録をリセット</button>
+        </div>
+        <p class="muted" id="toolMsg" style="margin-top:8px; min-height:20px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ハート＆ソウル 攻略＆ポケモン図鑑
+  </footer>
+
+  <script>
+    (() => {
+      const DEX_DATA = [{"id":1,"g":1,"n":"フシギダネ","t":["grass","poison"],"s":[45,49,49,65,65,45],"ab":["しんりょく","ようりょくそ"],"e":["フシギソウ(Lv16)"],"w":["26ばんどうろ(昼夜Lv5)"]},{"id":2,"g":1,"n":"フシギソウ","t":["grass","poison"],"s":[60,62,63,80,80,60],"ab":["しんりょく","ようりょくそ"],"e":["フシギバナ(Lv32)"],"w":[]},{"id":3,"g":1,"n":"フシギバナ","t":["grass","poison"],"s":[80,82,83,100,100,80],"ab":["しんりょく","ようりょくそ"],"e":[],"w":["シロガネやま(昼夜Lv52-54)"]},{"id":4,"g":1,"n":"ヒトカゲ","t":["fire"],"s":[39,52,43,60,50,65],"ab":["もうか","サンパワー"],"e":["リザード(Lv16)"],"w":["26ばんどうろ(昼Lv5)"]},{"id":5,"g":1,"n":"リザード","t":["fire"],"s":[58,64,58,80,65,80],"ab":["もうか","サンパワー"],"e":["リザードン(Lv36)"],"w":[]},{"id":6,"g":1,"n":"リザードン","t":["fire","flying"],"s":[78,84,78,109,85,100],"ab":["もうか","サンパワー"],"e":[],"w":["シロガネやま(昼Lv50)"]},{"id":7,"g":1,"n":"ゼニガメ","t":["water"],"s":[44,48,65,50,64,43],"ab":["げきりゅう","あめうけざら"],"e":["カメール(Lv16)"],"w":["26ばんどうろ(夜Lv5)"]},{"id":8,"g":1,"n":"カメール","t":["water"],"s":[59,63,80,65,80,58],"ab":["げきりゅう","あめうけざら"],"e":["カメックス(Lv36)"],"w":[]},{"id":9,"g":1,"n":"カメックス","t":["water"],"s":[79,83,100,85,105,78],"ab":["げきりゅう","あめうけざら"],"e":[],"w":["シロガネやま(夜Lv50)"]},{"id":10,"g":1,"n":"キャタピー","t":["bug"],"s":[45,30,35,20,20,45],"ab":["りんぷん","にげあし"],"e":["トランセル(Lv7)"],"w":["30ばんどうろ(昼Lv3-4)","31ばんどうろ(昼Lv5)","ウバメのもり(昼Lv8)","しぜんこうえん(昼Lv10-14)","24ばんどうろ(昼Lv48)","25ばんどうろ(昼Lv41-43)","2ばんどうろ(昼Lv43-45)","トキワのもり(昼Lv45)"]},{"id":11,"g":1,"n":"トランセル","t":["bug"],"s":[50,20,55,25,25,30],"ab":["だっぴ"],"e":["バタフリー(Lv10)"],"w":["ウバメのもり(昼Lv12-13)","24ばんどうろ(昼Lv43-45)","25ばんどうろ(昼Lv43-45)","トキワのもり(昼Lv45)","しぜんこうえん(昼Lv12-15)"]},{"id":12,"g":1,"n":"バタフリー","t":["bug","flying"],"s":[60,45,50,90,80,70],"ab":["ふくがん","いろめがね"],"e":[],"w":["ウバメのもり(岩Lv10)","24ばんどうろ(昼Lv45-47)","25ばんどうろ(昼Lv45-47)","2ばんどうろ(昼Lv47-49)","トキワのもり(昼Lv45)","しぜんこうえん(昼Lv16)","アーカラのもり(昼Lv43-45)"]},{"id":13,"g":1,"n":"ビードル","t":["bug","poison"],"s":[40,35,30,20,20,50],"ab":["りんぷん","にげあし"],"e":["コクーン(Lv7)"],"w":["30ばんどうろ(昼Lv3-4)","31ばんどうろ(昼Lv4)","ウバメのもり(昼Lv8)","しぜんこうえん(昼Lv10-15)","トキワのもり(昼Lv45-46)"]},{"id":14,"g":1,"n":"コクーン","t":["bug","poison"],"s":[45,25,50,25,25,35],"ab":["だっぴ"],"e":["スピアー(Lv10)"],"w":["ウバメのもり(昼Lv9)","トキワのもり(昼Lv45-46)","しぜんこうえん(昼Lv17)"]},{"id":15,"g":1,"n":"スピアー","t":["bug","poison"],"s":[65,90,40,45,80,75],"ab":["むしのしらせ","スナイパー"],"e":[],"w":["ウバメのもり(岩Lv10)","トキワのもり(昼Lv45)","しぜんこうえん(昼Lv15)","アーカラのもり(昼Lv43-45)"]},{"id":16,"g":1,"n":"ポッポ","t":["normal","flying"],"s":[40,45,40,35,35,56],"ab":["するどいめ","ちどりあし","はとむね"],"e":["ピジョン(Lv18)"],"w":["29ばんどうろ(昼Lv2-3)","30ばんどうろ(昼Lv3-4)","36ばんどうろ(昼Lv5-6)","32ばんどうろ(昼Lv7)","35ばんどうろ(昼Lv15)","37ばんどうろ(昼Lv16-18)","5ばんどうろ(昼Lv44-46)","25ばんどうろ(昼Lv41-43)","1ばんどうろ(昼Lv42-46)","2ばんどうろ(昼Lv43-47)","メレメレじま(昼Lv43-45)"]},{"id":17,"g":1,"n":"ピジョン","t":["normal","flying"],"s":[63,60,55,50,50,71],"ab":["するどいめ","ちどりあし","はとむね"],"e":["ピジョット(Lv36)"],"w":["37ばんどうろ(昼Lv18)","うずまきじま(昼Lv25)","44ばんどうろ(昼Lv34)","5ばんどうろ(昼Lv46-48)","8ばんどうろ(昼Lv41-43)","11ばんどうろ(昼Lv47-49)","12ばんどうろ(昼Lv47-49)","13ばんどうろ(昼Lv47-49)","14ばんどうろ(昼Lv41-43)","15ばんどうろ(昼Lv47-49)","25ばんどうろ(昼Lv43-45)","2ばんどうろ(昼Lv47-49)","サファリゲート(昼Lv19-26)"]},{"id":18,"g":1,"n":"ピジョット","t":["normal","flying"],"s":[83,80,75,70,70,101],"ab":["するどいめ","ちどりあし","はとむね"],"e":[],"w":[]},{"id":19,"g":1,"n":"コラッタ","t":["normal"],"s":[30,56,35,25,35,72],"ab":["にげあし","こんじょう","はりきり"],"e":["ラッタ(Lv20)"],"w":["29ばんどうろ(昼夜Lv2-3)","46ばんどうろ(昼夜Lv2-3)","マダツボミのとう(昼夜Lv3-6)","36ばんどうろ(昼夜Lv4-5)","33ばんどうろ(昼夜Lv8)","やけたとう(昼Lv13)","トージョウのたき(昼夜Lv30)","4ばんどうろ(昼夜Lv45-47)","6ばんどうろ(昼Lv44-46)","7ばんどうろ(昼Lv48-50)","9ばんどうろ(昼夜Lv46-48)","11ばんどうろ(昼Lv45-49)","18ばんどうろ(昼夜Lv43-45)","1ばんどうろ(昼夜Lv42-45)","3ばんどうろ(昼夜Lv45-47)","21ばんどうろ(昼夜Lv47-49)","22ばんどうろ(昼夜Lv43-49)","キキョウシティ(岩Lv10)","スズのとう(昼Lv35-45)"]},{"id":20,"g":1,"n":"ラッタ","t":["normal"],"s":[55,81,60,50,70,97],"ab":["にげあし","こんじょう","はりきり"],"e":[],"w":["つながりのどうくつ(昼Lv21)","やけたとう(昼夜Lv15)","38ばんどうろ(昼夜Lv19-20)","39ばんどうろ(昼夜Lv21)","47ばんどうろ(昼Lv40)","42ばんどうろ(昼夜Lv21-22)","スリバチやま(昼夜Lv30)","43ばんどうろ(昼夜Lv22)","トージョウのたき(昼夜Lv30)","4ばんどうろ(昼夜Lv41-45)","6ばんどうろ(昼夜Lv46-48)","7ばんどうろ(昼Lv40-42)","9ばんどうろ(昼夜Lv46-48)","10ばんどうろ(昼夜Lv48-50)","11ばんどうろ(昼夜Lv44-49)","18ばんどうろ(昼夜Lv43-48)","1ばんどうろ(夜Lv46-48)","3ばんどうろ(昼夜Lv41-43)","21ばんどうろ(昼夜Lv42-44)","スズのとう(昼Lv35-45)"]},{"id":21,"g":1,"n":"オニスズメ","t":["normal","flying"],"s":[40,60,30,31,31,70],"ab":["するどいめ","スナイパー"],"e":["オニドリル(Lv20)"],"w":["46ばんどうろ(昼Lv2)","33ばんどうろ(昼Lv8-9)","4ばんどうろ(昼Lv45-47)","7ばんどうろ(昼Lv48-50)","9ばんどうろ(昼Lv46-48)","10ばんどうろ(昼Lv48-50)","3ばんどうろ(昼Lv45-47)","22ばんどうろ(昼Lv43-49)"]},{"id":22,"g":1,"n":"オニドリル","t":["normal","flying"],"s":[65,90,65,61,61,100],"ab":["するどいめ","スナイパー"],"e":[],"w":["47ばんどうろ(昼Lv33-40)","48ばんどうろ(昼Lv22-23)","42ばんどうろ(昼Lv20-22)","9ばんどうろ(昼Lv46-48)","10ばんどうろ(昼Lv45)","16ばんどうろ(昼Lv40-44)","17ばんどうろ(昼Lv43-49)","18ばんどうろ(昼Lv40-44)","スズのとう(昼Lv35-45)","サファリゲート(昼Lv19-26)"]},{"id":23,"g":1,"n":"アーボ","t":["poison"],"s":[35,60,44,40,54,55],"ab":["いかく","だっぴ","きんちょうかん"],"e":["アーボック(Lv22)"],"w":["32ばんどうろ(昼Lv6, 岩Lv10)","33ばんどうろ(昼夜Lv8-9, 岩Lv10)","42ばんどうろ(昼Lv20)","27ばんどうろ(岩Lv10)","4ばんどうろ(昼Lv48-50)"]},{"id":24,"g":1,"n":"アーボック","t":["poison"],"s":[60,95,69,65,79,80],"ab":["いかく","だっぴ","きんちょうかん"],"e":[],"w":["42ばんどうろ(昼Lv22)","27ばんどうろ(昼夜Lv38)","26ばんどうろ(昼夜Lv38)","4ばんどうろ(昼Lv41-43)","3ばんどうろ(昼Lv41-43)","28ばんどうろ(昼Lv42)"]},{"id":25,"g":1,"n":"ピカチュウ","t":["electric"],"s":[35,55,40,50,50,90],"ab":["せいでんき","ひらいしん"],"e":["ライチュウ(どうぐ)"],"w":["トキワのもり(昼Lv45)","アーカラのもり(昼Lv43-45)"]},{"id":26,"g":1,"n":"ライチュウ","t":["electric"],"s":[60,90,55,90,80,110],"ab":["せいでんき","ひらいしん"],"e":[],"w":[]},{"id":27,"g":1,"n":"サンド","t":["ground"],"s":[50,75,85,20,30,40],"ab":["すながくれ","すなかき"],"e":["サンドパン(Lv22)"],"w":["つながりのどうくつ(昼Lv8)","4ばんどうろ(昼Lv41-47)","3ばんどうろ(昼Lv41-47)","おつきみやま(昼Lv48-50)","サファリゲート(昼Lv19-26)"]},{"id":28,"g":1,"n":"サンドパン","t":["ground"],"s":[75,100,110,45,55,65],"ab":["すながくれ","すなかき"],"e":[],"w":["チャンピオンロード(昼Lv45)","サファリゲート(昼Lv19-26)"]},{"id":29,"g":1,"n":"ニドラン♀","t":["poison"],"s":[55,47,52,40,40,41],"ab":["どくのトゲ","とうそうしん","はりきり"],"e":["ニドリーナ(Lv16)"],"w":["しぜんこうえん(昼Lv14-15)"]},{"id":30,"g":1,"n":"ニドリーナ","t":["poison"],"s":[70,62,67,55,55,56],"ab":["どくのトゲ","とうそうしん","はりきり"],"e":["ニドクイン(どうぐ)"],"w":["12ばんどうろ(昼Lv45-47)","13ばんどうろ(昼Lv45-47)","14ばんどうろ(昼Lv48-50)","15ばんどうろ(昼Lv45-47)"]},{"id":31,"g":1,"n":"ニドクイン","t":["poison","ground"],"s":[90,92,87,75,85,76],"ab":["どくのトゲ","とうそうしん","ちからずく"],"e":[],"w":[]},{"id":32,"g":1,"n":"ニドラン♂","t":["poison"],"s":[46,57,40,40,40,50],"ab":["どくのトゲ","とうそうしん","はりきり"],"e":["ニドリーノ(Lv16)"],"w":["しぜんこうえん(昼Lv14-15)"]},{"id":33,"g":1,"n":"ニドリーノ","t":["poison"],"s":[61,72,57,55,55,65],"ab":["どくのトゲ","とうそうしん","はりきり"],"e":["ニドキング(どうぐ)"],"w":["12ばんどうろ(昼Lv45-47)","13ばんどうろ(昼Lv45-47)","14ばんどうろ(昼Lv48-50)","15ばんどうろ(昼Lv45-47)"]},{"id":34,"g":1,"n":"ニドキング","t":["poison","ground"],"s":[81,102,77,85,75,85],"ab":["どくのトゲ","とうそうしん","ちからずく"],"e":[],"w":[]},{"id":35,"g":1,"n":"ピッピ","t":["fairy"],"s":[70,45,48,60,65,35],"ab":["メロメロボディ","マジックガード","フレンドガード"],"e":["ピクシー(どうぐ)"],"w":["4ばんどうろ(夜Lv46-48)","3ばんどうろ(夜Lv46-48)","おつきみやま(昼夜Lv48-50)"]},{"id":36,"g":1,"n":"ピクシー","t":["fairy"],"s":[95,70,73,95,90,60],"ab":["メロメロボディ","マジックガード","てんねん"],"e":[],"w":[]},{"id":37,"g":1,"n":"ロコン","t":["fire"],"s":[38,41,40,50,65,65],"ab":["もらいび","ひでり"],"e":["キュウコン(どうぐ)"],"w":["37ばんどうろ(昼夜Lv15-18)","48ばんどうろ(昼Lv22-26)","8ばんどうろ(昼Lv47-49)"]},{"id":38,"g":1,"n":"キュウコン","t":["fire"],"s":[73,76,75,81,100,100],"ab":["もらいび","ひでり"],"e":[],"w":[]},{"id":39,"g":1,"n":"プリン","t":["normal","fairy"],"s":[115,45,20,45,25,20],"ab":["メロメロボディ","かちき","フレンドガード"],"e":["プクリン(どうぐ)"],"w":["34ばんどうろ(昼夜Lv14)","5ばんどうろ(昼夜Lv45-47)","6ばんどうろ(夜Lv46-48)","7ばんどうろ(昼夜Lv40-50)","8ばんどうろ(昼夜Lv47-49)","3ばんどうろ(昼Lv41-50)"]},{"id":40,"g":1,"n":"プクリン","t":["normal","fairy"],"s":[140,70,45,85,50,45],"ab":["メロメロボディ","かちき","おみとおし"],"e":[],"w":[]},{"id":41,"g":1,"n":"ズバット","t":["poison","flying"],"s":[40,45,35,30,40,55],"ab":["せいしんりょく","すりぬけ"],"e":["ゴルバット(Lv22)"],"w":["30ばんどうろ(夜Lv3)","31ばんどうろ(夜Lv4)","くらやみのほらあな(昼夜Lv2-33)","32ばんどうろ(夜Lv7)","つながりのどうくつ(昼Lv8-9)","33ばんどうろ(夜Lv8-9)","ヤドンのいど(昼Lv5-23)","やけたとう(昼夜Lv14-18)","42ばんどうろ(夜Lv20)","スリバチやま(昼夜Lv20)","こおりのぬけみち(昼夜Lv22)","トージョウのたき(昼夜Lv30)","4ばんどうろ(夜Lv46-48)","9ばんどうろ(夜Lv46-48)","10ばんどうろ(夜Lv48-50)","イワヤマトンネル(昼夜Lv42-45)","3ばんどうろ(夜Lv46-48)","おつきみやま(昼夜Lv46-48)","セキチクシティ(昼Lv48)"]},{"id":42,"g":1,"n":"ゴルバット","t":["poison","flying"],"s":[75,80,70,65,75,90],"ab":["せいしんりょく","すりぬけ"],"e":["クロバット"],"w":["つながりのどうくつ(昼Lv25)","ヤドンのいど(昼Lv23)","うずまきじま(昼夜Lv25-29)","がけのどうくつ(昼Lv23-25)","42ばんどうろ(夜Lv22)","スリバチやま(昼夜Lv22-30)","こおりのぬけみち(昼夜Lv22-35)","くらやみのほらあな(昼夜Lv33)","シロガネやま(昼夜Lv62-68)","トージョウのたき(昼夜Lv30)","チャンピオンロード(昼Lv44)","イワヤマトンネル(夜Lv45)","28ばんどうろ(夜Lv40-42)","ハナダのどうくつ(昼Lv49-61)","ポニのどうくつ(昼Lv43-45, 波Lv43-45)","ゆきのどうくつ(昼Lv50-60)"]},{"id":43,"g":1,"n":"ナゾノクサ","t":["grass","poison"],"s":[45,50,55,75,65,30],"ab":["ようりょくそ","にげあし"],"e":["クサイハナ(Lv21)"],"w":["ウバメのもり(昼夜Lv12-13)","24ばんどうろ(夜Lv41-45)","25ばんどうろ(夜Lv41-43)","トキワのもり(昼Lv45)"]},{"id":44,"g":1,"n":"クサイハナ","t":["grass","poison"],"s":[60,65,70,85,75,40],"ab":["ようりょくそ","あくしゅう"],"e":["ラフレシア(どうぐ)","キレイハナ(どうぐ)"],"w":["47ばんどうろ(昼Lv33-40)","48ばんどうろ(昼Lv22-26)","24ばんどうろ(夜Lv45-47)"]},{"id":45,"g":1,"n":"ラフレシア","t":["grass","poison"],"s":[75,80,85,110,90,50],"ab":["ようりょくそ","ほうし"],"e":[],"w":[]},{"id":46,"g":1,"n":"パラス","t":["bug","grass"],"s":[35,70,55,45,55,25],"ab":["ほうし","かんそうはだ","しめりけ"],"e":["パラセクト(Lv24)"],"w":["ウバメのもり(昼夜Lv12-13)","おつきみやま(昼夜Lv43-45)","トキワのもり(昼Lv45-46)","しぜんこうえん(昼Lv12-17)","サファリゲート(昼Lv19-26)"]},{"id":47,"g":1,"n":"パラセクト","t":["bug","grass"],"s":[60,95,80,60,80,30],"ab":["ほうし","かんそうはだ","しめりけ"],"e":[],"w":["シロガネやま(昼夜Lv62-68)","ハナダのどうくつ(昼Lv49-64)","アーカラのもり(昼Lv43-45)"]},{"id":48,"g":1,"n":"コンパン","t":["bug","poison"],"s":[60,55,50,40,55,45],"ab":["ふくがん","いろめがね","にげあし"],"e":["モルフォン(Lv31)"],"w":["ウバメのもり(夜Lv12)","しぜんこうえん(昼夜Lv14)","43ばんどうろ(夜Lv21, 岩Lv20)","いかりのみずうみ(岩Lv20)","9ばんどうろ(夜Lv46-48)","10ばんどうろ(夜Lv48-50)","12ばんどうろ(夜Lv45-47)","13ばんどうろ(夜Lv45-47)","14ばんどうろ(夜Lv48-50)","15ばんどうろ(夜Lv45-47)","24ばんどうろ(夜Lv41-45)","25ばんどうろ(夜Lv41-43)"]},{"id":49,"g":1,"n":"モルフォン","t":["bug","poison"],"s":[70,65,60,90,75,90],"ab":["りんぷん","いろめがね","ミラクルスキン"],"e":[],"w":["43ばんどうろ(夜Lv23)","9ばんどうろ(夜Lv46-48)","10ばんどうろ(夜Lv45)","12ばんどうろ(夜Lv47-49)","13ばんどうろ(夜Lv47-49)","14ばんどうろ(夜Lv41-43)","15ばんどうろ(夜Lv47-49)"]},{"id":50,"g":1,"n":"ディグダ","t":["ground"],"s":[10,55,25,35,45,95],"ab":["すながくれ","ありじごく","すなのちから"],"e":["ダグトリオ(Lv26)"],"w":["ディグダのあな(昼夜Lv42-49)"]},{"id":51,"g":1,"n":"ダグトリオ","t":["ground"],"s":[35,100,50,50,70,120],"ab":["すながくれ","ありじごく","すなのちから"],"e":[],"w":["ディグダのあな(昼夜Lv45-49)"]},{"id":52,"g":1,"n":"ニャース","t":["normal"],"s":[40,45,35,40,40,90],"ab":["ものひろい","テクニシャン","きんちょうかん"],"e":["ペルシアン(Lv28)"],"w":["38ばんどうろ(昼夜Lv19-21)","39ばんどうろ(夜Lv18-21)","5ばんどうろ(昼夜Lv44-48)","6ばんどうろ(夜Lv44-46)","7ばんどうろ(夜Lv48-50)","8ばんどうろ(夜Lv48-50)","11ばんどうろ(夜Lv44-46)"]},{"id":53,"g":1,"n":"ペルシアン","t":["normal"],"s":[65,70,60,65,65,115],"ab":["じゅうなん","テクニシャン","きんちょうかん"],"e":[],"w":["7ばんどうろ(夜Lv40-42)"]},{"id":54,"g":1,"n":"コダック","t":["water"],"s":[50,52,48,65,50,55],"ab":["しめりけ","ノーてんき","すいすい"],"e":["ゴルダック(Lv33)"],"w":["ウバメのもり(夜Lv13, 波Lv10-19)","35ばんどうろ(夜Lv15, 波Lv15-24)","しぜんこうえん(夜Lv13)","6ばんどうろ(夜Lv46-48, 波Lv45-47)","ハナダのどうくつ(波Lv50-58, 釣Lv43-50)","サファリゲート(昼Lv19-26)","ポニじま(波Lv43-45)"]},{"id":55,"g":1,"n":"ゴルダック","t":["water"],"s":[80,82,78,95,80,85],"ab":["しめりけ","ノーてんき","すいすい"],"e":[],"w":["ウバメのもり(波Lv15-19)","35ばんどうろ(波Lv20-24)","うずまきじま(昼夜Lv28-29)","シロガネやま(昼夜Lv63-68, 波Lv35-65)","6ばんどうろ(波Lv41-47)","ハナダのどうくつ(波Lv50-58)","サファリゲート(波Lv35-40)","ポニじま(波Lv43-45)","ポニのどうくつ(波Lv43-45)"]},{"id":56,"g":1,"n":"マンキー","t":["fighting"],"s":[40,80,35,35,45,70],"ab":["やるき","いかりのつぼ","まけんき"],"e":["オコリザル(Lv28)"],"w":["34ばんどうろ(昼Lv14)","ウラウラじま(昼Lv43-45)"]},{"id":57,"g":1,"n":"オコリザル","t":["fighting"],"s":[65,105,60,60,70,95],"ab":["やるき","いかりのつぼ","まけんき"],"e":[],"w":["ハナダのどうくつ(昼Lv52-61)","ウラウラじま(昼Lv43-45)"]},{"id":58,"g":1,"n":"ガーディ","t":["fire"],"s":[55,70,45,70,50,60],"ab":["いかく","もらいび","せいぎのこころ"],"e":["ウインディ(どうぐ)"],"w":["36ばんどうろ(昼Lv5)","35ばんどうろ(昼夜Lv14-15)","37ばんどうろ(昼Lv16-18)","48ばんどうろ(昼Lv22-26)","8ばんどうろ(昼Lv48-50)"]},{"id":59,"g":1,"n":"ウインディ","t":["fire"],"s":[90,110,80,100,80,95],"ab":["いかく","もらいび","せいぎのこころ"],"e":[],"w":[]},{"id":60,"g":1,"n":"ニョロモ","t":["water"],"s":[40,50,40,40,40,90],"ab":["ちょすい","しめりけ","すいすい"],"e":["ニョロゾ(Lv25)"],"w":["30ばんどうろ(夜Lv4, 波Lv15-24, 釣Lv10-40)","31ばんどうろ(夜Lv4-5, 波Lv15-24, 釣Lv10-40)","アルフのいせき(釣Lv10-40)","ウバメのもり(釣Lv10-40)","35ばんどうろ(釣Lv10-40)","43ばんどうろ(釣Lv10-40)","44ばんどうろ(波Lv24-29, 釣Lv10-40)","シロガネやま(波Lv34-44, 釣Lv10-40)","6ばんどうろ(釣Lv40-44)","24ばんどうろ(釣Lv40-44)","25ばんどうろ(釣Lv41-44)","1ばんどうろ(波Lv45-47, 釣Lv40-44)","2ばんどうろ(波Lv45-47, 釣Lv40-44)","22ばんどうろ(夜Lv43-46, 波Lv45-47, 釣Lv40-44)","28ばんどうろ(波Lv34-44, 釣Lv10-40)","キキョウシティ(波Lv15-24, 釣Lv10-40)","エンジュシティ(波Lv15-24, 釣Lv10-40)","フスベシティ(釣Lv10-40)","ハナダシティ(釣Lv40-44)","トキワシティ(波Lv45-47, 釣Lv40-44)","ハナダのどうくつ(釣Lv43-50)","サファリゲート(波Lv19-26)"]},{"id":61,"g":1,"n":"ニョロゾ","t":["water"],"s":[65,65,65,50,50,90],"ab":["ちょすい","しめりけ","すいすい"],"e":["ニョロボン(どうぐ)","ニョロトノ"],"w":["30ばんどうろ(波Lv20-24, 釣Lv40)","31ばんどうろ(波Lv20-24, 釣Lv40)","アルフのいせき(釣Lv40)","ウバメのもり(釣Lv40)","35ばんどうろ(釣Lv40)","44ばんどうろ(夜Lv33-34, 波Lv28-32)","シロガネやま(波Lv40-44, 釣Lv40)","6ばんどうろ(釣Lv40)","24ばんどうろ(釣Lv40)","1ばんどうろ(波Lv41-47, 釣Lv40)","2ばんどうろ(波Lv41-47, 釣Lv40)","22ばんどうろ(波Lv41-47, 釣Lv40)","28ばんどうろ(夜Lv40, 波Lv40-44, 釣Lv40)","キキョウシティ(波Lv20-24, 釣Lv40)","エンジュシティ(波Lv20-24, 釣Lv40)","フスベシティ(釣Lv40)","ハナダシティ(釣Lv40)","トキワシティ(波Lv41-47, 釣Lv40)","ハナダのどうくつ(釣Lv45-58)","サファリゲート(波Lv19-26)"]},{"id":62,"g":1,"n":"ニョロボン","t":["water","fighting"],"s":[90,95,95,70,90,70],"ab":["ちょすい","しめりけ","すいすい"],"e":[],"w":[]},{"id":63,"g":1,"n":"ケーシィ","t":["psychic"],"s":[25,20,15,105,55,90],"ab":["シンクロ","せいしんりょく","マジックガード"],"e":["ユンゲラー(Lv16)"],"w":["34ばんどうろ(昼夜Lv13-14)","35ばんどうろ(昼夜Lv15)","5ばんどうろ(昼夜Lv43-47)","7ばんどうろ(昼夜Lv47-49)","8ばんどうろ(昼夜Lv42-49)","24ばんどうろ(昼夜Lv43-45)","サファリゲート(昼Lv19-26)"]},{"id":64,"g":1,"n":"ユンゲラー","t":["psychic"],"s":[40,35,30,120,70,105],"ab":["シンクロ","せいしんりょく","マジックガード"],"e":["フーディン"],"w":["8ばんどうろ(昼夜Lv40-42)","ハナダのどうくつ(昼Lv55-67)"]},{"id":65,"g":1,"n":"フーディン","t":["psychic"],"s":[55,50,45,135,95,120],"ab":["シンクロ","せいしんりょく","マジックガード"],"e":[],"w":["ハナダのどうくつ(昼Lv64)"]},{"id":66,"g":1,"n":"ワンリキー","t":["fighting"],"s":[70,80,50,35,35,35],"ab":["こんじょう","ノーガード","ふくつのこころ"],"e":["ゴーリキー(Lv28)"],"w":["33ばんどうろ(昼夜Lv8-9)","がけのどうくつ(昼Lv23-25)","スリバチやま(昼Lv21-28)","イワヤマトンネル(昼Lv43-44)"]},{"id":67,"g":1,"n":"ゴーリキー","t":["fighting"],"s":[80,100,70,50,60,45],"ab":["こんじょう","ノーガード","ふくつのこころ"],"e":["カイリキー"],"w":["がけのどうくつ(昼Lv23-25)","スリバチやま(昼夜Lv32)","シロガネやま(昼夜Lv61-69)","イワヤマトンネル(昼Lv45)","ハナダのどうくつ(昼Lv46-56)","アーカラのどうくつ(昼Lv43-45)"]},{"id":68,"g":1,"n":"カイリキー","t":["fighting"],"s":[90,130,80,65,85,55],"ab":["こんじょう","ノーガード","ふくつのこころ"],"e":[],"w":["ハナダのどうくつ(昼Lv52-61)"]},{"id":69,"g":1,"n":"マダツボミ","t":["grass","poison"],"s":[50,75,35,70,30,40],"ab":["ようりょくそ","くいしんぼう"],"e":["ウツドン(Lv21)"],"w":["31ばんどうろ(昼夜Lv4-5)","36ばんどうろ(昼Lv4)","32ばんどうろ(昼Lv7)","24ばんどうろ(昼夜Lv41-43)","25ばんどうろ(昼夜Lv41-43)","キキョウシティ(岩Lv10)"]},{"id":70,"g":1,"n":"ウツドン","t":["grass","poison"],"s":[65,90,50,85,45,55],"ab":["ようりょくそ","くいしんぼう"],"e":["ウツボット(どうぐ)"],"w":["44ばんどうろ(昼夜Lv32)"]},{"id":71,"g":1,"n":"ウツボット","t":["grass","poison"],"s":[80,105,65,100,70,70],"ab":["ようりょくそ","くいしんぼう"],"e":[],"w":[]},{"id":72,"g":1,"n":"メノクラゲ","t":["water","poison"],"s":[40,40,35,50,100,70],"ab":["クリアボディ","ヘドロえき","あめうけざら"],"e":["ドククラゲ(Lv30)"],"w":["32ばんどうろ(波Lv15-19, 釣Lv10-40)","つながりのどうくつ(波Lv15-19, 釣Lv10-20)","34ばんどうろ(波Lv15-24)","40ばんどうろ(波Lv20-24)","41ばんどうろ(波Lv20-24)","うずまきじま(波Lv20-24)","47ばんどうろ(波Lv15-25)","27ばんどうろ(波Lv15-24, 釣Lv10-40)","26ばんどうろ(波Lv25-34, 釣Lv10-40)","チャンピオンロード(釣Lv10-20)","12ばんどうろ(波Lv47, 釣Lv40-44)","13ばんどうろ(波Lv47, 釣Lv40-44)","14ばんどうろ(波Lv47, 釣Lv40-44)","15ばんどうろ(波Lv47, 釣Lv40-44)","19ばんどうろ(波Lv43-45, 釣Lv40-44)","20ばんどうろ(波Lv43-45, 釣Lv41-44)","グレンじま(波Lv43-45, 釣Lv41-44)","21ばんどうろ(波Lv43-45, 釣Lv41-44)","ワカバタウン(波Lv25-29, 釣Lv10-20)","ヨシノシティ(波Lv15-24)","アサギシティ(波Lv15-24, 釣Lv10-20)","タンバシティ(波Lv15-24)","クチバシティ(波Lv43-45, 釣Lv41-44)","セキチクシティ(波Lv42-45, 釣Lv40-44)","マサラタウン(釣Lv41-44)","メレメレじま(波Lv43-45)","メレメレかい(波Lv43-45)","アーカラじま(波Lv43-45)"]},{"id":73,"g":1,"n":"ドククラゲ","t":["water","poison"],"s":[80,70,65,80,120,100],"ab":["クリアボディ","ヘドロえき","あめうけざら"],"e":[],"w":["32ばんどうろ(波Lv20-24)","つながりのどうくつ(波Lv20-24, 釣Lv40)","34ばんどうろ(波Lv20-24)","40ばんどうろ(波Lv22-26)","41ばんどうろ(釣Lv40)","うずまきじま(昼Lv26-28, 波Lv20-24)","47ばんどうろ(釣Lv40)","27ばんどうろ(波Lv20-24, 釣Lv40)","26ばんどうろ(波Lv30-34, 釣Lv40)","チャンピオンロード(釣Lv40)","12ばんどうろ(釣Lv40)","13ばんどうろ(釣Lv40)","14ばんどうろ(釣Lv40)","15ばんどうろ(釣Lv40)","19ばんどうろ(波Lv48, 釣Lv40)","20ばんどうろ(波Lv48, 釣Lv40)","グレンじま(波Lv48, 釣Lv40)","21ばんどうろ(波Lv48)","ワカバタウン(釣Lv40)","ヨシノシティ(波Lv20-24)","アサギシティ(波Lv20-24, 釣Lv40)","タンバシティ(波Lv20-24, 釣Lv40)","クチバシティ(波Lv48, 釣Lv40)","セキチクシティ(釣Lv40)"]},{"id":74,"g":1,"n":"イシツブテ","t":["rock","ground"],"s":[40,80,100,30,30,20],"ab":["いしあたま","がんじょう","すながくれ"],"e":["ゴローン(Lv25)"],"w":["46ばんどうろ(昼夜Lv2-3)","くらやみのほらあな(昼夜Lv3-33)","つながりのどうくつ(昼Lv8-9)","がけのどうくつ(昼Lv23-24)","スリバチやま(昼夜Lv20-31)","イワヤマトンネル(昼夜Lv43-44)","おつきみやま(昼夜Lv48)","タンバシティ(岩Lv20-22)","クチバシティ(岩Lv42-46)","ハナダのどうくつ(岩Lv55)","サファリゲート(昼Lv19-26)","ロケットだんアジト(昼Lv21)","セキチクシティ(昼Lv48)","ゆきのどうくつ(岩Lv50-60)","シントいせき(岩Lv45-50)"]},{"id":75,"g":1,"n":"ゴローン","t":["rock","ground"],"s":[55,95,115,45,45,35],"ab":["いしあたま","がんじょう","すながくれ"],"e":["ゴローニャ"],"w":["がけのどうくつ(昼Lv23-25)","スリバチやま(昼夜Lv31)","45ばんどうろ(昼Lv34)","くらやみのほらあな(昼夜Lv35)","シロガネやま(昼夜Lv63)","グレンじま(昼夜Lv41)","ハナダのどうくつ(岩Lv55)","サファリゲート(昼Lv19-26)","ゆきのどうくつ(岩Lv50-60)","シントいせき(岩Lv45-50)"]},{"id":76,"g":1,"n":"ゴローニャ","t":["rock","ground"],"s":[80,120,130,55,65,45],"ab":["いしあたま","がんじょう","すながくれ"],"e":[],"w":["シロガネやま(昼夜Lv51-68)","チャンピオンロード(昼Lv44)"]},{"id":77,"g":1,"n":"ポニータ","t":["fire"],"s":[50,85,55,65,65,90],"ab":["にげあし","もらいび","ほのおのからだ"],"e":["ギャロップ(Lv40)"],"w":["39ばんどうろ(昼Lv21)","27ばんどうろ(昼夜Lv39)","26ばんどうろ(昼夜Lv39)","22ばんどうろ(昼Lv44-48)","28ばんどうろ(昼Lv40)"]},{"id":78,"g":1,"n":"ギャロップ","t":["fire"],"s":[65,100,70,80,80,105],"ab":["にげあし","もらいび","ほのおのからだ"],"e":[],"w":["シロガネやま(昼夜Lv54-69)","27ばんどうろ(昼夜Lv42)","26ばんどうろ(昼夜Lv42)","28ばんどうろ(昼Lv40)"]},{"id":79,"g":1,"n":"ヤドン","t":["water","psychic"],"s":[90,65,65,40,40,15],"ab":["どんかん","マイペース","さいせいりょく"],"e":["ヤドラン(Lv37)","ヤドキング"],"w":["ヤドンのいど(昼Lv6-23, 波Lv10-24)","トージョウのたき(昼夜Lv28-30, 波Lv20-24, 釣Lv20-24)","ハナダのどうくつ(波Lv40-60)"]},{"id":80,"g":1,"n":"ヤドラン","t":["water","psychic"],"s":[95,75,110,100,80,30],"ab":["どんかん","マイペース","さいせいりょく"],"e":[],"w":["ヤドンのいど(波Lv10-24)","うずまきじま(昼夜Lv26-28)","ハナダのどうくつ(波Lv50-65, 釣Lv50-65)"]},{"id":81,"g":1,"n":"コイル","t":["electric","steel"],"s":[25,35,70,95,55,45],"ab":["じりょく","がんじょう","アナライズ"],"e":["レアコイル(Lv30)"],"w":["38ばんどうろ(昼夜Lv20)","39ばんどうろ(昼夜Lv20-21)","6ばんどうろ(昼夜Lv45-47)","11ばんどうろ(昼夜Lv46-48)","サファリゲート(昼Lv19-26)"]},{"id":82,"g":1,"n":"レアコイル","t":["electric","steel"],"s":[50,60,95,120,70,70],"ab":["じりょく","がんじょう","アナライズ"],"e":["ジバコイル"],"w":["ハナダのどうくつ(昼Lv49-58)","サファリゲート(昼Lv19-26)"]},{"id":83,"g":1,"n":"カモネギ","t":["normal","flying"],"s":[52,90,55,58,62,60],"ab":["するどいめ","せいしんりょく","まけんき"],"e":[],"w":["47ばんどうろ(昼Lv33-40)","48ばんどうろ(昼Lv22-26)","43ばんどうろ(昼Lv22)"]},{"id":84,"g":1,"n":"ドードー","t":["normal","flying"],"s":[35,85,45,35,35,75],"ab":["にげあし","はやおき","ちどりあし"],"e":["ドードリオ(Lv31)"],"w":["38ばんどうろ(昼Lv20)","39ばんどうろ(昼Lv21)","18ばんどうろ(昼夜Lv42-48)","22ばんどうろ(昼Lv44-46)","28ばんどうろ(昼Lv41)","サファリゲート(昼Lv19-26)"]},{"id":85,"g":1,"n":"ドードリオ","t":["normal","flying"],"s":[60,110,70,60,60,110],"ab":["にげあし","はやおき","ちどりあし"],"e":[],"w":["27ばんどうろ(昼夜Lv38-42)","26ばんどうろ(昼夜Lv38-42)","28ばんどうろ(昼Lv43)"]},{"id":86,"g":1,"n":"パウワウ","t":["water"],"s":[65,45,55,45,70,45],"ab":["あついしぼう","うるおいボディ","アイスボディ"],"e":["ジュゴン(Lv34)"],"w":["うずまきじま(昼夜Lv24-28)","47ばんどうろ(波Lv10-20)","20ばんどうろ(波Lv43-45)","ふたごじま(昼Lv43-47)"]},{"id":87,"g":1,"n":"ジュゴン","t":["water","ice"],"s":[90,70,80,70,95,70],"ab":["あついしぼう","うるおいボディ","アイスボディ"],"e":[],"w":["うずまきじま(昼夜Lv27-29)","20ばんどうろ(波Lv43-48)","ふたごじま(昼Lv40-42)"]},{"id":88,"g":1,"n":"ベトベター","t":["poison"],"s":[80,80,50,40,50,25],"ab":["あくしゅう","ねんちゃく","どくしゅ"],"e":["ベトベトン(Lv38)"],"w":["34ばんどうろ(昼夜Lv13)","16ばんどうろ(昼夜Lv48)","17ばんどうろ(昼夜Lv42-48)","タマムシシティ(波Lv46-48, 釣Lv45-47)"]},{"id":89,"g":1,"n":"ベトベトン","t":["poison"],"s":[105,105,75,65,100,50],"ab":["あくしゅう","ねんちゃく","どくしゅ"],"e":[],"w":["16ばんどうろ(昼夜Lv43-45)","17ばんどうろ(昼夜Lv46-48)","タマムシシティ(波Lv46)"]},{"id":90,"g":1,"n":"シェルダー","t":["water"],"s":[30,65,100,45,25,40],"ab":["シェルアーマー","スキルリンク","ぼうじん"],"e":["パルシェン(どうぐ)"],"w":["つながりのどうくつ(釣Lv20-40)","40ばんどうろ(波Lv21-25)","41ばんどうろ(釣Lv10-40)","47ばんどうろ(釣Lv20-40)","チャンピオンロード(釣Lv20-40)","グレンじま(釣Lv40-44)","ワカバタウン(釣Lv20-40)","アサギシティ(釣Lv20-40)","タンバシティ(釣Lv10-40)","クチバシティ(釣Lv40-44)","サファリゲート(釣Lv19-26)","ウラウラじま(釣Lv43-45)"]},{"id":91,"g":1,"n":"パルシェン","t":["water","ice"],"s":[50,95,180,85,45,70],"ab":["シェルアーマー","スキルリンク","ぼうじん"],"e":[],"w":["ウラウラじま(釣Lv43-45)"]},{"id":92,"g":1,"n":"ゴース","t":["ghost","poison"],"s":[30,35,30,100,35,80],"ab":["ふゆう"],"e":["ゴースト(Lv25)"],"w":["31ばんどうろ(夜Lv4-5)","マダツボミのとう(昼夜Lv4-6)","36ばんどうろ(夜Lv4-5)","32ばんどうろ(夜Lv6)","18ばんどうろ(夜Lv40-44)","スズのとう(昼Lv35-45)"]},{"id":93,"g":1,"n":"ゴースト","t":["ghost","poison"],"s":[45,50,45,115,55,95],"ab":["ふゆう"],"e":["ゲンガー"],"w":["8ばんどうろ(夜Lv48-50)","イワヤマトンネル(夜Lv42)","18ばんどうろ(夜Lv40-48)","スズのとう(昼Lv35-45)","サファリゲート(昼Lv19-26)","シントいせき(夜Lv45-60)"]},{"id":94,"g":1,"n":"ゲンガー","t":["ghost","poison"],"s":[60,65,60,130,75,110],"ab":["ふゆう","のろわれボディ"],"e":[],"w":[]},{"id":95,"g":1,"n":"イワーク","t":["rock","ground"],"s":[35,45,160,30,45,70],"ab":["いしあたま","がんじょう","くだけるよろい"],"e":["ハガネール"],"w":["つながりのどうくつ(昼Lv8-22)","がけのどうくつ(昼Lv23-26)","シロガネやま(昼夜Lv62-68)","チャンピオンロード(昼Lv45)","イワヤマトンネル(昼夜Lv44-46)","サファリゲート(昼Lv19-26)"]},{"id":96,"g":1,"n":"スリープ","t":["psychic"],"s":[60,48,45,43,90,42],"ab":["ふみん","よちむ","せいしんりょく"],"e":["スリーパー(Lv26)"],"w":["34ばんどうろ(夜Lv14)","うずまきじま(昼夜Lv27-28)","6ばんどうろ(夜Lv44-46)","11ばんどうろ(夜Lv45-47)"]},{"id":97,"g":1,"n":"スリーパー","t":["psychic"],"s":[85,73,70,73,115,67],"ab":["ふみん","よちむ","せいしんりょく"],"e":[],"w":["11ばんどうろ(夜Lv47-49)"]},{"id":98,"g":1,"n":"クラブ","t":["water"],"s":[30,105,90,25,25,50],"ab":["かいりきバサミ","シェルアーマー","ちからずく"],"e":["キングラー(Lv28)"],"w":["34ばんどうろ(釣Lv10-40)","40ばんどうろ(釣Lv10-40)","うずまきじま(昼夜Lv26-27, 釣Lv10-40)","がけのどうくつ(昼Lv23-25, 岩Lv23)","ヨシノシティ(釣Lv10-40)","アサギシティ(釣Lv10-40)","タンバシティ(釣Lv10-40)","サファリゲート(昼Lv19-26, 釣Lv19-26)","ポニじま(釣Lv43-45)","ポニのどうくつ(釣Lv43-45)","ウラウラじま(波Lv43-45)"]},{"id":99,"g":1,"n":"キングラー","t":["water"],"s":[55,130,115,50,50,75],"ab":["かいりきバサミ","シェルアーマー","ちからずく"],"e":[],"w":["34ばんどうろ(釣Lv40)","40ばんどうろ(釣Lv40)","うずまきじま(釣Lv40)","がけのどうくつ(昼Lv23-25, 岩Lv28-31)","ヨシノシティ(釣Lv40)","アサギシティ(釣Lv40)","タンバシティ(釣Lv40)","サファリゲート(昼Lv19-26, 釣Lv19-26)","ポニじま(釣Lv43-45)","ポニのどうくつ(釣Lv43-45)","ウラウラじま(波Lv43-45)"]},{"id":100,"g":1,"n":"ビリリダマ","t":["electric"],"s":[40,30,50,55,55,100],"ab":["ぼうおん","せいでんき","ゆうばく"],"e":["マルマイン(Lv30)"],"w":["10ばんどうろ(昼夜Lv41-43)","ロケットだんアジト(昼Lv21)"]},{"id":101,"g":1,"n":"マルマイン","t":["electric"],"s":[60,50,70,80,80,150],"ab":["ぼうおん","せいでんき","ゆうばく"],"e":[],"w":["ハナダのどうくつ(昼Lv58-61)"]},{"id":102,"g":1,"n":"タマタマ","t":["grass","psychic"],"s":[60,40,80,60,45,40],"ab":["ようりょくそ","しゅうかく"],"e":["ナッシー(どうぐ)"],"w":["29ばんどうろ(岩Lv10)","30ばんどうろ(岩Lv10)","31ばんどうろ(岩Lv10)","36ばんどうろ(岩Lv10)","32ばんどうろ(岩Lv10)","ウバメのもり(岩Lv10)","34ばんどうろ(岩Lv10)","35ばんどうろ(岩Lv10)","37ばんどうろ(岩Lv10)","38ばんどうろ(岩Lv10-15)","39ばんどうろ(岩Lv10-15)","43ばんどうろ(岩Lv20)","いかりのみずうみ(岩Lv20)","27ばんどうろ(岩Lv10)","4ばんどうろ(岩Lv41-43)","5ばんどうろ(岩Lv41-43)","6ばんどうろ(岩Lv41-43)","7ばんどうろ(岩Lv41-43)","8ばんどうろ(岩Lv41-43)","9ばんどうろ(岩Lv41-43)","10ばんどうろ(岩Lv41-43)","11ばんどうろ(岩Lv41-43)","12ばんどうろ(岩Lv41-43)","13ばんどうろ(岩Lv41-43)","1ばんどうろ(岩Lv41-43)","2ばんどうろ(岩Lv41-43)","3ばんどうろ(岩Lv41-43)","ワカバタウン(岩Lv10)","ヨシノシティ(岩Lv10)","エンジュシティ(岩Lv10)","アサギシティ(岩Lv10)","ハナダシティ(岩Lv41-43)","タマムシシティ(岩Lv41-43)","セキチクシティ(岩Lv41-43)","トキワシティ(岩Lv41-43)","サファリゲート(昼Lv19-26, 岩Lv10)","コガネシティ(岩Lv10)","マサラタウン(岩Lv41-43)","ニビシティ(岩Lv41-43)","シオンタウン(岩Lv41-43)","ヤマブキシティ(岩Lv41-43)","ポニじま(昼Lv43-45)"]},{"id":103,"g":1,"n":"ナッシー","t":["grass","psychic"],"s":[95,95,85,125,75,55],"ab":["ようりょくそ","しゅうかく"],"e":[],"w":[]},{"id":104,"g":1,"n":"カラカラ","t":["ground"],"s":[50,50,95,40,50,35],"ab":["いしあたま","ひらいしん","カブトアーマー"],"e":["ガラガラ(Lv28)"],"w":["つながりのどうくつ(昼Lv8-22)","スリバチやま(昼夜Lv22)","イワヤマトンネル(昼Lv42)","サファリゲート(昼Lv19-26)","アーカラじま(昼Lv43-45)","アーカラのどうくつ(昼Lv43-45)"]},{"id":105,"g":1,"n":"ガラガラ","t":["ground"],"s":[60,80,110,50,80,45],"ab":["いしあたま","ひらいしん","カブトアーマー"],"e":[],"w":["9ばんどうろ(昼Lv40-42)","10ばんどうろ(昼Lv45)","イワヤマトンネル(昼Lv45)"]},{"id":106,"g":1,"n":"サワムラー","t":["fighting"],"s":[50,120,53,35,110,87],"ab":["じゅうなん","すてみ","かるわざ"],"e":[],"w":[]},{"id":107,"g":1,"n":"エビワラー","t":["fighting"],"s":[50,105,79,35,110,76],"ab":["するどいめ","てつのこぶし","せいしんりょく"],"e":[],"w":[]},{"id":108,"g":1,"n":"ベロリンガ","t":["normal"],"s":[90,55,75,60,75,30],"ab":["マイペース","どんかん","ノーてんき"],"e":["ベロベルト"],"w":["44ばんどうろ(昼夜Lv32)"]},{"id":109,"g":1,"n":"ドガース","t":["poison"],"s":[40,65,95,60,45,35],"ab":["ふゆう","かがくへんかガス","あくしゅう"],"e":["マタドガス(Lv35)","マタドガス(Lv35)"],"w":["やけたとう(昼夜Lv14-17)","グレンじま(昼夜Lv43-50)","ロケットだんアジト(昼Lv21)"]},{"id":110,"g":1,"n":"マタドガス","t":["poison"],"s":[65,90,120,85,70,60],"ab":["ふゆう","かがくへんかガス","あくしゅう"],"e":[],"w":["グレンじま(昼夜Lv43-42)"]},{"id":111,"g":1,"n":"サイホーン","t":["ground","rock"],"s":[80,85,95,30,30,25],"ab":["ひらいしん","いしあたま","すてみ"],"e":["サイドン(Lv42)"],"w":["スリバチやま(昼夜Lv21)","サファリゲート(昼Lv19-26)","しんシント(昼Lv45-60)"]},{"id":112,"g":1,"n":"サイドン","t":["ground","rock"],"s":[105,130,120,45,45,40],"ab":["ひらいしん","いしあたま","すてみ"],"e":["ドサイドン"],"w":["チャンピオンロード(昼Lv42)","しんシント(昼Lv45-60)"]},{"id":113,"g":1,"n":"ラッキー","t":["normal"],"s":[250,5,5,35,105,50],"ab":["しぜんかいふく","てんのめぐみ","いやしのこころ"],"e":["ハピナス"],"w":["47ばんどうろ(昼Lv40)","12ばんどうろ(昼夜Lv47-49)","13ばんどうろ(昼夜Lv47-49)","14ばんどうろ(昼夜Lv41-48)","15ばんどうろ(昼夜Lv47-49)","サファリゲート(昼Lv19-26)"]},{"id":114,"g":1,"n":"モンジャラ","t":["grass"],"s":[65,55,115,100,40,60],"ab":["ようりょくそ","リーフガード","さいせいりょく"],"e":["モジャンボ"],"w":["44ばんどうろ(昼Lv33)","21ばんどうろ(昼夜Lv41-50)","28ばんどうろ(昼夜Lv39)","サファリゲート(昼Lv19-26)","ウラウラじま(昼Lv43-45)"]},{"id":115,"g":1,"n":"ガルーラ","t":["normal"],"s":[105,95,80,40,80,90],"ab":["はやおき","きもったま","せいしんりょく"],"e":[],"w":["つながりのどうくつ(昼Lv23)","イワヤマトンネル(昼Lv45)","サファリゲート(昼Lv19-26)"]},{"id":116,"g":1,"n":"タッツー","t":["water"],"s":[30,40,70,70,25,60],"ab":["すいすい","スナイパー","しめりけ"],"e":["シードラ(Lv32)"],"w":["41ばんどうろ(波Lv21-25)","うずまきじま(波Lv15-24, 釣Lv20-40)","りゅうのあな(波Lv10-14)","サファリゲート(波Lv19-26)"]},{"id":117,"g":1,"n":"シードラ","t":["water"],"s":[55,65,95,95,45,85],"ab":["どくのトゲ","スナイパー","しめりけ"],"e":["キングドラ"],"w":["うずまきじま(釣Lv40)","りゅうのあな(釣Lv30)","メレメレじま(釣Lv43-45)","メレメレかい(釣Lv43-45)"]},{"id":118,"g":1,"n":"トサキント","t":["water"],"s":[45,67,60,35,50,63],"ab":["すいすい","みずのベール","ひらいしん"],"e":["アズマオウ(Lv33)"],"w":["くらやみのほらあな(釣Lv10-40)","つながりのどうくつ(釣Lv10-40)","ヤドンのいど(釣Lv10-40)","42ばんどうろ(波Lv20-24, 釣Lv10-40)","スリバチやま(波Lv15-24, 釣Lv10-40)","シロガネやま(波Lv35-39)","トージョウのたき(波Lv20-24, 釣Lv10-24)","4ばんどうろ(波Lv45-47, 釣Lv40-44)","9ばんどうろ(波Lv41-43, 釣Lv40-44)","10ばんどうろ(波Lv41-43, 釣Lv40-44)","24ばんどうろ(波Lv41-43)","25ばんどうろ(波Lv41-43)","ハナダシティ(波Lv45-47)","ハナダのどうくつ(釣Lv43-50)","サファリゲート(釣Lv19-26)","ウラウラじま(釣Lv43-45)","アーカラじま(釣Lv43-45)"]},{"id":119,"g":1,"n":"アズマオウ","t":["water"],"s":[80,92,65,65,80,68],"ab":["すいすい","みずのベール","ひらいしん"],"e":[],"w":["くらやみのほらあな(釣Lv40)","つながりのどうくつ(釣Lv40)","ヤドンのいど(釣Lv40)","42ばんどうろ(波Lv25-29, 釣Lv40)","スリバチやま(波Lv20-29, 釣Lv40)","シロガネやま(波Lv35-65)","トージョウのたき(波Lv20-24, 釣Lv24)","4ばんどうろ(波Lv41-47, 釣Lv40)","9ばんどうろ(波Lv46, 釣Lv40)","10ばんどうろ(波Lv46, 釣Lv40)","24ばんどうろ(波Lv46)","25ばんどうろ(波Lv46)","ハナダシティ(波Lv41-47)","サファリゲート(釣Lv19-26)","アーカラじま(釣Lv43-45)"]},{"id":120,"g":1,"n":"ヒトデマン","t":["water"],"s":[30,45,55,70,55,85],"ab":["はっこう","しぜんかいふく","アナライズ"],"e":["スターミー(どうぐ)"],"w":["34ばんどうろ(釣Lv20-40)","40ばんどうろ(釣Lv20-40)","うずまきじま(釣Lv20)","47ばんどうろ(波Lv15-20)","ヨシノシティ(釣Lv20-40)","アサギシティ(釣Lv20-40)","タンバシティ(釣Lv20-40)","サファリゲート(波Lv19-26)","メレメレじま(釣Lv43-45)","メレメレかい(釣Lv43-45)","アーカラじま(波Lv43-45)"]},{"id":121,"g":1,"n":"スターミー","t":["water","psychic"],"s":[60,75,85,100,85,115],"ab":["はっこう","しぜんかいふく","アナライズ"],"e":[],"w":["メレメレじま(釣Lv43-45)","アーカラじま(釣Lv43-45)"]},{"id":122,"g":1,"n":"バリヤード","t":["psychic","fairy"],"s":[40,45,65,100,120,90],"ab":["ぼうおん","フィルター","テクニシャン"],"e":[],"w":["21ばんどうろ(昼Lv41-45)","サファリゲート(昼Lv19-26)","49ばんどうろ(昼Lv45-60)"]},{"id":123,"g":1,"n":"ストライク","t":["bug","flying"],"s":[70,110,80,55,80,105],"ab":["むしのしらせ","テクニシャン","ふくつのこころ"],"e":["ハッサム","バサギリ(どうぐ)"],"w":["しぜんこうえん(昼夜Lv16)","シロガネやま(岩Lv40)","28ばんどうろ(岩Lv40)","サファリゲート(昼Lv19-26)","ウラウラじま(昼Lv43-45)","アーカラのもり(昼Lv43-45)","50ばんどうろ(昼Lv45-60, 岩Lv45-60)"]},{"id":124,"g":1,"n":"ルージュラ","t":["ice","psychic"],"s":[65,50,35,115,95,95],"ab":["どんかん","よちむ","かんそうはだ"],"e":[],"w":["こおりのぬけみち(昼夜Lv32-36)","ふたごじま(昼Lv40-48)","ゆきのどうくつ(昼Lv50-60)"]},{"id":125,"g":1,"n":"エレブー","t":["electric"],"s":[65,83,57,95,85,105],"ab":["せいでんき","やるき"],"e":["エレキブル"],"w":["44ばんどうろ(昼夜Lv36)","シロガネやま(昼Lv63)","10ばんどうろ(昼夜Lv46)","ポニのどうくつ(昼Lv43-45)"]},{"id":126,"g":1,"n":"ブーバー","t":["fire"],"s":[65,95,57,100,85,93],"ab":["ほのおのからだ","やるき"],"e":["ブーバーン"],"w":["やけたとう(昼夜Lv16-18)","シロガネやま(昼夜Lv65)","グレンじま(昼夜Lv42-46)","アーカラじま(昼Lv43-45)","アーカラのどうくつ(昼Lv43-45)","しんシント(昼Lv45-60)"]},{"id":127,"g":1,"n":"カイロス","t":["bug"],"s":[65,125,100,55,70,85],"ab":["かいりきバサミ","かたやぶり","じしんかじょう"],"e":[],"w":["しぜんこうえん(昼Lv16)","サファリゲート(昼Lv19-26)","ポニじま(昼Lv43-45)","ウラウラじま(昼Lv43-45)","アーカラのもり(昼Lv43-45)"]},{"id":128,"g":1,"n":"ケンタロス","t":["normal"],"s":[75,100,95,40,70,110],"ab":["いかく","いかりのつぼ","ちからずく"],"e":[],"w":["38ばんどうろ(昼Lv21)","39ばんどうろ(昼Lv21)","48ばんどうろ(昼Lv22-26)","サファリゲート(昼Lv19-26)","ポニじま(昼Lv43-45)"]},{"id":129,"g":1,"n":"コイキング","t":["water"],"s":[20,10,55,15,20,80],"ab":["すいすい","びびり"],"e":["ギャラドス(Lv20)"],"w":["30ばんどうろ(釣Lv10-40)","31ばんどうろ(釣Lv10-40)","くらやみのほらあな(波Lv5-19, 釣Lv10-40)","アルフのいせき(釣Lv10-40)","32ばんどうろ(釣Lv10-40)","つながりのどうくつ(釣Lv10-40)","ヤドンのいど(釣Lv10-40)","ウバメのもり(釣Lv10-40)","34ばんどうろ(釣Lv10-20)","35ばんどうろ(釣Lv10-40)","40ばんどうろ(釣Lv10-20)","41ばんどうろ(釣Lv10-20)","うずまきじま(釣Lv10-20)","47ばんどうろ(釣Lv10-20)","42ばんどうろ(釣Lv10-40)","スリバチやま(釣Lv10-40)","43ばんどうろ(波Lv10-24, 釣Lv10-40)","いかりのみずうみ(波Lv10-13, 釣Lv10-100)","44ばんどうろ(釣Lv10-40)","りゅうのあな(波Lv10-19, 釣Lv10-40)","45ばんどうろ(波Lv5-24, 釣Lv10)","シロガネやま(釣Lv10-40)","トージョウのたき(釣Lv10-24)","27ばんどうろ(釣Lv10-40)","26ばんどうろ(釣Lv10-40)","チャンピオンロード(釣Lv10-20)","4ばんどうろ(釣Lv40-44)","6ばんどうろ(釣Lv40-44)","9ばんどうろ(釣Lv40-44)","10ばんどうろ(釣Lv40-44)","12ばんどうろ(釣Lv40-44)","13ばんどうろ(釣Lv40-44)","14ばんどうろ(釣Lv40-44)","15ばんどうろ(釣Lv40-44)","24ばんどうろ(釣Lv40-44)","25ばんどうろ(釣Lv41-44)","1ばんどうろ(釣Lv40-44)","2ばんどうろ(釣Lv40-44)","19ばんどうろ(釣Lv40-44)","20ばんどうろ(釣Lv41-44)","グレンじま(釣Lv41-44)","21ばんどうろ(釣Lv41-44)","22ばんどうろ(釣Lv40-44)","28ばんどうろ(釣Lv10-40)","ワカバタウン(釣Lv10-20)","ヨシノシティ(釣Lv10-20)","キキョウシティ(釣Lv10-40)","エンジュシティ(釣Lv10-40)","アサギシティ(釣Lv10-20)","タンバシティ(釣Lv10-20)","フスベシティ(波Lv5-19, 釣Lv10-40)","クチバシティ(釣Lv41-44)","ハナダシティ(釣Lv40-44)","セキチクシティ(波Lv41-48, 釣Lv40-47)","トキワシティ(釣Lv40-44)","ハナダのどうくつ(釣Lv41-60)","サファリゲート(釣Lv19-40)","マサラタウン(釣Lv41-44)","メレメレじま(釣Lv43-45)","ポニのどうくつ(釣Lv43-45)","メレメレかい(釣Lv43-45)","アーカラじま(釣Lv43-45)","49ばんどうろ(釣Lv5)"]},{"id":130,"g":1,"n":"ギャラドス","t":["water","flying"],"s":[95,125,79,60,100,81],"ab":["いかく","じしんかじょう"],"e":[],"w":["いかりのみずうみ(波Lv10-13, 釣Lv40)","セキチクシティ(釣Lv40-44)","ハナダのどうくつ(釣Lv47-67)","アーカラじま(釣Lv43-45)","49ばんどうろ(波Lv45-60, 釣Lv45-50)"]},{"id":131,"g":1,"n":"ラプラス","t":["water","ice"],"s":[130,85,80,85,95,60],"ab":["ちょすい","シェルアーマー","うるおいボディ"],"e":[],"w":["シロガネやま(波Lv40-60)","アーカラじま(波Lv43-45)"]},{"id":132,"g":1,"n":"メタモン","t":["normal"],"s":[48,48,48,48,48,48],"ab":["じゅうなん","かわりもの"],"e":[],"w":["34ばんどうろ(昼夜Lv10)","35ばんどうろ(夜Lv14)","47ばんどうろ(昼Lv33-40)","ハナダのどうくつ(昼Lv52-67)","サファリゲート(昼Lv19-26)"]},{"id":133,"g":1,"n":"イーブイ","t":["normal"],"s":[55,55,50,45,65,55],"ab":["にげあし","てきおうりょく","きけんよち"],"e":["サンダース(どうぐ)","シャワーズ(どうぐ)","ブースター(どうぐ)","ニンフィア(どうぐ)","リーフィア(どうぐ)","グレイシア(どうぐ)","エーフィ","ブラッキー"],"w":["サファリゲート(昼Lv19-26)","メレメレじま(昼Lv43-45)"]},{"id":134,"g":1,"n":"シャワーズ","t":["water"],"s":[130,65,60,110,95,65],"ab":["ちょすい","うるおいボディ"],"e":[],"w":[]},{"id":135,"g":1,"n":"サンダース","t":["electric"],"s":[65,65,60,110,95,130],"ab":["ちくでん","はやあし"],"e":[],"w":[]},{"id":136,"g":1,"n":"ブースター","t":["fire"],"s":[65,130,60,95,110,65],"ab":["もらいび","こんじょう"],"e":[],"w":[]},{"id":137,"g":1,"n":"ポリゴン","t":["normal"],"s":[65,60,70,85,75,40],"ab":["トレース","ダウンロード","アナライズ"],"e":["ポリゴン2"],"w":[]},{"id":138,"g":1,"n":"オムナイト","t":["rock","water"],"s":[35,40,100,90,55,35],"ab":["すいすい","シェルアーマー","くだけるよろい"],"e":["オムスター(Lv40)"],"w":["うずまきじま(昼Lv27-28)"]},{"id":139,"g":1,"n":"オムスター","t":["rock","water"],"s":[70,60,125,115,70,55],"ab":["すいすい","シェルアーマー","くだけるよろい"],"e":[],"w":[]},{"id":140,"g":1,"n":"カブト","t":["rock","water"],"s":[30,80,90,55,45,55],"ab":["すいすい","カブトアーマー","くだけるよろい"],"e":["カブトプス(Lv40)"],"w":["うずまきじま(昼Lv27-28)"]},{"id":141,"g":1,"n":"カブトプス","t":["rock","water"],"s":[60,115,105,65,70,80],"ab":["すいすい","カブトアーマー","くだけるよろい"],"e":[],"w":[]},{"id":142,"g":1,"n":"プテラ","t":["rock","flying"],"s":[80,105,65,60,75,130],"ab":["いしあたま","プレッシャー","きんちょうかん"],"e":[],"w":["シントいせき(昼Lv5)"]},{"id":143,"g":1,"n":"カビゴン","t":["normal"],"s":[160,110,65,65,110,30],"ab":["めんえき","あついしぼう","くいしんぼう"],"e":[],"w":[]},{"id":144,"g":1,"n":"フリーザー","t":["ice","flying"],"s":[90,85,100,95,125,85],"ab":["プレッシャー","ゆきがくれ"],"e":[],"w":[]},{"id":145,"g":1,"n":"サンダー","t":["electric","flying"],"s":[90,90,85,125,90,100],"ab":["プレッシャー","せいでんき"],"e":[],"w":[]},{"id":146,"g":1,"n":"ファイヤー","t":["fire","flying"],"s":[90,100,90,125,85,90],"ab":["プレッシャー","ほのおのからだ"],"e":[],"w":[]},{"id":147,"g":1,"n":"ミニリュウ","t":["dragon"],"s":[41,64,45,50,50,50],"ab":["だっぴ","ふしぎなうろこ"],"e":["ハクリュー(Lv30)"],"w":["りゅうのあな(波Lv10-19, 釣Lv20-40)","45ばんどうろ(釣Lv10)","サファリゲート(昼Lv35-40, 波Lv19-26, 釣Lv35-40)"]},{"id":148,"g":1,"n":"ハクリュー","t":["dragon"],"s":[61,84,65,70,70,70],"ab":["だっぴ","ふしぎなうろこ"],"e":["カイリュー(Lv55)"],"w":["りゅうのあな(釣Lv30-40)","45ばんどうろ(釣Lv10)","サファリゲート(昼Lv35-40, 釣Lv35-40)"]},{"id":149,"g":1,"n":"カイリュー","t":["dragon","flying"],"s":[91,134,95,100,100,80],"ab":["せいしんりょく","マルチスケイル"],"e":[],"w":[]},{"id":150,"g":1,"n":"ミュウツー","t":["psychic"],"s":[106,110,90,154,90,130],"ab":["プレッシャー","きんちょうかん"],"e":[],"w":[]},{"id":151,"g":1,"n":"ミュウ","t":["psychic"],"s":[100,100,100,100,100,100],"ab":["シンクロ"],"e":[],"w":[]},{"id":152,"g":2,"n":"チコリータ","t":["grass"],"s":[45,49,65,49,65,45],"ab":["しんりょく","リーフガード"],"e":["ベイリーフ(Lv16)"],"w":["27ばんどうろ(昼夜Lv5)"]},{"id":153,"g":2,"n":"ベイリーフ","t":["grass"],"s":[60,62,80,63,80,60],"ab":["しんりょく","リーフガード"],"e":["メガニウム(Lv32)"],"w":[]},{"id":154,"g":2,"n":"メガニウム","t":["grass"],"s":[80,82,100,83,100,80],"ab":["しんりょく","リーフガード"],"e":[],"w":[]},{"id":155,"g":2,"n":"ヒノアラシ","t":["fire"],"s":[39,52,43,60,50,65],"ab":["もうか","もらいび"],"e":["マグマラシ(Lv14)"],"w":["27ばんどうろ(昼Lv5)"]},{"id":156,"g":2,"n":"マグマラシ","t":["fire"],"s":[58,64,58,80,65,80],"ab":["もうか","もらいび"],"e":["バクフーン(Lv36)"],"w":[]},{"id":157,"g":2,"n":"バクフーン","t":["fire"],"s":[78,84,78,109,85,100],"ab":["もうか","もらいび"],"e":[],"w":[]},{"id":158,"g":2,"n":"ワニノコ","t":["water"],"s":[50,65,64,44,48,43],"ab":["げきりゅう","ちからずく"],"e":["アリゲイツ(Lv18)"],"w":["27ばんどうろ(夜Lv5)"]},{"id":159,"g":2,"n":"アリゲイツ","t":["water"],"s":[65,80,80,59,63,58],"ab":["げきりゅう","ちからずく"],"e":["オーダイル(Lv30)"],"w":[]},{"id":160,"g":2,"n":"オーダイル","t":["water"],"s":[85,105,100,79,83,78],"ab":["げきりゅう","ちからずく"],"e":[],"w":[]},{"id":161,"g":2,"n":"オタチ","t":["normal"],"s":[35,46,34,35,45,20],"ab":["にげあし","するどいめ","おみとおし"],"e":["オオタチ(Lv15)"],"w":["29ばんどうろ(昼Lv2-3)","1ばんどうろ(昼夜Lv42-48)"]},{"id":162,"g":2,"n":"オオタチ","t":["normal"],"s":[85,76,64,45,55,90],"ab":["にげあし","するどいめ","おみとおし"],"e":[],"w":["43ばんどうろ(昼Lv21)","1ばんどうろ(昼Lv46-48)","スズのとう(昼Lv35-45)"]},{"id":163,"g":2,"n":"ホーホー","t":["normal","flying"],"s":[60,30,30,36,56,50],"ab":["ふみん","するどいめ","いろめがね"],"e":["ヨルノズク(Lv20)"],"w":["29ばんどうろ(昼夜Lv2-3)","30ばんどうろ(夜Lv3-4)","31ばんどうろ(夜Lv5)","36ばんどうろ(夜Lv5)","ウバメのもり(夜Lv12)","しぜんこうえん(夜Lv15)","37ばんどうろ(夜Lv15)","5ばんどうろ(夜Lv44-46)","25ばんどうろ(夜Lv41-43)","1ばんどうろ(夜Lv42-46)","2ばんどうろ(夜Lv43-49)","サファリゲート(昼Lv19-26)"]},{"id":164,"g":2,"n":"ヨルノズク","t":["normal","flying"],"s":[100,50,50,86,96,70],"ab":["ふみん","するどいめ","いろめがね"],"e":[],"w":["37ばんどうろ(夜Lv19)","38ばんどうろ(夜Lv21)","39ばんどうろ(夜Lv20)","5ばんどうろ(夜Lv46-48)","8ばんどうろ(夜Lv42-44)","11ばんどうろ(夜Lv47-49)","12ばんどうろ(夜Lv47-49)","13ばんどうろ(夜Lv47-49)","14ばんどうろ(夜Lv41-43)","15ばんどうろ(夜Lv47-49)","18ばんどうろ(夜Lv40-44)","25ばんどうろ(夜Lv43-47)","2ばんどうろ(夜Lv44-49)","スズのとう(昼Lv35-45)"]},{"id":165,"g":2,"n":"レディバ","t":["bug","flying"],"s":[40,20,30,40,80,55],"ab":["むしのしらせ","はやおき","びびり"],"e":["レディアン(Lv18)"],"w":["29ばんどうろ(岩Lv10)","30ばんどうろ(昼Lv4, 岩Lv10)","31ばんどうろ(昼Lv4, 岩Lv10)","36ばんどうろ(岩Lv10)","34ばんどうろ(岩Lv10)","35ばんどうろ(岩Lv10)","37ばんどうろ(岩Lv10)","38ばんどうろ(岩Lv10-15)","39ばんどうろ(岩Lv10-15)","4ばんどうろ(岩Lv41-43)","5ばんどうろ(岩Lv41-43)","6ばんどうろ(岩Lv41-43)","7ばんどうろ(岩Lv41-43)","8ばんどうろ(岩Lv41-43)","9ばんどうろ(岩Lv41-43)","10ばんどうろ(岩Lv41-43)","11ばんどうろ(岩Lv41-43)","12ばんどうろ(岩Lv41-43)","13ばんどうろ(岩Lv41-43)","1ばんどうろ(岩Lv41-43)","2ばんどうろ(昼Lv43-46, 岩Lv41-43)","3ばんどうろ(岩Lv41-43)","ワカバタウン(岩Lv10)","ヨシノシティ(岩Lv10)","キキョウシティ(岩Lv10)","エンジュシティ(岩Lv10)","アサギシティ(岩Lv10)","ハナダシティ(岩Lv41-43)","タマムシシティ(岩Lv41-43)","セキチクシティ(岩Lv41-43)","トキワシティ(岩Lv41-43)","コガネシティ(岩Lv10)","サファリゲート(岩Lv10)","マサラタウン(岩Lv41-43)","ニビシティ(岩Lv41-43)","シオンタウン(岩Lv41-43)","ヤマブキシティ(岩Lv41-43)"]},{"id":166,"g":2,"n":"レディアン","t":["bug","flying"],"s":[55,35,50,55,110,85],"ab":["むしのしらせ","はやおき","てつのこぶし"],"e":[],"w":["37ばんどうろ(昼Lv16-18)","2ばんどうろ(昼Lv47-49)"]},{"id":167,"g":2,"n":"イトマル","t":["bug","poison"],"s":[40,60,40,40,40,30],"ab":["むしのしらせ","ふみん","スナイパー"],"e":["アリアドス(Lv22)"],"w":["29ばんどうろ(岩Lv10)","30ばんどうろ(夜Lv3, 岩Lv10)","31ばんどうろ(夜Lv4, 岩Lv10)","36ばんどうろ(岩Lv10)","34ばんどうろ(岩Lv10)","35ばんどうろ(岩Lv10)","しぜんこうえん(夜Lv14)","37ばんどうろ(夜Lv16-18, 岩Lv10)","38ばんどうろ(岩Lv10-15)","39ばんどうろ(岩Lv10-15)","4ばんどうろ(岩Lv41-43)","5ばんどうろ(岩Lv41-43)","6ばんどうろ(岩Lv41-43)","7ばんどうろ(岩Lv41-43)","8ばんどうろ(岩Lv41-43)","9ばんどうろ(岩Lv41-43)","10ばんどうろ(岩Lv41-43)","11ばんどうろ(岩Lv41-43)","12ばんどうろ(岩Lv41-43)","1ばんどうろ(岩Lv41-43)","2ばんどうろ(夜Lv43-45, 岩Lv41-43)","3ばんどうろ(岩Lv41-43)","ワカバタウン(岩Lv10)","ヨシノシティ(岩Lv10)","キキョウシティ(岩Lv10)","エンジュシティ(岩Lv10)","アサギシティ(岩Lv10)","ハナダシティ(岩Lv41-43)","タマムシシティ(岩Lv41-43)","セキチクシティ(岩Lv41-43)","トキワシティ(岩Lv41-43)","ヒワダタウン(岩Lv10)","コガネシティ(岩Lv10)","サファリゲート(岩Lv10)","マサラタウン(岩Lv41-43)","ニビシティ(岩Lv41-43)","シオンタウン(岩Lv41-43)","ヤマブキシティ(岩Lv41-43)"]},{"id":168,"g":2,"n":"アリアドス","t":["bug","poison"],"s":[70,90,70,60,70,40],"ab":["むしのしらせ","ふみん","スナイパー"],"e":[],"w":["37ばんどうろ(夜Lv18)","2ばんどうろ(夜Lv47-49)"]},{"id":169,"g":2,"n":"クロバット","t":["poison","flying"],"s":[85,90,80,70,80,130],"ab":["せいしんりょく","すりぬけ"],"e":[],"w":["シロガネやま(昼夜Lv52-65)","ハナダのどうくつ(昼Lv55-67)"]},{"id":170,"g":2,"n":"チョンチー","t":["water","electric"],"s":[75,38,38,56,56,67],"ab":["ちくでん","はっこう","ちょすい"],"e":["ランターン(Lv27)"],"w":["つながりのどうくつ(釣Lv20-40)","41ばんどうろ(釣Lv20)","47ばんどうろ(釣Lv20-40)","チャンピオンロード(釣Lv20-40)","グレンじま(釣Lv40-44)","ワカバタウン(釣Lv20-40)","アサギシティ(釣Lv20-40)","タンバシティ(釣Lv20)","クチバシティ(釣Lv40-44)","サファリゲート(釣Lv19-26)","アーカラじま(釣Lv43-45)"]},{"id":171,"g":2,"n":"ランターン","t":["water","electric"],"s":[125,58,58,76,76,67],"ab":["ちくでん","はっこう","ちょすい"],"e":[],"w":["つながりのどうくつ(釣Lv40)","41ばんどうろ(釣Lv40)","47ばんどうろ(釣Lv40)","チャンピオンロード(釣Lv40)","グレンじま(釣Lv40)","ワカバタウン(釣Lv40)","アサギシティ(釣Lv40)","タンバシティ(釣Lv40)","クチバシティ(釣Lv40)","アーカラじま(釣Lv43-45)"]},{"id":172,"g":2,"n":"ピチュー","t":["electric"],"s":[20,40,15,35,35,60],"ab":["せいでんき","ひらいしん"],"e":["ピカチュウ"],"w":["31ばんどうろ(昼Lv5)","アーカラのもり(昼Lv43-45)"]},{"id":173,"g":2,"n":"ピィ","t":["fairy"],"s":[50,25,28,45,55,15],"ab":["メロメロボディ","マジックガード","フレンドガード"],"e":["ピッピ"],"w":[]},{"id":174,"g":2,"n":"ププリン","t":["normal","fairy"],"s":[90,30,15,40,20,15],"ab":["メロメロボディ","かちき","フレンドガード"],"e":["プリン"],"w":["アーカラじま(昼Lv43-45)"]},{"id":175,"g":2,"n":"トゲピー","t":["fairy"],"s":[35,20,65,40,65,20],"ab":["はりきり","てんのめぐみ","きょううん"],"e":["トゲチック"],"w":["さいはてのことう(昼Lv5)"]},{"id":176,"g":2,"n":"トゲチック","t":["fairy","flying"],"s":[55,40,85,80,105,40],"ab":["はりきり","てんのめぐみ","きょううん"],"e":["トゲキッス(どうぐ)"],"w":[]},{"id":177,"g":2,"n":"ネイティ","t":["psychic","flying"],"s":[40,50,45,70,45,70],"ab":["シンクロ","はやおき","マジックミラー"],"e":["ネイティオ(Lv25)"],"w":["アルフのいせき(昼夜Lv4-6)","うずまきじま(昼夜Lv24-26)","アーカラじま(昼Lv43-45)"]},{"id":178,"g":2,"n":"ネイティオ","t":["psychic","flying"],"s":[65,75,70,95,70,95],"ab":["シンクロ","はやおき","マジックミラー"],"e":[],"w":["うずまきじま(昼Lv27-28)"]},{"id":179,"g":2,"n":"メリープ","t":["electric"],"s":[55,40,40,65,45,35],"ab":["せいでんき","プラス"],"e":["モココ(Lv15)"],"w":["31ばんどうろ(昼Lv5)","32ばんどうろ(昼夜Lv5-7)"]},{"id":180,"g":2,"n":"モココ","t":["electric"],"s":[70,55,55,80,60,45],"ab":["せいでんき","プラス"],"e":["デンリュウ(Lv30)"],"w":["43ばんどうろ(昼夜Lv23)"]},{"id":181,"g":2,"n":"デンリュウ","t":["electric"],"s":[90,75,85,115,90,55],"ab":["せいでんき","プラス"],"e":[],"w":[]},{"id":182,"g":2,"n":"キレイハナ","t":["grass"],"s":[75,80,95,90,100,50],"ab":["ようりょくそ","いやしのこころ"],"e":[],"w":[]},{"id":183,"g":2,"n":"マリル","t":["water","fairy"],"s":[70,20,50,20,50,40],"ab":["あついしぼう","ちからもち","そうしょく"],"e":["マリルリ(Lv18)"],"w":["つながりのどうくつ(昼Lv8-9)","42ばんどうろ(夜Lv20)","スリバチやま(夜Lv21-28, 波Lv20-29)"]},{"id":184,"g":2,"n":"マリルリ","t":["water","fairy"],"s":[100,50,80,60,80,50],"ab":["あついしぼう","ちからもち","そうしょく"],"e":[],"w":[]},{"id":185,"g":2,"n":"ウソッキー","t":["rock"],"s":[70,100,115,30,65,30],"ab":["がんじょう","いしあたま","びびり"],"e":[],"w":[]},{"id":186,"g":2,"n":"ニョロトノ","t":["water"],"s":[90,75,75,90,100,70],"ab":["ちょすい","しめりけ","あめふらし"],"e":[],"w":[]},{"id":187,"g":2,"n":"ハネッコ","t":["grass","flying"],"s":[35,35,40,35,55,50],"ab":["ようりょくそ","リーフガード","すりぬけ"],"e":["ポポッコ(Lv18)"],"w":["29ばんどうろ(昼Lv2-3)","11ばんどうろ(昼Lv45-49)","12ばんどうろ(昼Lv47)","13ばんどうろ(昼Lv47)","14ばんどうろ(昼Lv41-43)","15ばんどうろ(昼Lv47)"]},{"id":188,"g":2,"n":"ポポッコ","t":["grass","flying"],"s":[55,45,50,45,65,80],"ab":["ようりょくそ","リーフガード","すりぬけ"],"e":["ワタッコ(Lv27)"],"w":["48ばんどうろ(昼Lv22-26)","14ばんどうろ(昼Lv43-45)","サファリゲート(昼Lv19-26)"]},{"id":189,"g":2,"n":"ワタッコ","t":["grass","flying"],"s":[75,55,70,55,95,110],"ab":["ようりょくそ","リーフガード","すりぬけ"],"e":[],"w":[]},{"id":190,"g":2,"n":"エイパム","t":["normal"],"s":[55,70,55,40,55,85],"ab":["にげあし","ものひろい","スキルリンク"],"e":["エテボース"],"w":["46ばんどうろ(岩Lv20)","33ばんどうろ(岩Lv10)","47ばんどうろ(岩Lv20)","48ばんどうろ(岩Lv20)","42ばんどうろ(岩Lv15)","44ばんどうろ(岩Lv20)","45ばんどうろ(岩Lv20)","26ばんどうろ(岩Lv20)","フスベシティ(岩Lv15)","チョウジタウン(岩Lv15)","スズのとう(昼Lv35-45)","サファリゲート(昼Lv19-26)","ヒワダタウン(岩Lv10)","アーカラじま(昼Lv43-45)"]},{"id":191,"g":2,"n":"ヒマナッツ","t":["grass"],"s":[30,30,30,30,30,30],"ab":["ようりょくそ","サンパワー","はやおき"],"e":["キマワリ(どうぐ)"],"w":["しぜんこうえん(昼Lv16-17)","24ばんどうろ(昼Lv43-45)"]},{"id":192,"g":2,"n":"キマワリ","t":["grass"],"s":[75,75,55,105,85,30],"ab":["ようりょくそ","サンパワー","はやおき"],"e":[],"w":[]},{"id":193,"g":2,"n":"ヤンヤンマ","t":["bug","flying"],"s":[65,65,45,75,45,95],"ab":["かそく","ふくがん","おみとおし"],"e":["メガヤンマ"],"w":["35ばんどうろ(昼夜Lv14-18)","サファリゲート(昼Lv19-26)"]},{"id":194,"g":2,"n":"ウパー","t":["water","ground"],"s":[55,45,45,25,25,15],"ab":["しめりけ","ちょすい","てんねん"],"e":["ヌオー(Lv20)"],"w":["アルフのいせき(夜Lv4-6, 波Lv15-19)","32ばんどうろ(昼夜Lv5-7)","つながりのどうくつ(波Lv15-19)","がけのどうくつ(昼Lv23-25, 波Lv20-30)","チャンピオンロード(波Lv30-40)","サファリゲート(昼Lv19-40, 波Lv35-40)","セキチクシティ(波Lv41-45)"]},{"id":195,"g":2,"n":"ヌオー","t":["water","ground"],"s":[95,85,85,65,65,35],"ab":["しめりけ","ちょすい","てんねん"],"e":[],"w":["アルフのいせき(波Lv15-24)","32ばんどうろ(波Lv20-24)","つながりのどうくつ(昼Lv20, 波Lv15-24)","がけのどうくつ(昼Lv23-25, 波Lv20-40)","シロガネやま(昼夜Lv53-62, 波Lv60-65)","チャンピオンロード(波Lv30-40)","12ばんどうろ(夜Lv45-49, 釣Lv40-44)","13ばんどうろ(夜Lv45-49, 波Lv47, 釣Lv40-44)","14ばんどうろ(夜Lv48, 波Lv47, 釣Lv40-44)","15ばんどうろ(夜Lv45-49, 波Lv47, 釣Lv40-44)","19ばんどうろ(釣Lv40-44)","20ばんどうろ(釣Lv40-44)","21ばんどうろ(釣Lv40-44)","サファリゲート(波Lv35-40, 釣Lv35-40)","セキチクシティ(波Lv41-45, 釣Lv40-44)","マサラタウン(釣Lv40-44)"]},{"id":196,"g":2,"n":"エーフィ","t":["psychic"],"s":[65,65,60,130,95,110],"ab":["シンクロ","マジックミラー"],"e":[],"w":[]},{"id":197,"g":2,"n":"ブラッキー","t":["dark"],"s":[95,65,110,60,130,65],"ab":["シンクロ","せいしんりょく"],"e":[],"w":[]},{"id":198,"g":2,"n":"ヤミカラス","t":["dark","flying"],"s":[60,85,42,85,42,91],"ab":["ふみん","きょううん","いたずらごころ"],"e":["ドンカラス(どうぐ)"],"w":["しぜんこうえん(夜Lv17)","27ばんどうろ(夜Lv38)","26ばんどうろ(夜Lv38)","7ばんどうろ(夜Lv48-50)","16ばんどうろ(夜Lv42-44)","サファリゲート(昼Lv19-26)"]},{"id":199,"g":2,"n":"ヤドキング","t":["water","psychic"],"s":[95,75,80,100,110,30],"ab":["どんかん","マイペース","さいせいりょく"],"e":[],"w":["ハナダのどうくつ(波Lv67, 釣Lv67)"]},{"id":200,"g":2,"n":"ムウマ","t":["ghost"],"s":[60,60,60,85,85,85],"ab":["ふゆう"],"e":["ムウマージ(どうぐ)"],"w":["やけたとう(昼夜Lv16-18)","シロガネやま(夜Lv65)","グレンじま(夜Lv41-44)","スズのとう(昼Lv35-45)","シントいせき(昼夜Lv45-60)"]},{"id":201,"g":2,"n":"アンノーン","t":["psychic"],"s":[48,72,48,72,48,48],"ab":["ふゆう"],"e":[],"w":["アルフのいせき(昼夜Lv4-6)","シントいせき(昼Lv5)"]},{"id":202,"g":2,"n":"ソーナンス","t":["psychic"],"s":[190,33,58,33,58,33],"ab":["かげふみ","テレパシー"],"e":[],"w":["くらやみのほらあな(夜Lv30-35)","ハナダのどうくつ(昼Lv52-58)"]},{"id":203,"g":2,"n":"キリンリキ","t":["normal","psychic"],"s":[70,80,65,90,65,85],"ab":["せいしんりょく","はやおき","そうしょく"],"e":[],"w":["48ばんどうろ(昼Lv22-26)","43ばんどうろ(昼夜Lv22)","サファリゲート(昼Lv19-26)"]},{"id":204,"g":2,"n":"クヌギダマ","t":["bug"],"s":[50,65,90,35,35,15],"ab":["がんじょう","ぼうじん"],"e":["フォレトス(Lv31)"],"w":["29ばんどうろ(岩Lv10)","46ばんどうろ(岩Lv20)","30ばんどうろ(岩Lv10)","31ばんどうろ(岩Lv10)","36ばんどうろ(岩Lv10)","32ばんどうろ(岩Lv10)","33ばんどうろ(岩Lv10)","ウバメのもり(岩Lv10)","34ばんどうろ(岩Lv10)","35ばんどうろ(岩Lv10)","37ばんどうろ(岩Lv10)","38ばんどうろ(岩Lv10-15)","39ばんどうろ(岩Lv10-15)","47ばんどうろ(岩Lv20)","48ばんどうろ(岩Lv20)","42ばんどうろ(岩Lv15)","43ばんどうろ(岩Lv20)","いかりのみずうみ(岩Lv20)","44ばんどうろ(岩Lv20)","45ばんどうろ(岩Lv20)","27ばんどうろ(岩Lv10)","26ばんどうろ(岩Lv20)","4ばんどうろ(岩Lv41-43)","5ばんどうろ(岩Lv41-43)","6ばんどうろ(岩Lv41-43)","7ばんどうろ(岩Lv41-43)","8ばんどうろ(岩Lv41-43)","9ばんどうろ(岩Lv41-43)","10ばんどうろ(岩Lv41-43)","11ばんどうろ(岩Lv41-43)","12ばんどうろ(岩Lv41-43)","13ばんどうろ(岩Lv41-43)","1ばんどうろ(岩Lv41-43)","2ばんどうろ(岩Lv41-43)","3ばんどうろ(岩Lv41-43)","ワカバタウン(岩Lv10)","ヨシノシティ(岩Lv10)","エンジュシティ(岩Lv10)","アサギシティ(岩Lv10)","フスベシティ(岩Lv15)","ハナダシティ(岩Lv41-43)","タマムシシティ(岩Lv41-43)","セキチクシティ(岩Lv41-43)","トキワシティ(岩Lv41-43)","チョウジタウン(岩Lv15)","サファリゲート(昼Lv19-26, 岩Lv10)","ヒワダタウン(岩Lv10)","コガネシティ(岩Lv10)","マサラタウン(岩Lv41-43)","ニビシティ(岩Lv41-43)","シオンタウン(岩Lv41-43)","ヤマブキシティ(岩Lv41-43)"]},{"id":205,"g":2,"n":"フォレトス","t":["bug","steel"],"s":[75,90,140,60,60,40],"ab":["がんじょう","ぼうじん"],"e":[],"w":["シロガネやま(岩Lv40)","28ばんどうろ(岩Lv40)","50ばんどうろ(岩Lv45-60)"]},{"id":206,"g":2,"n":"ノコッチ","t":["normal"],"s":[100,70,70,65,65,45],"ab":["てんのめぐみ","にげあし","びびり"],"e":[],"w":["くらやみのほらあな(昼Lv2-4)","サファリゲート(昼Lv35-40)"]},{"id":207,"g":2,"n":"グライガー","t":["ground","flying"],"s":[65,75,105,35,65,85],"ab":["かいりきバサミ","すながくれ","めんえき"],"e":["グライオン"],"w":["42ばんどうろ(昼夜Lv21)","45ばんどうろ(昼Lv31)","サファリゲート(昼Lv19-26)"]},{"id":208,"g":2,"n":"ハガネール","t":["steel","ground"],"s":[75,85,200,55,65,30],"ab":["いしあたま","がんじょう","ちからずく"],"e":[],"w":["がけのどうくつ(昼Lv23-26)","チャンピオンロード(昼Lv45)"]},{"id":209,"g":2,"n":"ブルー","t":["fairy"],"s":[60,80,50,40,40,30],"ab":["いかく","にげあし","びびり"],"e":["グランブル(Lv23)"],"w":["34ばんどうろ(昼夜Lv13-14)","35ばんどうろ(昼Lv15)","5ばんどうろ(昼Lv44-46)","6ばんどうろ(昼Lv43-46)","7ばんどうろ(昼Lv40-50)","8ばんどうろ(昼Lv48-50)"]},{"id":210,"g":2,"n":"グランブル","t":["fairy"],"s":[90,120,75,60,60,45],"ab":["いかく","はやあし","びびり"],"e":[],"w":["6ばんどうろ(昼Lv46-48)"]},{"id":211,"g":2,"n":"ハリーセン","t":["water","poison"],"s":[65,95,85,55,55,85],"ab":["どくのトゲ","すいすい","いかく"],"e":[],"w":["32ばんどうろ(釣Lv20-40)","サファリゲート(釣Lv19-26)"]},{"id":212,"g":2,"n":"ハッサム","t":["bug","steel"],"s":[70,130,100,55,80,65],"ab":["むしのしらせ","テクニシャン","ライトメタル"],"e":[],"w":[]},{"id":213,"g":2,"n":"ツボツボ","t":["bug","rock"],"s":[20,10,230,10,230,5],"ab":["がんじょう","くいしんぼう","あまのじゃく"],"e":[],"w":["タンバシティ(岩Lv20-22)","クチバシティ(岩Lv42-46)","サファリゲート(昼Lv19-26)"]},{"id":214,"g":2,"n":"ヘラクロス","t":["bug","fighting"],"s":[80,125,75,40,95,85],"ab":["むしのしらせ","こんじょう","じしんかじょう"],"e":[],"w":["46ばんどうろ(岩Lv20)","47ばんどうろ(岩Lv20)","48ばんどうろ(岩Lv20)","42ばんどうろ(岩Lv15)","44ばんどうろ(岩Lv20)","45ばんどうろ(岩Lv20)","シロガネやま(岩Lv40)","26ばんどうろ(岩Lv20)","28ばんどうろ(岩Lv40)","フスベシティ(岩Lv15)","チョウジタウン(岩Lv15)","サファリゲート(昼Lv19-26)","ヒワダタウン(岩Lv10)","ウラウラじま(昼Lv43-45)","アーカラのもり(昼Lv43-45)"]},{"id":215,"g":2,"n":"ニューラ","t":["dark","ice"],"s":[55,95,55,35,75,115],"ab":["せいしんりょく","するどいめ","わるいてぐせ"],"e":["マニューラ"],"w":["こおりのぬけみち(昼夜Lv32-36)","サファリゲート(昼Lv35-40)","ラナキラマウンテン(昼Lv43-45)"]},{"id":216,"g":2,"n":"ヒメグマ","t":["normal"],"s":[60,80,50,50,50,40],"ab":["ものひろい","はやあし","みつあつめ"],"e":["リングマ(Lv30)"],"w":["くらやみのほらあな(昼Lv2)","サファリゲート(昼Lv19-26)"]},{"id":217,"g":2,"n":"リングマ","t":["normal"],"s":[90,130,75,75,75,55],"ab":["こんじょう","はやあし","きんちょうかん"],"e":["ガチグマ(どうぐ)"],"w":["45ばんどうろ(昼Lv35)","くらやみのほらあな(昼Lv30-35)","シロガネやま(昼夜Lv50-69)","49ばんどうろ(昼Lv45-60)","50ばんどうろ(昼Lv45-60)","シントいせき(昼夜Lv45-60)"]},{"id":218,"g":2,"n":"マグマッグ","t":["fire"],"s":[40,40,40,70,40,20],"ab":["マグマのよろい","ほのおのからだ","くだけるよろい"],"e":["マグカルゴ(Lv38)"],"w":["やけたとう(昼夜Lv13-15)","16ばんどうろ(昼Lv42-44)","グレンじま(昼夜Lv43-50)"]},{"id":219,"g":2,"n":"マグカルゴ","t":["fire","rock"],"s":[60,50,120,90,80,30],"ab":["マグマのよろい","ほのおのからだ","くだけるよろい"],"e":[],"w":["グレンじま(昼夜Lv40-41)","しんシント(昼Lv45-60)"]},{"id":220,"g":2,"n":"ウリムー","t":["ice","ground"],"s":[50,50,40,30,30,50],"ab":["どんかん","ゆきがくれ","あついしぼう"],"e":["イノムー(Lv33)"],"w":["こおりのぬけみち(昼Lv21-36)"]},{"id":221,"g":2,"n":"イノムー","t":["ice","ground"],"s":[100,100,80,60,60,50],"ab":["どんかん","ゆきがくれ","あついしぼう"],"e":["マンムー"],"w":["ふたごじま(昼Lv40-44)","シロガネやま(昼夜Lv68)","サファリゲート(昼Lv35-40)","ゆきのどうくつ(昼Lv50-60)","49ばんどうろ(昼Lv45-60)"]},{"id":222,"g":2,"n":"サニーゴ","t":["water","rock"],"s":[65,55,95,65,95,35],"ab":["はりきり","しぜんかいふく","さいせいりょく"],"e":[],"w":["34ばんどうろ(釣Lv20-40)","40ばんどうろ(釣Lv20-40)","うずまきじま(昼夜Lv25)","ヨシノシティ(釣Lv20-40)","アサギシティ(釣Lv20-40)","サファリゲート(波Lv19-26)","メレメレじま(釣Lv43-45)","ポニじま(釣Lv43-45)","メレメレかい(釣Lv43-45)","ウラウラじま(釣Lv43-45)","アーカラじま(釣Lv43-45)"]},{"id":223,"g":2,"n":"テッポウオ","t":["water"],"s":[35,65,35,65,35,65],"ab":["はりきり","スナイパー","ムラっけ"],"e":["オクタン(Lv25)"],"w":["42ばんどうろ(波Lv21-25)","サファリゲート(波Lv19-26, 釣Lv19-26)","メレメレじま(釣Lv43-45)","メレメレかい(釣Lv43-45)","ウラウラじま(釣Lv43-45)"]},{"id":224,"g":2,"n":"オクタン","t":["water"],"s":[75,105,75,105,75,45],"ab":["きゅうばん","スナイパー","ムラっけ"],"e":[],"w":["ウラウラじま(釣Lv43-45)"]},{"id":225,"g":2,"n":"デリバード","t":["ice","flying"],"s":[45,55,45,65,45,75],"ab":["やるき","はりきり","ふみん"],"e":[],"w":["こおりのぬけみち(夜Lv21-36)","ふたごじま(昼Lv40-43)","ラナキラマウンテン(昼Lv43-45)"]},{"id":226,"g":2,"n":"マンタイン","t":["water","flying"],"s":[85,40,70,80,140,70],"ab":["すいすい","ちょすい","みずのベール"],"e":[],"w":["41ばんどうろ(波Lv22-26)","うずまきじま(波Lv15-24)"]},{"id":227,"g":2,"n":"エアームド","t":["steel","flying"],"s":[65,80,140,40,70,70],"ab":["するどいめ","がんじょう","くだけるよろい"],"e":[],"w":["うずまきじま(昼夜Lv28-29)","43ばんどうろ(昼夜Lv24)","45ばんどうろ(昼Lv37)","シロガネやま(昼夜Lv54-65)","サファリゲート(昼Lv19-26)","ポニじま(昼Lv43-45)"]},{"id":228,"g":2,"n":"デルビル","t":["dark","fire"],"s":[45,60,30,80,50,65],"ab":["はやおき","もらいび","きんちょうかん"],"e":["ヘルガー(Lv24)"],"w":["36ばんどうろ(夜Lv5)","やけたとう(昼夜Lv15)","7ばんどうろ(夜Lv40-42)","17ばんどうろ(昼夜Lv42-48)","シントいせき(夜Lv45-60)"]},{"id":229,"g":2,"n":"ヘルガー","t":["dark","fire"],"s":[75,90,50,110,80,95],"ab":["はやおき","もらいび","きんちょうかん"],"e":[],"w":["シロガネやま(昼夜Lv52-69)","シントいせき(夜Lv45-70)"]},{"id":230,"g":2,"n":"キングドラ","t":["water","dragon"],"s":[75,95,95,95,95,85],"ab":["すいすい","スナイパー","しめりけ"],"e":[],"w":[]},{"id":231,"g":2,"n":"ゴマゾウ","t":["ground"],"s":[90,60,60,40,40,40],"ab":["ものひろい","すながくれ"],"e":["ドンファン(Lv25)"],"w":["46ばんどうろ(昼Lv2-3)","サファリゲート(昼Lv19-26)"]},{"id":232,"g":2,"n":"ドンファン","t":["ground"],"s":[90,120,120,60,60,50],"ab":["がんじょう","すながくれ"],"e":[],"w":["45ばんどうろ(昼Lv34-35)","シロガネやま(昼Lv52-53)","チャンピオンロード(昼Lv43)"]},{"id":233,"g":2,"n":"ポリゴン2","t":["normal"],"s":[85,80,90,105,95,60],"ab":["トレース","ダウンロード","アナライズ"],"e":["ポリゴンZ"],"w":[]},{"id":234,"g":2,"n":"オドシシ","t":["normal"],"s":[73,95,62,85,65,85],"ab":["いかく","おみとおし","そうしょく"],"e":["アヤシシ"],"w":["37ばんどうろ(昼夜Lv16-18)","49ばんどうろ(昼Lv45-60)","50ばんどうろ(昼Lv45-60)","シントいせき(昼夜Lv45-60)"]},{"id":235,"g":2,"n":"ドーブル","t":["normal"],"s":[55,20,35,20,45,75],"ab":["マイペース","テクニシャン","ムラっけ"],"e":[],"w":["アルフのいせき(岩Lv30-40)"]},{"id":236,"g":2,"n":"バルキー","t":["fighting"],"s":[35,35,35,35,35,35],"ab":["こんじょう","ふくつのこころ","やるき"],"e":["エビワラー(Lv20)","サワムラー(Lv20)","カポエラー(Lv20)"],"w":["さいはてのことう(昼Lv5)"]},{"id":237,"g":2,"n":"カポエラー","t":["fighting"],"s":[50,95,95,35,110,70],"ab":["いかく","テクニシャン","ふくつのこころ"],"e":[],"w":[]},{"id":238,"g":2,"n":"ムチュール","t":["ice","psychic"],"s":[45,30,15,85,65,65],"ab":["どんかん","よちむ","うるおいボディ"],"e":["ルージュラ(Lv30)"],"w":["ふたごじま(昼Lv45-47)","ゆきのどうくつ(昼Lv50-60)"]},{"id":239,"g":2,"n":"エレキッド","t":["electric"],"s":[45,63,37,65,55,95],"ab":["せいでんき","やるき"],"e":["エレブー(Lv30)"],"w":["さいはてのことう(昼Lv5)"]},{"id":240,"g":2,"n":"ブビィ","t":["fire"],"s":[45,75,37,70,55,83],"ab":["ほのおのからだ","やるき"],"e":["ブーバー(Lv30)"],"w":["グレンじま(昼Lv41-44)","さいはてのことう(昼Lv5)","アーカラじま(昼Lv43-45)"]},{"id":241,"g":2,"n":"ミルタンク","t":["normal"],"s":[95,80,105,40,70,100],"ab":["あついしぼう","きもったま","そうしょく"],"e":[],"w":["38ばんどうろ(昼Lv21)","39ばんどうろ(昼Lv21)","47ばんどうろ(昼Lv40)","サファリゲート(昼Lv19-26)","ポニじま(昼Lv43-45)"]},{"id":242,"g":2,"n":"ハピナス","t":["normal"],"s":[255,10,10,75,135,55],"ab":["しぜんかいふく","てんのめぐみ","いやしのこころ"],"e":[],"w":[]},{"id":243,"g":2,"n":"ライコウ","t":["electric"],"s":[90,85,75,115,100,115],"ab":["プレッシャー","せいしんりょく"],"e":[],"w":[]},{"id":244,"g":2,"n":"エンテイ","t":["fire"],"s":[115,115,85,90,75,100],"ab":["プレッシャー","せいしんりょく"],"e":[],"w":[]},{"id":245,"g":2,"n":"スイクン","t":["water"],"s":[100,75,115,90,115,85],"ab":["プレッシャー","せいしんりょく"],"e":[],"w":[]},{"id":246,"g":2,"n":"ヨーギラス","t":["rock","ground"],"s":[50,64,50,45,50,41],"ab":["こんじょう","すながくれ"],"e":["サナギラス(Lv30)"],"w":["くらやみのほらあな(昼Lv2-4)","シロガネやま(昼夜Lv15-20)","サファリゲート(昼Lv19-26)"]},{"id":247,"g":2,"n":"サナギラス","t":["rock","ground"],"s":[70,84,70,65,70,51],"ab":["だっぴ"],"e":["バンギラス(Lv55)"],"w":["シロガネやま(昼夜Lv35-40)","サファリゲート(昼Lv35-40)"]},{"id":248,"g":2,"n":"バンギラス","t":["rock","dark"],"s":[100,134,110,95,100,61],"ab":["すなおこし","きんちょうかん"],"e":[],"w":[]},{"id":249,"g":2,"n":"ルギア","t":["psychic","flying"],"s":[106,90,130,90,154,110],"ab":["プレッシャー","マルチスケイル"],"e":[],"w":[]},{"id":250,"g":2,"n":"ホウオウ","t":["fire","flying"],"s":[106,130,90,110,154,90],"ab":["プレッシャー","さいせいりょく"],"e":[],"w":[]},{"id":251,"g":2,"n":"セレビィ","t":["psychic","grass"],"s":[100,100,100,100,100,100],"ab":["しぜんかいふく"],"e":[],"w":[]},{"id":252,"g":3,"n":"キモリ","t":["grass"],"s":[40,45,35,65,55,70],"ab":["しんりょく","かるわざ"],"e":["ジュプトル(Lv16)"],"w":["さいはてのことう(昼Lv5)"]},{"id":253,"g":3,"n":"ジュプトル","t":["grass"],"s":[50,65,45,85,65,95],"ab":["しんりょく","かるわざ"],"e":["ジュカイン(Lv36)"],"w":[]},{"id":254,"g":3,"n":"ジュカイン","t":["grass"],"s":[70,85,65,105,85,120],"ab":["しんりょく","かるわざ"],"e":[],"w":[]},{"id":255,"g":3,"n":"アチャモ","t":["fire"],"s":[45,60,40,70,50,45],"ab":["もうか","かそく"],"e":["ワカシャモ(Lv16)"],"w":["さいはてのことう(昼Lv5)"]},{"id":256,"g":3,"n":"ワカシャモ","t":["fire","fighting"],"s":[60,85,60,85,60,55],"ab":["もうか","かそく"],"e":["バシャーモ(Lv36)"],"w":[]},{"id":257,"g":3,"n":"バシャーモ","t":["fire","fighting"],"s":[80,120,70,110,70,80],"ab":["もうか","かそく"],"e":[],"w":[]},{"id":258,"g":3,"n":"ミズゴロウ","t":["water"],"s":[50,70,50,50,50,40],"ab":["げきりゅう","しめりけ"],"e":["ヌマクロー(Lv16)"],"w":["さいはてのことう(昼Lv5)"]},{"id":259,"g":3,"n":"ヌマクロー","t":["water","ground"],"s":[70,85,70,60,70,50],"ab":["げきりゅう","しめりけ"],"e":["ラグラージ(Lv36)"],"w":[]},{"id":260,"g":3,"n":"ラグラージ","t":["water","ground"],"s":[100,110,90,85,90,60],"ab":["げきりゅう","しめりけ"],"e":[],"w":[]},{"id":261,"g":3,"n":"ポチエナ","t":["dark"],"s":[35,55,35,30,30,35],"ab":["にげあし","はやあし","びびり"],"e":["グラエナ(Lv18)"],"w":["1ばんどうろ(昼夜Lv42-46)"]},{"id":262,"g":3,"n":"グラエナ","t":["dark"],"s":[70,90,70,60,60,70],"ab":["いかく","はやあし","じしんかじょう"],"e":[],"w":[]},{"id":263,"g":3,"n":"ジグザグマ","t":["normal"],"s":[38,30,41,30,41,60],"ab":["ものひろい","くいしんぼう","はやあし"],"e":["マッスグマ(Lv20)"],"w":["2ばんどうろ(昼夜Lv43-47)"]},{"id":264,"g":3,"n":"マッスグマ","t":["normal"],"s":[78,70,61,50,61,100],"ab":["ものひろい","くいしんぼう","はやあし"],"e":[],"w":[]},{"id":265,"g":3,"n":"ケムッソ","t":["bug"],"s":[45,45,35,20,30,20],"ab":["りんぷん","にげあし"],"e":["カラサリス(Lv7)","マユルド(Lv7)"],"w":["トキワのもり(昼Lv45)"]},{"id":266,"g":3,"n":"カラサリス","t":["bug"],"s":[50,35,55,25,25,15],"ab":["だっぴ"],"e":["アゲハント(Lv10)"],"w":[]},{"id":267,"g":3,"n":"アゲハント","t":["bug","flying"],"s":[60,70,50,100,50,65],"ab":["むしのしらせ","とうそうしん"],"e":[],"w":["アーカラのもり(昼Lv43-45)"]},{"id":268,"g":3,"n":"マユルド","t":["bug"],"s":[50,35,55,25,25,15],"ab":["だっぴ"],"e":["ドクケイル(Lv10)"],"w":[]},{"id":269,"g":3,"n":"ドクケイル","t":["bug","poison"],"s":[60,50,70,50,90,65],"ab":["りんぷん","ふくがん"],"e":[],"w":["アーカラのもり(昼Lv43-45)"]},{"id":270,"g":3,"n":"ハスボー","t":["water","grass"],"s":[40,30,30,40,50,30],"ab":["すいすい","あめうけざら","マイペース"],"e":["ハスブレロ(Lv14)"],"w":["セキチクシティ(昼Lv42-45)"]},{"id":271,"g":3,"n":"ハスブレロ","t":["water","grass"],"s":[60,50,50,60,70,50],"ab":["すいすい","あめうけざら","マイペース"],"e":["ルンパッパ(どうぐ)"],"w":["セキチクシティ(昼Lv42-45)"]},{"id":272,"g":3,"n":"ルンパッパ","t":["water","grass"],"s":[80,70,70,90,100,70],"ab":["すいすい","あめうけざら","マイペース"],"e":[],"w":[]},{"id":273,"g":3,"n":"タネボー","t":["grass"],"s":[40,40,50,30,30,30],"ab":["ようりょくそ","はやおき","わるいてぐせ"],"e":["コノハナ(Lv14)"],"w":["12ばんどうろ(昼夜Lv45-49)","13ばんどうろ(昼夜Lv45-49, 岩Lv41-43)"]},{"id":274,"g":3,"n":"コノハナ","t":["grass","dark"],"s":[70,70,40,60,40,60],"ab":["ようりょくそ","はやおき","わるいてぐせ"],"e":["ダーテング(どうぐ)"],"w":[]},{"id":275,"g":3,"n":"ダーテング","t":["grass","dark"],"s":[90,100,60,90,60,80],"ab":["ようりょくそ","かぜのり","わるいてぐせ"],"e":[],"w":[]},{"id":276,"g":3,"n":"スバメ","t":["normal","flying"],"s":[40,55,30,30,30,85],"ab":["こんじょう","きもったま"],"e":["オオスバメ(Lv22)"],"w":["22ばんどうろ(昼夜Lv43-49)","メレメレじま(昼Lv43-45)"]},{"id":277,"g":3,"n":"オオスバメ","t":["normal","flying"],"s":[60,85,60,75,50,125],"ab":["こんじょう","きもったま"],"e":[],"w":[]},{"id":278,"g":3,"n":"キャモメ","t":["water","flying"],"s":[40,30,30,55,30,85],"ab":["するどいめ","うるおいボディ","あめうけざら"],"e":["ペリッパー(Lv25)"],"w":["19ばんどうろ(波Lv43-45)","メレメレじま(波Lv43-45)","ポニじま(波Lv43-45)","メレメレかい(波Lv43-45)","ウラウラじま(波Lv43-45)","アーカラじま(昼Lv43-45, 波Lv43-45)"]},{"id":279,"g":3,"n":"ペリッパー","t":["water","flying"],"s":[60,50,100,95,70,65],"ab":["するどいめ","あめふらし","あめうけざら"],"e":[],"w":["ポニじま(波Lv43-45)","ウラウラじま(波Lv43-45)"]},{"id":280,"g":3,"n":"ラルトス","t":["psychic","fairy"],"s":[28,25,25,45,35,40],"ab":["シンクロ","トレース","テレパシー"],"e":["キルリア(Lv20)"],"w":["7ばんどうろ(昼夜Lv40-42)"]},{"id":281,"g":3,"n":"キルリア","t":["psychic","fairy"],"s":[38,35,35,65,55,50],"ab":["シンクロ","トレース","テレパシー"],"e":["サーナイト(Lv30)","エルレイド(どうぐ)"],"w":[]},{"id":282,"g":3,"n":"サーナイト","t":["psychic","fairy"],"s":[68,65,65,125,115,80],"ab":["シンクロ","トレース","テレパシー"],"e":[],"w":[]},{"id":283,"g":3,"n":"アメタマ","t":["bug","water"],"s":[40,30,32,50,52,65],"ab":["すいすい","あめうけざら"],"e":["アメモース(Lv22)"],"w":["24ばんどうろ(昼Lv48)","ポニじま(昼Lv43-45)"]},{"id":284,"g":3,"n":"アメモース","t":["bug","flying"],"s":[70,60,62,100,82,80],"ab":["いかく","きんちょうかん"],"e":[],"w":[]},{"id":285,"g":3,"n":"キノココ","t":["grass"],"s":[60,40,60,40,60,35],"ab":["ほうし","ポイズンヒール","はやあし"],"e":["キノガッサ(Lv23)"],"w":["14ばんどうろ(昼夜Lv41-48)"]},{"id":286,"g":3,"n":"キノガッサ","t":["grass","fighting"],"s":[60,130,80,60,60,70],"ab":["ほうし","ポイズンヒール","テクニシャン"],"e":[],"w":[]},{"id":287,"g":3,"n":"ナマケロ","t":["normal"],"s":[60,60,60,35,35,30],"ab":["なまけ"],"e":["ヤルキモノ(Lv18)"],"w":["11ばんどうろ(昼夜Lv47-49)"]},{"id":288,"g":3,"n":"ヤルキモノ","t":["normal"],"s":[80,80,80,55,55,90],"ab":["やるき"],"e":["ケッキング(Lv36)"],"w":[]},{"id":289,"g":3,"n":"ケッキング","t":["normal"],"s":[150,160,100,95,65,100],"ab":["なまけ"],"e":[],"w":[]},{"id":290,"g":3,"n":"ツチニン","t":["bug","ground"],"s":[31,45,90,30,30,40],"ab":["ふくがん","にげあし"],"e":["テッカニン(Lv20)","ヌケニン"],"w":["3ばんどうろ(夜Lv45)","50ばんどうろ(岩Lv45-60)"]},{"id":291,"g":3,"n":"テッカニン","t":["bug","flying"],"s":[61,90,45,50,50,160],"ab":["かそく","すりぬけ"],"e":[],"w":[]},{"id":292,"g":3,"n":"ヌケニン","t":["bug","ghost"],"s":[1,90,45,30,30,40],"ab":["ふしぎなまもり"],"e":[],"w":[]},{"id":293,"g":3,"n":"ゴニョニョ","t":["normal"],"s":[64,51,23,51,23,28],"ab":["ぼうおん","びびり"],"e":["ドゴーム(Lv20)"],"w":["セキチクシティ(昼Lv48)"]},{"id":294,"g":3,"n":"ドゴーム","t":["normal"],"s":[84,71,43,71,43,48],"ab":["ぼうおん","きもったま"],"e":["バクオング(Lv40)"],"w":["ラナキラマウンテン(昼Lv43-45)"]},{"id":295,"g":3,"n":"バクオング","t":["normal"],"s":[104,91,63,91,73,68],"ab":["ぼうおん","きもったま"],"e":[],"w":[]},{"id":296,"g":3,"n":"マクノシタ","t":["fighting"],"s":[72,60,30,20,30,25],"ab":["あついしぼう","こんじょう","ちからずく"],"e":["ハリテヤマ(Lv24)"],"w":["セキチクシティ(昼Lv42-45)","ウラウラじま(昼Lv43-45)"]},{"id":297,"g":3,"n":"ハリテヤマ","t":["fighting"],"s":[144,120,60,40,60,50],"ab":["あついしぼう","こんじょう","ちからずく"],"e":[],"w":[]},{"id":298,"g":3,"n":"ルリリ","t":["normal","fairy"],"s":[50,20,40,20,40,20],"ab":["あついしぼう","ちからもち","そうしょく"],"e":["マリル"],"w":["さいはてのことう(昼Lv5)"]},{"id":299,"g":3,"n":"ノズパス","t":["rock"],"s":[30,45,135,45,90,30],"ab":["がんじょう","じりょく","すなのちから"],"e":["ダイノーズ"],"w":["セキチクシティ(昼Lv48)","アーカラじま(昼Lv43-45)","ゆきのどうくつ(岩Lv50-60)","シントいせき(昼Lv45-60, 岩Lv45-50)"]},{"id":300,"g":3,"n":"エネコ","t":["normal"],"s":[50,45,45,35,35,50],"ab":["メロメロボディ","ノーマルスキン","ミラクルスキン"],"e":["エネコロロ(どうぐ)"],"w":["3ばんどうろ(昼Lv41-43)"]},{"id":301,"g":3,"n":"エネコロロ","t":["normal"],"s":[70,65,65,55,55,90],"ab":["メロメロボディ","ノーマルスキン","ミラクルスキン"],"e":[],"w":[]},{"id":302,"g":3,"n":"ヤミラミ","t":["dark","ghost"],"s":[50,75,75,65,65,50],"ab":["するどいめ","あとだし","いたずらごころ"],"e":[],"w":["イワヤマトンネル(昼夜Lv43)","ゆきのどうくつ(昼Lv50-60)"]},{"id":303,"g":3,"n":"クチート","t":["steel","fairy"],"s":[50,85,85,55,55,50],"ab":["かいりきバサミ","いかく","ちからずく"],"e":[],"w":["イワヤマトンネル(昼夜Lv42-46)","ポニのどうくつ(昼Lv43-45)"]},{"id":304,"g":3,"n":"ココドラ","t":["steel","rock"],"s":[50,70,100,40,40,30],"ab":["がんじょう","いしあたま","ヘィメタル"],"e":["コドラ(Lv32)"],"w":["9ばんどうろ(昼夜Lv46-48)","ゆきのどうくつ(岩Lv50-60)"]},{"id":305,"g":3,"n":"コドラ","t":["steel","rock"],"s":[60,90,140,50,50,40],"ab":["がんじょう","いしあたま","ヘィメタル"],"e":["ボスゴドラ(Lv42)"],"w":[]},{"id":306,"g":3,"n":"ボスゴドラ","t":["steel","rock"],"s":[70,110,180,60,60,50],"ab":["がんじょう","いしあたま","ヘィメタル"],"e":[],"w":[]},{"id":307,"g":3,"n":"アサナン","t":["fighting","psychic"],"s":[30,40,55,40,55,60],"ab":["ヨガパワー","テレパシー"],"e":["チャーレム(Lv37)"],"w":["セキチクシティ(昼Lv48)","ゆきのどうくつ(昼Lv50-70)"]},{"id":308,"g":3,"n":"チャーレム","t":["fighting","psychic"],"s":[60,60,75,60,75,80],"ab":["ヨガパワー","テレパシー"],"e":[],"w":["セキチクシティ(昼Lv48)","ゆきのどうくつ(昼Lv50-70)"]},{"id":309,"g":3,"n":"ラクライ","t":["electric"],"s":[40,45,40,65,40,65],"ab":["せいでんき","ひらいしん","マイナス"],"e":["ライボルト(Lv26)"],"w":["10ばんどうろ(昼夜Lv48-50)","ポニのどうくつ(昼Lv43-45)"]},{"id":310,"g":3,"n":"ライボルト","t":["electric"],"s":[70,75,60,105,60,105],"ab":["せいでんき","ひらいしん","マイナス"],"e":[],"w":[]},{"id":311,"g":3,"n":"プラスル","t":["electric"],"s":[60,50,40,85,75,95],"ab":["プラス","ひらいしん"],"e":[],"w":["6ばんどうろ(昼夜Lv45-47)"]},{"id":312,"g":3,"n":"マイナン","t":["electric"],"s":[60,40,50,75,85,95],"ab":["マイナス","ちくでん"],"e":[],"w":["6ばんどうろ(昼夜Lv43-48)"]},{"id":313,"g":3,"n":"バルビート","t":["bug"],"s":[65,73,75,47,85,85],"ab":["はっこう","むしのしらせ","いたずらごころ"],"e":[],"w":["15ばんどうろ(昼Lv47)"]},{"id":314,"g":3,"n":"イルミーゼ","t":["bug"],"s":[65,47,75,73,85,85],"ab":["どんかん","いろめがね","いたずらごころ"],"e":[],"w":["15ばんどうろ(夜Lv45-49)"]},{"id":315,"g":3,"n":"ロゼリア","t":["grass","poison"],"s":[50,60,45,100,80,65],"ab":["しぜんかいふく","どくのトゲ","リーフガード"],"e":["ロズレイド(どうぐ)"],"w":["16ばんどうろ(昼Lv48)"]},{"id":316,"g":3,"n":"ゴクリン","t":["poison"],"s":[70,43,53,43,53,40],"ab":["ヘドロえき","ねんちゃく","くいしんぼう"],"e":["マルノーム(Lv26)"],"w":["17ばんどうろ(昼夜Lv42-48)"]},{"id":317,"g":3,"n":"マルノーム","t":["poison"],"s":[100,73,83,73,83,55],"ab":["ヘドロえき","ねんちゃく","くいしんぼう"],"e":[],"w":[]},{"id":318,"g":3,"n":"キバニア","t":["water","dark"],"s":[45,90,20,65,20,65],"ab":["さめはだ","かそく"],"e":["サメハダー(Lv30)"],"w":["12ばんどうろ(波Lv47)"]},{"id":319,"g":3,"n":"サメハダー","t":["water","dark"],"s":[70,120,40,95,40,95],"ab":["さめはだ","かそく"],"e":[],"w":[]},{"id":320,"g":3,"n":"ホエルコ","t":["water"],"s":[130,70,35,70,35,60],"ab":["みずのベール","どんかん","プレッシャー"],"e":["ホエルオー(Lv40)"],"w":["グレンじま(波Lv43-45)"]},{"id":321,"g":3,"n":"ホエルオー","t":["water"],"s":[170,90,45,90,45,60],"ab":["みずのベール","どんかん","プレッシャー"],"e":[],"w":[]},{"id":322,"g":3,"n":"ドンメル","t":["fire","ground"],"s":[60,60,40,65,45,35],"ab":["どんかん","たんじゅん","マイペース"],"e":["バクーダ(Lv33)"],"w":["セキチクシティ(昼Lv48)"]},{"id":323,"g":3,"n":"バクーダ","t":["fire","ground"],"s":[70,100,70,105,75,40],"ab":["マグマのよろい","ハードロック","いかりのつぼ"],"e":[],"w":["セキチクシティ(昼Lv48)"]},{"id":324,"g":3,"n":"コータス","t":["fire"],"s":[70,85,140,85,70,20],"ab":["しろいけむり","ひでり","シェルアーマー"],"e":[],"w":["グレンじま(昼夜Lv41-43)","しんシント(昼Lv45-70)"]},{"id":325,"g":3,"n":"バネブー","t":["psychic"],"s":[60,25,35,70,80,60],"ab":["あついしぼう","マイペース","くいしんぼう"],"e":["ブーピッグ(Lv32)"],"w":["24ばんどうろ(夜Lv41-43)"]},{"id":326,"g":3,"n":"ブーピッグ","t":["psychic"],"s":[80,45,65,90,110,80],"ab":["あついしぼう","マイペース","くいしんぼう"],"e":[],"w":[]},{"id":327,"g":3,"n":"パッチール","t":["normal"],"s":[60,60,60,60,60,60],"ab":["マイペース","ちどりあし","あまのじゃく"],"e":[],"w":["5ばんどうろ(昼夜Lv43-47)"]},{"id":328,"g":3,"n":"ナックラー","t":["ground"],"s":[45,100,45,45,45,10],"ab":["かいりきバサミ","ありじごく","ちからずく"],"e":["ビブラーバ(Lv35)"],"w":["セキチクシティ(昼Lv42-45)"]},{"id":329,"g":3,"n":"ビブラーバ","t":["ground","dragon"],"s":[50,70,50,50,50,70],"ab":["ふゆう"],"e":["フライゴン(Lv45)"],"w":["セキチクシティ(昼Lv42-45)"]},{"id":330,"g":3,"n":"フライゴン","t":["ground","dragon"],"s":[80,100,80,80,80,100],"ab":["ふゆう"],"e":[],"w":[]},{"id":331,"g":3,"n":"サボネア","t":["grass"],"s":[50,85,40,85,40,35],"ab":["すながくれ","ちょすい"],"e":["ノクタス(Lv32)"],"w":["セキチクシティ(昼Lv42-45)"]},{"id":332,"g":3,"n":"ノクタス","t":["grass","dark"],"s":[70,115,60,115,60,55],"ab":["すながくれ","ちょすい"],"e":[],"w":[]},{"id":333,"g":3,"n":"チルット","t":["normal","flying"],"s":[45,40,60,40,75,50],"ab":["しぜんかいふく","ノーてんき"],"e":["チルタリス(Lv35)"],"w":["25ばんどうろ(昼夜Lv41-43)"]},{"id":334,"g":3,"n":"チルタリス","t":["dragon","flying"],"s":[75,70,90,70,105,80],"ab":["しぜんかいふく","ノーてんき"],"e":[],"w":[]},{"id":335,"g":3,"n":"ザングース","t":["normal"],"s":[73,115,60,60,60,90],"ab":["めんえき","どくぼうそう"],"e":[],"w":["4ばんどうろ(昼Lv41-43)"]},{"id":336,"g":3,"n":"ハブネーク","t":["poison"],"s":[73,100,60,100,60,65],"ab":["だっぴ","すりぬけ"],"e":[],"w":["4ばんどうろ(夜Lv46-48)"]},{"id":337,"g":3,"n":"ルナトーン","t":["rock","psychic"],"s":[90,55,65,95,85,70],"ab":["ふゆう"],"e":[],"w":["おつきみやま(夜Lv48)","アーカラのどうくつ(昼Lv43-45)"]},{"id":338,"g":3,"n":"ソルロック","t":["rock","psychic"],"s":[90,95,85,55,65,70],"ab":["ふゆう"],"e":[],"w":["おつきみやま(昼Lv48-50)","アーカラのどうくつ(昼Lv43-45)"]},{"id":339,"g":3,"n":"ドジョッチ","t":["water","ground"],"s":[50,48,43,46,41,60],"ab":["どんかん","きけんよち","うるおいボディ"],"e":["ナマズン(Lv30)"],"w":["セキチクシティ(波Lv45-47, 釣Lv45-47)","ポニのどうくつ(釣Lv43-45)"]},{"id":340,"g":3,"n":"ナマズン","t":["water","ground"],"s":[110,78,73,76,71,60],"ab":["どんかん","きけんよち","うるおいボディ"],"e":[],"w":["セキチクシティ(波Lv45-47, 釣Lv45-47)"]},{"id":341,"g":3,"n":"ヘイガニ","t":["water"],"s":[43,80,65,50,35,35],"ab":["かいりきバサミ","シェルアーマー","てきおうりょく"],"e":["シザリガー(Lv30)"],"w":["21ばんどうろ(釣Lv40-44)","マサラタウン(釣Lv40-44)","ポニじま(釣Lv43-45)"]},{"id":342,"g":3,"n":"シザリガー","t":["water","dark"],"s":[63,120,85,90,55,55],"ab":["かいりきバサミ","シェルアーマー","てきおうりょく"],"e":[],"w":["ポニじま(釣Lv43-45)"]},{"id":343,"g":3,"n":"ヤジロン","t":["ground","psychic"],"s":[40,40,55,40,70,55],"ab":["ふゆう"],"e":["ネンドール(Lv36)"],"w":["セキチクシティ(昼Lv48)","シントいせき(岩Lv45-50)"]},{"id":344,"g":3,"n":"ネンドール","t":["ground","psychic"],"s":[60,70,105,70,120,75],"ab":["ふゆう"],"e":[],"w":[]},{"id":345,"g":3,"n":"リリーラ","t":["rock","grass"],"s":[66,41,77,61,87,23],"ab":["きゅうばん","よびみず"],"e":["ユレイドル(Lv40)"],"w":["シントいせき(昼Lv5)"]},{"id":346,"g":3,"n":"ユレイドル","t":["rock","grass"],"s":[86,81,97,81,107,43],"ab":["きゅうばん","よびみず"],"e":[],"w":[]},{"id":347,"g":3,"n":"アノプス","t":["rock","bug"],"s":[45,95,50,40,50,75],"ab":["カブトアーマー","すいすい"],"e":["アーマルド(Lv40)"],"w":["シントいせき(昼Lv5)"]},{"id":348,"g":3,"n":"アーマルド","t":["rock","bug"],"s":[75,125,100,70,80,45],"ab":["カブトアーマー","すいすい"],"e":[],"w":[]},{"id":349,"g":3,"n":"ヒンバス","t":["water"],"s":[20,15,20,10,55,80],"ab":["すいすい","どんかん","てきおうりょく"],"e":["ミロカロス"],"w":["セキチクシティ(釣Lv43-45)"]},{"id":350,"g":3,"n":"ミロカロス","t":["water"],"s":[95,60,79,100,125,81],"ab":["ふしぎなうろこ","かちき","メロメロボディ"],"e":[],"w":[]},{"id":351,"g":3,"n":"ポワルン","t":["normal"],"s":[70,70,70,70,70,70],"ab":["てんきや"],"e":[],"w":["セキチクシティ(昼Lv48)"]},{"id":352,"g":3,"n":"カクレオン","t":["normal"],"s":[60,90,70,60,120,40],"ab":["へんしょく","へんげんじざい"],"e":[],"w":["18ばんどうろ(昼夜Lv48)"]},{"id":353,"g":3,"n":"カゲボウズ","t":["ghost"],"s":[44,75,35,63,33,45],"ab":["ふみん","おみとおし","のろわれボディ"],"e":["ジュペッタ(Lv37)"],"w":["16ばんどうろ(夜Lv48)","シントいせき(夜Lv45-60)"]},{"id":354,"g":3,"n":"ジュペッタ","t":["ghost"],"s":[64,115,65,83,63,65],"ab":["ふみん","おみとおし","のろわれボディ"],"e":[],"w":[]},{"id":355,"g":3,"n":"ヨマワル","t":["ghost"],"s":[20,40,90,30,90,25],"ab":["ふゆう","おみとおし"],"e":["サマヨール(Lv37)"],"w":["8ばんどうろ(夜Lv47-49)","シントいせき(夜Lv45-60)"]},{"id":356,"g":3,"n":"サマヨール","t":["ghost"],"s":[40,70,130,60,130,25],"ab":["プレッシャー","おみとおし"],"e":["ヨノワール"],"w":[]},{"id":357,"g":3,"n":"トロピウス","t":["grass","flying"],"s":[99,68,83,72,87,51],"ab":["ようりょくそ","サンパワー","しゅうかく"],"e":[],"w":["セキチクシティ(昼Lv48)"]},{"id":358,"g":3,"n":"チリーン","t":["psychic"],"s":[75,50,80,95,90,65],"ab":["ふゆう"],"e":[],"w":["セキチクシティ(昼Lv48)","シントいせき(昼夜Lv45-70)"]},{"id":359,"g":3,"n":"アブソル","t":["dark"],"s":[65,130,60,75,60,75],"ab":["プレッシャー","きょううん","せいぎのこころ"],"e":[],"w":["セキチクシティ(昼Lv48)"]},{"id":360,"g":3,"n":"ソーナノ","t":["psychic"],"s":[95,23,48,23,48,23],"ab":["かげふみ","テレパシー"],"e":["ソーナンス(Lv15)"],"w":["さいはてのことう(昼Lv5)"]},{"id":361,"g":3,"n":"ユキワラシ","t":["ice"],"s":[50,50,50,50,50,50],"ab":["せいしんりょく","アイスボディ","ムラっけ"],"e":["オニゴーリ(Lv42)","ユキメノコ(どうぐ)"],"w":["ふたごじま(昼Lv40-44)","ラナキラマウンテン(昼Lv43-45)","50ばんどうろ(昼Lv45-60)"]},{"id":362,"g":3,"n":"オニゴーリ","t":["ice"],"s":[80,80,80,80,80,80],"ab":["せいしんりょく","アイスボディ","ムラっけ"],"e":[],"w":[]},{"id":363,"g":3,"n":"タマザラシ","t":["ice","water"],"s":[70,40,50,55,50,25],"ab":["あついしぼう","アイスボディ","どんかん"],"e":["トドグラー(Lv32)"],"w":["ふたごじま(昼Lv40-42)"]},{"id":364,"g":3,"n":"トドグラー","t":["ice","water"],"s":[90,60,70,75,70,45],"ab":["あついしぼう","アイスボディ","どんかん"],"e":["トドゼルガ(Lv44)"],"w":[]},{"id":365,"g":3,"n":"トドゼルガ","t":["ice","water"],"s":[110,80,90,95,90,65],"ab":["あついしぼう","アイスボディ","どんかん"],"e":[],"w":[]},{"id":366,"g":3,"n":"パールル","t":["water"],"s":[35,64,85,74,55,32],"ab":["シェルアーマー","びびり"],"e":["ハンテール","サクラビス"],"w":["20ばんどうろ(釣Lv40)","メレメレじま(釣Lv43-45)","メレメレかい(釣Lv43-45)","ウラウラじま(釣Lv43-45)"]},{"id":367,"g":3,"n":"ハンテール","t":["water"],"s":[55,104,105,94,75,52],"ab":["すいすい","みずのベール"],"e":[],"w":[]},{"id":368,"g":3,"n":"サクラビス","t":["water"],"s":[55,84,105,114,75,52],"ab":["すいすい","うるおいボディ"],"e":[],"w":[]},{"id":369,"g":3,"n":"ジーランス","t":["water","rock"],"s":[100,90,130,45,65,55],"ab":["すいすい","いしあたま","がんじょう"],"e":[],"w":["セキチクシティ(波Lv42-45)","49ばんどうろ(波Lv45-60, 釣Lv30-50)"]},{"id":370,"g":3,"n":"ラブカス","t":["water"],"s":[43,30,55,40,65,97],"ab":["すいすい","うるおいボディ"],"e":[],"w":["25ばんどうろ(釣Lv40-44)","メレメレじま(釣Lv43-45)","メレメレかい(釣Lv43-45)","アーカラじま(釣Lv43-45)"]},{"id":371,"g":3,"n":"タツベイ","t":["dragon"],"s":[45,75,60,40,30,50],"ab":["いしあたま","ちからずく"],"e":["コモルー(Lv30)"],"w":["セキチクシティ(昼Lv48)"]},{"id":372,"g":3,"n":"コモルー","t":["dragon"],"s":[65,95,100,60,50,50],"ab":["いしあたま","ぼうじん"],"e":["ボーマンダ(Lv50)"],"w":[]},{"id":373,"g":3,"n":"ボーマンダ","t":["dragon","flying"],"s":[95,135,80,110,80,100],"ab":["いかく","じしんかじょう"],"e":[],"w":[]},{"id":374,"g":3,"n":"ダンバル","t":["steel","psychic"],"s":[40,55,80,35,60,30],"ab":["クリアボディ","ライトメタル"],"e":["メタング(Lv20)"],"w":["セキチクシティ(昼Lv42-45)"]},{"id":375,"g":3,"n":"メタング","t":["steel","psychic"],"s":[60,75,100,55,80,50],"ab":["クリアボディ","ライトメタル"],"e":["メタグロス(Lv45)"],"w":[]},{"id":376,"g":3,"n":"メタグロス","t":["steel","psychic"],"s":[80,135,130,95,90,70],"ab":["クリアボディ","ライトメタル"],"e":[],"w":[]},{"id":377,"g":3,"n":"レジロック","t":["rock"],"s":[80,100,200,50,100,50],"ab":["クリアボディ","がんじょう"],"e":[],"w":[]},{"id":378,"g":3,"n":"レジアイス","t":["ice"],"s":[80,50,100,100,200,50],"ab":["クリアボディ","アイスボディ"],"e":[],"w":[]},{"id":379,"g":3,"n":"レジスチル","t":["steel"],"s":[80,75,150,75,150,50],"ab":["クリアボディ","ライトメタル"],"e":[],"w":[]},{"id":380,"g":3,"n":"ラティアス","t":["dragon","psychic"],"s":[80,80,90,110,130,110],"ab":["ふゆう"],"e":[],"w":[]},{"id":381,"g":3,"n":"ラティオス","t":["dragon","psychic"],"s":[80,90,80,130,110,110],"ab":["ふゆう"],"e":[],"w":[]},{"id":382,"g":3,"n":"カイオーガ","t":["water"],"s":[100,100,90,150,140,90],"ab":["あめふらし"],"e":[],"w":[]},{"id":383,"g":3,"n":"グラードン","t":["ground"],"s":[100,150,140,100,90,90],"ab":["ひでり"],"e":[],"w":[]},{"id":384,"g":3,"n":"レックウザ","t":["dragon","flying"],"s":[105,150,90,150,90,95],"ab":["エアロック"],"e":[],"w":[]},{"id":385,"g":3,"n":"ジラーチ","t":["steel","psychic"],"s":[100,100,100,100,100,100],"ab":["てんのめぐみ"],"e":[],"w":[]},{"id":386,"g":3,"n":"デオキシス","t":["psychic"],"s":[50,150,50,150,50,150],"ab":["プレッシャー"],"e":[],"w":[]},{"id":406,"g":4,"n":"スボミー","t":["grass","poison"],"s":[40,30,35,50,70,55],"ab":["しぜんかいふく","どくのトゲ","リーフガード"],"e":["ロゼリア"],"w":[]},{"id":407,"g":4,"n":"ロズレイド","t":["grass","poison"],"s":[60,70,65,125,105,90],"ab":["しぜんかいふく","どくのトゲ","テクニシャン"],"e":[],"w":[]},{"id":424,"g":4,"n":"エテボース","t":["normal"],"s":[75,100,66,60,66,115],"ab":["テクニシャン","ものひろい","スキルリンク"],"e":[],"w":["シロガネやま(岩Lv40)","28ばんどうろ(岩Lv40)","スズのとう(昼Lv35-45)"]},{"id":429,"g":4,"n":"ムウマージ","t":["ghost"],"s":[60,60,60,105,105,105],"ab":["ふゆう"],"e":[],"w":["シロガネやま(昼夜Lv61-69)","スズのとう(昼Lv35-45)","シントいせき(夜Lv45-66)"]},{"id":430,"g":4,"n":"ドンカラス","t":["dark","flying"],"s":[100,125,52,105,52,71],"ab":["ふみん","きょううん","じしんかじょう"],"e":[],"w":[]},{"id":433,"g":4,"n":"リーシャン","t":["psychic"],"s":[45,30,50,65,50,45],"ab":["ふゆう"],"e":["チリーン"],"w":[]},{"id":438,"g":4,"n":"ウソハチ","t":["rock"],"s":[50,80,95,10,45,10],"ab":["がんじょう","いしあたま","びびり"],"e":["ウソッキー"],"w":[]},{"id":439,"g":4,"n":"マネネ","t":["psychic","fairy"],"s":[20,25,45,70,90,60],"ab":["ぼうおん","フィルター","テクニシャン"],"e":["バリヤード","バリヤード"],"w":[]},{"id":440,"g":4,"n":"ピンプク","t":["normal"],"s":[100,5,5,15,65,30],"ab":["しぜんかいふく","てんのめぐみ","フレンドガード"],"e":["ラッキー"],"w":[]},{"id":446,"g":4,"n":"ゴンベ","t":["normal"],"s":[135,85,40,40,85,5],"ab":["ものひろい","あついしぼう","くいしんぼう"],"e":["カビゴン"],"w":[]},{"id":458,"g":4,"n":"タマンタ","t":["water","flying"],"s":[45,20,50,60,120,50],"ab":["すいすい","ちょすい","みずのベール"],"e":["マンタイン"],"w":["うずまきじま(波Lv20-24)","メレメレじま(波Lv43-45)","メレメレかい(波Lv43-45)"]},{"id":461,"g":4,"n":"マニューラ","t":["dark","ice"],"s":[70,120,65,45,85,125],"ab":["プレッシャー","わるいてぐせ"],"e":[],"w":["シロガネやま(昼夜Lv68)"]},{"id":462,"g":4,"n":"ジバコイル","t":["electric","steel"],"s":[70,70,115,130,90,60],"ab":["じりょく","がんじょう","アナライズ"],"e":[],"w":["ハナダのどうくつ(昼Lv55-64)"]},{"id":463,"g":4,"n":"ベロベルト","t":["normal"],"s":[110,85,95,80,95,50],"ab":["マイペース","どんかん","ノーてんき"],"e":[],"w":[]},{"id":464,"g":4,"n":"ドサイドン","t":["ground","rock"],"s":[115,140,130,55,55,40],"ab":["ひらいしん","ハードロック","すてみ"],"e":[],"w":[]},{"id":465,"g":4,"n":"モジャンボ","t":["grass"],"s":[100,100,125,110,50,50],"ab":["ようりょくそ","リーフガード","さいせいりょく"],"e":[],"w":["ウラウラじま(昼Lv43-45)"]},{"id":466,"g":4,"n":"エレキブル","t":["electric"],"s":[75,123,67,95,85,95],"ab":["でんきエンジン","やるき"],"e":[],"w":[]},{"id":467,"g":4,"n":"ブーバーン","t":["fire"],"s":[75,95,67,125,95,83],"ab":["ほのおのからだ","やるき"],"e":[],"w":["アーカラじま(昼Lv43-45)"]},{"id":468,"g":4,"n":"トゲキッス","t":["fairy","flying"],"s":[85,50,95,120,115,80],"ab":["はりきり","てんのめぐみ","きょううん"],"e":[],"w":[]},{"id":469,"g":4,"n":"メガヤンマ","t":["bug","flying"],"s":[86,76,86,116,56,95],"ab":["かそく","いろめがね","おみとおし"],"e":[],"w":[]},{"id":470,"g":4,"n":"リーフィア","t":["grass"],"s":[65,110,130,60,65,95],"ab":["リーフガード","ようりょくそ"],"e":[],"w":["メレメレじま(昼Lv43-45)"]},{"id":471,"g":4,"n":"グレイシア","t":["ice"],"s":[65,60,110,130,95,65],"ab":["ゆきがくれ","アイスボディ"],"e":[],"w":[]},{"id":472,"g":4,"n":"グライオン","t":["ground","flying"],"s":[75,95,125,45,75,95],"ab":["かいりきバサミ","すながくれ","ポイズンヒール"],"e":[],"w":[]},{"id":473,"g":4,"n":"マンムー","t":["ice","ground"],"s":[110,130,80,70,60,80],"ab":["どんかん","ゆきがくれ","あついしぼう"],"e":[],"w":["シロガネやま(昼夜Lv68)"]},{"id":474,"g":4,"n":"ポリゴンZ","t":["normal"],"s":[85,80,70,135,75,90],"ab":["てきおうりょく","ダウンロード","アナライズ"],"e":[],"w":[]},{"id":475,"g":4,"n":"エルレイド","t":["psychic","fighting"],"s":[68,125,65,65,115,80],"ab":["ふくつのこころ","きれあじ","せいぎのこころ"],"e":[],"w":[]},{"id":476,"g":4,"n":"ダイノーズ","t":["rock","steel"],"s":[60,55,145,75,150,40],"ab":["がんじょう","じりょく","すなのちから"],"e":[],"w":["アーカラじま(昼Lv43-45)"]},{"id":477,"g":4,"n":"ヨノワール","t":["ghost"],"s":[45,100,135,65,135,45],"ab":["プレッシャー","おみとおし"],"e":[],"w":[]},{"id":478,"g":4,"n":"ユキメノコ","t":["ice","ghost"],"s":[70,80,70,80,70,110],"ab":["ゆきがくれ","のろわれボディ"],"e":[],"w":[]},{"id":486,"g":4,"n":"レジギガス","t":["normal"],"s":[110,160,110,80,110,100],"ab":["スロースタート"],"e":[],"w":[]},{"id":493,"g":4,"n":"アルセウス","t":["normal"],"s":[120,120,120,120,120,120],"ab":["マルチタイプ"],"e":[],"w":[]},{"id":700,"g":4,"n":"ニンフィア","t":["fairy"],"s":[95,65,65,110,130,60],"ab":["メロメロボディ","フェアリースキン"],"e":[],"w":[]},{"id":714,"g":4,"n":"オンバット","t":["flying","dragon"],"s":[40,30,35,45,40,55],"ab":["おみとおし","すりぬけ","テレパシー"],"e":["オンバーン(Lv48)"],"w":[]},{"id":715,"g":4,"n":"オンバーン","t":["flying","dragon"],"s":[85,70,80,97,80,123],"ab":["おみとおし","すりぬけ","テレパシー"],"e":[],"w":[]},{"id":785,"g":4,"n":"カプ・コケコ","t":["electric","fairy"],"s":[70,115,85,95,75,130],"ab":["エレキメイカー","テレパシー"],"e":[],"w":[]},{"id":786,"g":4,"n":"カプ・テテフ","t":["psychic","fairy"],"s":[70,85,75,130,115,95],"ab":["サイコメイカー","テレパシー"],"e":[],"w":[]},{"id":787,"g":4,"n":"カプ・ブルル","t":["grass","fairy"],"s":[70,130,115,85,95,75],"ab":["グラスメイカー","テレパシー"],"e":[],"w":[]},{"id":788,"g":4,"n":"カプ・レヒレ","t":["water","fairy"],"s":[70,75,115,95,130,85],"ab":["ミストメイカー","テレパシー"],"e":[],"w":[]},{"id":862,"g":4,"n":"タチフサグマ","t":["dark","normal"],"s":[93,90,101,60,81,95],"ab":["すてみ","こんじょう","まけんき"],"e":[],"w":[]},{"id":863,"g":4,"n":"ニャイキング","t":["steel"],"s":[70,110,100,50,60,50],"ab":["カブトアーマー","かたいツメ","はがねのせいしん"],"e":[],"w":[]},{"id":864,"g":4,"n":"サニゴーン","t":["ghost"],"s":[60,95,50,145,130,30],"ab":["くだけるよろい","ほろびのボディ"],"e":[],"w":[]},{"id":865,"g":4,"n":"ネギガナイト","t":["fighting"],"s":[62,135,95,68,82,65],"ab":["ふくつのこころ","きもったま"],"e":[],"w":[]},{"id":866,"g":4,"n":"バリコオル","t":["ice","psychic"],"s":[80,85,75,110,100,70],"ab":["ちどりあし","バリアフリー","アイスボディ"],"e":[],"w":[]},{"id":867,"g":4,"n":"デスバーン","t":["ground","ghost"],"s":[58,95,145,50,105,30],"ab":["さまようたましい"],"e":[],"w":[]},{"id":894,"g":4,"n":"レジエレキ","t":["electric"],"s":[80,100,50,100,50,200],"ab":["トランジスタ"],"e":[],"w":[]},{"id":895,"g":4,"n":"レジドラゴ","t":["dragon"],"s":[200,100,50,100,50,80],"ab":["りゅうのあぎと"],"e":[],"w":[]},{"id":899,"g":4,"n":"アヤシシ","t":["normal","psychic"],"s":[103,105,72,105,75,65],"ab":["いかく","おみとおし","そうしょく"],"e":[],"w":["49ばんどうろ(昼Lv45-70)"]},{"id":900,"g":4,"n":"バサギリ","t":["bug","rock"],"s":[70,135,95,45,70,85],"ab":["むしのしらせ","ちからずく","きれあじ"],"e":[],"w":["50ばんどうろ(昼Lv45-70, 岩Lv45-60)"]},{"id":901,"g":4,"n":"ガチグマ","t":["ground","normal"],"s":[130,140,105,45,80,50],"ab":["こんじょう","ぼうだん","きんちょうかん"],"e":[],"w":["しんシント(昼Lv45-60)"]},{"id":902,"g":4,"n":"イダイトウ","t":["water","ghost"],"s":[120,112,65,80,75,78],"ab":["すいすい","てきおうりょく","かたやぶり"],"e":[],"w":[]},{"id":903,"g":4,"n":"オオニューラ","t":["fighting","poison"],"s":[80,130,60,40,80,120],"ab":["プレッシャー","かるわざ","どくしゅ"],"e":[],"w":["ゆきのどうくつ(昼Lv50-70)","49ばんどうろ(昼Lv45-70)"]},{"id":904,"g":4,"n":"ハリーマン","t":["dark","poison"],"s":[85,115,95,65,65,85],"ab":["どくのトゲ","すいすい","いかく"],"e":[],"w":["49ばんどうろ(波Lv45-60, 釣Lv45-60)"]},{"id":979,"g":4,"n":"カモネギ","t":["fighting"],"s":[52,95,55,58,62,55],"ab":["ふくつのこころ","きもったま"],"e":["ネギガナイト"],"w":[]},{"id":980,"g":4,"n":"マタドガス","t":["poison","fairy"],"s":[65,90,120,85,70,60],"ab":["ふゆう","かがくへんかガス","ミストメイカー"],"e":[],"w":[]},{"id":981,"g":4,"n":"バリヤード","t":["ice","psychic"],"s":[50,65,65,90,90,100],"ab":["やるき","バリアフリー","アイスボディ"],"e":["バリコオル(Lv42)"],"w":[]},{"id":982,"g":4,"n":"フリーザー","t":["psychic","flying"],"s":[90,85,85,125,100,95],"ab":["かちき"],"e":[],"w":[]},{"id":983,"g":4,"n":"サンダー","t":["fighting","flying"],"s":[90,125,90,85,90,100],"ab":["まけんき"],"e":[],"w":[]},{"id":1011,"g":4,"n":"ピカチュウ","t":["electric"],"s":[35,55,40,50,50,90],"ab":["せいでんき","ひらいしん"],"e":[],"w":[]},{"id":1018,"g":4,"n":"ピカチュウ","t":["electric"],"s":[35,55,40,50,50,90],"ab":["せいでんき","ひらいしん"],"e":[],"w":[]},{"id":1019,"g":4,"n":"ピカチュウ","t":["electric"],"s":[35,55,40,50,50,90],"ab":["せいでんき","ひらいしん"],"e":[],"w":[]}];
+      const STORAGE_KEY = "hns_couple_guide_v2";
+
+      const TYPES = [
+        { id: "normal", name: "ノーマル", color: "#9099a1" },
+        { id: "fire", name: "ほのお", color: "#e57536" },
+        { id: "water", name: "みず", color: "#3d8fd6" },
+        { id: "electric", name: "でんき", color: "#d9b024" },
+        { id: "grass", name: "くさ", color: "#4aa652" },
+        { id: "ice", name: "こおり", color: "#56bfd1" },
+        { id: "fighting", name: "かくとう", color: "#c4424e" },
+        { id: "poison", name: "どく", color: "#9a59b8" },
+        { id: "ground", name: "じめん", color: "#c48441" },
+        { id: "flying", name: "ひこう", color: "#7898dc" },
+        { id: "psychic", name: "エスパー", color: "#e06482" },
+        { id: "bug", name: "むし", color: "#80a828" },
+        { id: "rock", name: "いわ", color: "#aba06a" },
+        { id: "ghost", name: "ゴースト", color: "#5c65a6" },
+        { id: "dragon", name: "ドラゴン", color: "#3868c4" },
+        { id: "dark", name: "あく", color: "#5c5466" },
+        { id: "steel", name: "はがね", color: "#688e9c" },
+        { id: "fairy", name: "フェアリー", color: "#dc7cc4" }
+      ];
+      const TYPE_BY_ID = Object.fromEntries(TYPES.map(t => [t.id, t]));
+
+      const CHART = {
+        normal:   { rock: 0.5, steel: 0.5, ghost: 0 },
+        fire:     { grass: 2, ice: 2, bug: 2, steel: 2, fire: 0.5, water: 0.5, rock: 0.5, dragon: 0.5 },
+        water:    { fire: 2, ground: 2, rock: 2, water: 0.5, grass: 0.5, dragon: 0.5 },
+        electric: { water: 2, flying: 2, electric: 0.5, grass: 0.5, dragon: 0.5, ground: 0 },
+        grass:    { water: 2, ground: 2, rock: 2, fire: 0.5, grass: 0.5, poison: 0.5, flying: 0.5, bug: 0.5, dragon: 0.5, steel: 0.5 },
+        ice:      { grass: 2, ground: 2, flying: 2, dragon: 2, fire: 0.5, water: 0.5, ice: 0.5, steel: 0.5 },
+        fighting: { normal: 2, ice: 2, rock: 2, dark: 2, steel: 2, poison: 0.5, flying: 0.5, psychic: 0.5, bug: 0.5, fairy: 0.5, ghost: 0 },
+        poison:   { grass: 2, fairy: 2, poison: 0.5, ground: 0.5, rock: 0.5, ghost: 0.5, steel: 0 },
+        ground:   { fire: 2, electric: 2, poison: 2, rock: 2, steel: 2, grass: 0.5, bug: 0.5, flying: 0 },
+        flying:   { grass: 2, fighting: 2, bug: 2, electric: 0.5, rock: 0.5, steel: 0.5 },
+        psychic:  { fighting: 2, poison: 2, psychic: 0.5, steel: 0.5, dark: 0 },
+        bug:      { grass: 2, psychic: 2, dark: 2, fire: 0.5, fighting: 0.5, poison: 0.5, flying: 0.5, ghost: 0.5, steel: 0.5, fairy: 0.5 },
+        rock:     { fire: 2, ice: 2, flying: 2, bug: 2, fighting: 0.5, ground: 0.5, steel: 0.5 },
+        ghost:    { psychic: 2, ghost: 2, dark: 0.5, normal: 0 },
+        dragon:   { dragon: 2, steel: 0.5, fairy: 0 },
+        dark:     { psychic: 2, ghost: 2, fighting: 0.5, dark: 0.5, fairy: 0.5 },
+        steel:    { ice: 2, rock: 2, fairy: 2, fire: 0.5, water: 0.5, electric: 0.5, steel: 0.5 },
+        fairy:    { fighting: 2, dragon: 2, dark: 2, fire: 0.5, poison: 0.5, steel: 0.5 }
+      };
+
+      const JOHTO_ITEMS = [
+        { id: "j_badge1", type: "badge", num: 1, title: "1個目：ウイングバッジ（キキョウシティ・ハヤト）", desc: "ひこうタイプ。クリアするとフラッシュがメニューから使えるよ。" },
+        { id: "j_badge2", type: "badge", num: 2, title: "2個目：インセクトバッジ（ヒワダタウン・ツクシ）", desc: "むしタイプ。ヤドンのいどのイベント後に挑戦。ガンテツさんはきのみでボール作成！" },
+        { id: "j_badge3", type: "badge", num: 3, title: "3個目：レギュラーバッジ（コガネシティ・アカネ）", desc: "ノーマルタイプ。デパート5Fでせいかく変更（無料）＆じてんしゃ屋あり。" },
+        { id: "j_badge4", type: "badge", num: 4, title: "4個目：ファントムバッジ（エンジュシティ・マツバ）", desc: "ゴーストタイプ。ここをクリアすると5〜7個目が自由な順番で回れる！" },
+        { id: "j_badge5", type: "badge", num: 5, title: "5個目：ショックバッジ（タンバシティ・シジマ）", desc: "かくとうタイプ。順不同OK。くすりやで「ひでんのくすり」をもらおう。5個目でそらをとぶ解禁！" },
+        { id: "j_badge6", type: "badge", num: 6, title: "6個目：スチールバッジ（アサギシティ・ミカン）", desc: "はがねタイプ。順不同OK。とうだいに「ひでんのくすり」を届けるとジムに戻る。" },
+        { id: "j_badge7", type: "badge", num: 7, title: "7個目：アイスバッジ（チョウジタウン・ヤナギ）", desc: "こおりタイプ。順不同OK。5〜7個目の最後を取るとウツギはかせから電話が来る。" },
+        { id: "j_event_radio", type: "event", title: "イベント：ラジオ塔のロケット団占拠（コガネシティ）", desc: "7個目のバッジ取得後に発生。クリアすると8個目のジムに入れるよ。" },
+        { id: "j_badge8", type: "badge", num: 8, title: "8個目：ライジングバッジ（フスベシティ・イブキ）", desc: "ドラゴンタイプ。クリア後はまいこはん・伝説イベントもチェック。" },
+        { id: "j_event_league", type: "event", title: "ジョウト殿堂入り（ポケモンリーグ）", desc: "四天王＆ワタルに挑戦！クリア後はいよいよカントー地方へ。" }
+      ];
+
+      const KANTO_ITEMS = [
+        { id: "k_badge9", type: "badge", num: 9, title: "9個目：サンダーバッジ（クチバシティ・マチス）", desc: "でんきタイプ。クチバシティに落ちている「ふるびたかいず」も拾おう！" },
+        { id: "k_badge10", type: "badge", num: 10, title: "10個目：ゴールドバッジ（ヤマブキシティ・ナツメ）", desc: "エスパータイプ。" },
+        { id: "k_badge11", type: "badge", num: 11, title: "11個目：レインボーバッジ（タマムシシティ・エリカ）", desc: "くさタイプ。" },
+        { id: "k_badge12", type: "badge", num: 12, title: "12個目：ピンクバッジ（セキチクシティ・アンズ）", desc: "どくタイプ。サファリゾーン入口のダイゴから「むげんのチケット」！" },
+        { id: "k_badge13", type: "badge", num: 13, title: "13個目：ブルーバッジ（ハナダシティ・カスミ）", desc: "みずタイプ。25ばんどうろのマサキの家でガラルのすがた変更ができる。" },
+        { id: "k_badge14", type: "badge", num: 14, title: "14個目：グレーバッジ（ニビシティ・タケシ）", desc: "いわタイプ。" },
+        { id: "k_badge15", type: "badge", num: 15, title: "15個目：クリムゾンバッジ（ふたごじま・カツラ）", desc: "ほのおタイプ。" },
+        { id: "k_badge16", type: "badge", num: 16, title: "16個目：グリーンバッジ（トキワシティ・グリーン）", desc: "16個目！全ジム制覇。" },
+        { id: "k_event_tickets", type: "event", title: "特別チケット回収（むげん・オーロラ・ふるびたかいず）", desc: "3つ集めてアサギの港の船員に話しかけよう。" },
+        { id: "k_event_alola", type: "event", title: "アローラの島＆パルデアのケンタロス交換", desc: "メレメレじまの家で3種のすがたから1匹交換。" },
+        { id: "k_event_pichu", type: "event", title: "トキワのもり：ギザみみピチュー／ヤドンのしっぽ", desc: "クリア後の特別イベント回収。" }
+      ];
+
+      const LEGEND_ITEMS = [
+        { id: "l_lugia", title: "ルギア", desc: "📍 うずまきじま 最深部（ぎんいろのはねが必要）※倒しても殿堂入りで復活" },
+        { id: "l_hooh", title: "ホウオウ", desc: "📍 スズのとう 最上階（にじいろのはねが必要）※倒しても殿堂入りで復活" },
+        { id: "l_raikou", title: "ライコウ", desc: "📍 ジョウト各地を徘徊（ポケギアのマップで今の場所が見える）" },
+        { id: "l_entei", title: "エンテイ", desc: "📍 ジョウト各地を徘徊（ポケギアのマップで今の場所が見える）" },
+        { id: "l_suicune", title: "スイクン", desc: "📍 ミナキイベントを追って出会う固定出現（25ばんどうろ等）" },
+        { id: "l_celebi", title: "セレビィ", desc: "📍 ウバメのもり ほこら（GSボール）" },
+        { id: "l_articuno", title: "フリーザー", desc: "📍 ふたごじま 最深部（25ばんどうろでガラルのすがたに変更可）" },
+        { id: "l_zapdos", title: "サンダー", desc: "📍 10ばんどうろ むじんはつでんしょ付近（25ばんどうろでガラルのすがたに変更可）" },
+        { id: "l_moltres", title: "ファイヤー", desc: "📍 シロガネやま 洞窟内（25ばんどうろでガラルのすがたに変更可）" },
+        { id: "l_mewtwo", title: "ミュウツー", desc: "📍 ハナダのどうくつ 最深部" },
+        { id: "l_mew", title: "ミュウ", desc: "📍 さいはてのことう（クチバシティで「ふるびたかいず」→アサギの港）" },
+        { id: "l_latias", title: "ラティアス", desc: "📍 カントー徘徊 または みなみのことう（セキチク・サファリ入口のダイゴから「むげんのチケット」→アサギの港）" },
+        { id: "l_latios", title: "ラティオス", desc: "📍 カントー徘徊 または みなみのことう（セキチク・サファリ入口のダイゴから「むげんのチケット」→アサギの港）" },
+        { id: "l_kyogre", title: "カイオーガ", desc: "📍 うもれたとう（クリア後イベント）" },
+        { id: "l_groudon", title: "グラードン", desc: "📍 うもれたとう（クリア後イベント）" },
+        { id: "l_rayquaza", title: "レックウザ", desc: "📍 うもれたとう（カイオーガ・グラードン捕獲後イベント）" },
+        { id: "l_jirachi", title: "ジラーチ", desc: "📍 おつきみやま（よる・クリア後イベント）※倒しても殿堂入りで復活" },
+        { id: "l_deoxys", title: "デオキシス", desc: "📍 たんじょうのしま（アサギシティの女の人から「オーロラチケット」→アサギの港）" },
+        { id: "l_regieleki", title: "レジエレキ", desc: "📍 シントいせき／プレート収集クエスト（クリア後）" },
+        { id: "l_regidrago", title: "レジドラゴ", desc: "📍 シントいせき／プレート収集クエスト（クリア後）" },
+        { id: "l_regigigas", title: "レジギガス", desc: "📍 シントいせき／プレート収集クエスト（レジ系を先頭で挑戦）" },
+        { id: "l_tapu_koko", title: "カプ・コケコ", desc: "📍 メレメレじま（アローラ拡張・クリア後クエスト）" },
+        { id: "l_tapu_lele", title: "カプ・テテフ", desc: "📍 アーカラじま（アローラ拡張・クリア後クエスト）" },
+        { id: "l_tapu_bulu", title: "カプ・ブルル", desc: "📍 ウラウラのもり（アローラ拡張・クリア後クエスト）" },
+        { id: "l_tapu_fini", title: "カプ・レヒレ", desc: "📍 ポニじま（アローラ拡張・クリア後クエスト）" },
+        { id: "l_arceus", title: "アルセウス", desc: "📍 シントいせき（てんかいのふえ＆全プレート収集後・クリア後）" }
+      ];
+
+      const EVO_ENTRIES = [
+        { cat: "level", badge: "レベル進化", color: "badge-gold", target: "ユンゲラー → フーディン", how: "Lv42で進化（通信交換不要）" },
+        { cat: "level", badge: "レベル進化", color: "badge-gold", target: "ゴーリキー → カイリキー", how: "Lv38で進化（通信交換不要）" },
+        { cat: "level", badge: "レベル進化", color: "badge-gold", target: "ゴローン → ゴローニャ", how: "Lv38で進化（通信交換不要）" },
+        { cat: "level", badge: "レベル進化", color: "badge-gold", target: "ゴースト → ゲンガー", how: "Lv42で進化（通信交換不要）" },
+        { cat: "item", badge: "どうぐ使用", color: "badge-teal", target: "メタルコート（ハッサム／ハガネール）", how: "バッグから「つかう」で進化" },
+        { cat: "item", badge: "どうぐ使用", color: "badge-teal", target: "りゅうのウロコ（キングドラ）", how: "バッグから「つかう」で進化" },
+        { cat: "item", badge: "どうぐ使用", color: "badge-teal", target: "アップグレード（ポリゴン2）", how: "バッグから「つかう」で進化" },
+        { cat: "item", badge: "どうぐ使用", color: "badge-teal", target: "あやしいパッチ（ポリゴンZ）", how: "バッグから「つかう」で進化" },
+        { cat: "item", badge: "どうぐ使用", color: "badge-teal", target: "おうじゃのしるし（ニョロトノ／ヤドキング）", how: "バッグから「つかう」で進化" },
+        { cat: "item", badge: "どうぐ使用", color: "badge-teal", target: "しんかいのキバ／ウロコ（ハンテール／サクラビス）", how: "バッグから「つかう」で進化" },
+        { cat: "item", badge: "どうぐ使用", color: "badge-teal", target: "エレキブースター／マグマブースター", how: "バッグから「つかう」で進化（エレキブル／ブーバーン）" },
+        { cat: "item", badge: "どうぐ使用", color: "badge-teal", target: "プロテクター／れいかいのぬの", how: "バッグから「つかう」で進化（ドサイドン／ヨノワール）" },
+        { cat: "regional", badge: "ガラル", color: "badge-silver", target: "ガラルのすがた（ニャース・ポニータ・ヤドン・カモネギ・マタドガス・バリヤード・三鳥・サニーゴ・ジグザグマ等）", how: "25ばんどうろのマサキの家で、マサキのおじいさんに変えてもらう" },
+        { cat: "regional", badge: "アローラ等", color: "badge-silver", target: "アローラ／ヒスイ／パルデアのすがた", how: "殿堂入り後に行けるアローラの島などで出現" },
+        { cat: "regional", badge: "パルデア", color: "badge-silver", target: "パルデアのケンタロス", how: "メレメレじまの家の交換（3種から1匹選択）" },
+        { cat: "special", badge: "特殊入手", color: "badge-rose", target: "ヒンバス → ミロカロス", how: "セキチクシティのサファリゾーンのどうくつで釣れる。ポロックで「うつくしさ」を上げてレベルアップ" },
+        { cat: "special", badge: "特殊入手", color: "badge-rose", target: "アンノーン", how: "アルフのいせき に出現" },
+        { cat: "special", badge: "特殊入手", color: "badge-rose", target: "ポワルン", how: "サファリゾーン（しげみのエリア）などに出現" },
+        { cat: "special", badge: "特殊入手", color: "badge-rose", target: "ホウエンのポケモン", how: "カントーの道路で5%出現（ラジオ「ホウエンの しらべ」で確率UP）" }
+      ];
+
+      const defaultState = () => ({
+        theme: "day",
+        activePlayer: "me",
+        players: {
+          me: { checks: {}, favs: {}, memo: "" },
+          partner: { checks: {}, favs: {}, memo: "" }
+        }
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("hns_couple_guide_v1");
+          if (!raw) return defaultState();
+          const p = JSON.parse(raw);
+          return {
+            theme: p.theme === "night" ? "night" : "day",
+            activePlayer: p.activePlayer === "partner" ? "partner" : "me",
+            players: {
+              me: { checks: p.players?.me?.checks || {}, favs: p.players?.me?.favs || {}, memo: p.players?.me?.memo || "" },
+              partner: { checks: p.players?.partner?.checks || {}, favs: p.players?.partner?.favs || {}, memo: p.players?.partner?.memo || "" }
+            }
+          };
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let dexGen = "all";
+      let dexLimit = 48;
+      let evoCat = "all";
+      let typeMode = "atk";
+      let selectedType = "fire";
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+      function currentPlayer() { return state.players[state.activePlayer]; }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.getElementById("themeToggle").textContent = state.theme === "night" ? "🌙 よる" : "☀️ ひる";
+      }
+
+      function renderChecklist(id, items) {
+        const wrap = document.getElementById(id);
+        const checks = currentPlayer().checks;
+        wrap.innerHTML = "";
+        for (const item of items) {
+          const done = !!checks[item.id];
+          const label = document.createElement("label");
+          label.className = "check-item" + (done ? " done" : "");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = done;
+          cb.addEventListener("change", () => {
+            currentPlayer().checks[item.id] = cb.checked;
+            saveState();
+            renderAllProgress();
+          });
+          const body = document.createElement("div");
+          body.innerHTML = `<div class="check-title">${item.title}</div><div class="check-desc">${item.desc}</div>`;
+          label.appendChild(cb);
+          label.appendChild(body);
+          wrap.appendChild(label);
+        }
+      }
+
+      function renderAllProgress() {
+        renderChecklist("johtoChecklist", JOHTO_ITEMS);
+        renderChecklist("kantoChecklist", KANTO_ITEMS);
+        renderChecklist("legendChecklist", LEGEND_ITEMS);
+
+        const allIds = [...JOHTO_ITEMS, ...KANTO_ITEMS, ...LEGEND_ITEMS].map(i => i.id);
+        const doneCount = allIds.filter(id => !!currentPlayer().checks[id]).length;
+        const pct = Math.round((doneCount / allIds.length) * 100);
+        document.getElementById("overallProgressFill").style.width = pct + "%";
+        document.getElementById("overallProgressLabel").textContent = `${doneCount} / ${allIds.length} (${pct}%)`;
+
+        const memoEl = document.getElementById("playerMemo");
+        if (memoEl.value !== currentPlayer().memo) memoEl.value = currentPlayer().memo;
+      }
+
+      // Pokedex
+      function statColor(v) {
+        if (v >= 120) return "#2d8fa5";
+        if (v >= 95) return "#3a8c5c";
+        if (v >= 70) return "#c78d18";
+        if (v >= 50) return "#d9822b";
+        return "#c04848";
+      }
+
+      const STAT_LABELS = ["HP", "こうげ", "ぼうぎ", "とくこ", "とくぼ", "すばや"];
+      const SORT_IDX = { hp: 0, atk: 1, def: 2, spa: 3, spd: 4, spe: 5 };
+
+      function populateTypeFilter() {
+        const sel = document.getElementById("dexTypeFilter");
+        for (const t of TYPES) {
+          const opt = document.createElement("option");
+          opt.value = t.id; opt.textContent = t.name;
+          sel.appendChild(opt);
+        }
+      }
+
+      function renderDex() {
+        const q = document.getElementById("dexSearch").value.trim().toLowerCase();
+        const tf = document.getElementById("dexTypeFilter").value;
+        const sortBy = document.getElementById("dexSort").value;
+        const favs = currentPlayer().favs;
+
+        let list = DEX_DATA.filter(p => {
+          if (dexGen === "fav" && !favs[p.id]) return false;
+          if (dexGen !== "all" && dexGen !== "fav" && String(p.g) !== dexGen) return false;
+          if (tf && !p.t.includes(tf)) return false;
+          if (q) {
+            const hay = (p.n + " " + p.ab.join(" ") + " " + p.e.join(" ") + " " + (p.w || []).join(" ") + " " + p.id).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (sortBy === "id") return a.id - b.id;
+          if (sortBy === "bst") {
+            const ba = a.s.reduce((x, y) => x + y, 0);
+            const bb = b.s.reduce((x, y) => x + y, 0);
+            return bb - ba || a.id - b.id;
+          }
+          const idx = SORT_IDX[sortBy];
+          return b.s[idx] - a.s[idx] || a.id - b.id;
+        });
+
+        document.getElementById("dexCount").textContent = `${list.length} 匹`;
+        const grid = document.getElementById("dexGrid");
+        grid.innerHTML = "";
+        const slice = list.slice(0, dexLimit);
+
+        if (!slice.length) {
+          grid.innerHTML = `<div class="muted">見つかりませんでした。検索や絞り込みを変えてみてね。</div>`;
+          document.getElementById("dexMoreBtn").style.display = "none";
+          return;
+        }
+
+        for (const p of slice) {
+          const bst = p.s.reduce((x, y) => x + y, 0);
+          const faved = !!favs[p.id];
+          const card = document.createElement("div");
+          card.className = "poke-card";
+
+          const typeHtml = p.t.map(tid => {
+            const t = TYPE_BY_ID[tid];
+            return `<span class="type-tag" style="background:${t.color}">${t.name}</span>`;
+          }).join("");
+
+          const barsHtml = p.s.map((v, i) => {
+            const pct = Math.min(100, Math.round((v / 160) * 100));
+            return `<div class="stat-row">
+              <span class="stat-lbl">${STAT_LABELS[i]}</span>
+              <span class="stat-val">${v}</span>
+              <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${pct}%;background:${statColor(v)}"></div></div>
+            </div>`;
+          }).join("");
+
+          const evoHtml = p.e.length
+            ? `<div class="poke-meta"><strong>進化先：</strong>${p.e.join(" / ")}</div>`
+            : "";
+
+          const locs = p.w || [];
+          const hasMoreLocs = locs.length > 3;
+          const locPreview = locs.slice(0, 3).join("<br>");
+          const locAll = locs.join("<br>");
+          const locHtml = locs.length
+            ? `<div class="poke-locs">
+                <div class="poke-locs-title">📍 でる場所（${locs.length}か所）</div>
+                <div class="loc-body">${locPreview}</div>
+                ${hasMoreLocs ? `<button type="button" class="loc-toggle" data-expanded="0">すべて見る（他${locs.length - 3}か所）</button>` : ""}
+              </div>`
+            : `<div class="poke-meta muted">📍 野生出現なし（進化・イベント・タマゴ・伝説など）</div>`;
+
+          card.innerHTML = `
+            <div class="poke-head">
+              <div>
+                <div class="poke-no">No.${String(p.id).padStart(3, "0")}</div>
+                <div class="poke-name">${p.n}</div>
+              </div>
+              <button type="button" class="fav-btn ${faved ? "faved" : ""}" aria-label="おきにいり">${faved ? "♥" : "♡"}</button>
+            </div>
+            <div>${typeHtml}</div>
+            <div class="poke-meta"><strong>とくせい：</strong>${p.ab.join(" / ") || "—"}</div>
+            ${evoHtml}
+            ${locHtml}
+            <div class="stat-rows">${barsHtml}</div>
+            <div class="bst-line"><span class="muted">ごうけい（つよさの目安）</span><span>${bst}</span></div>
+          `;
+          if (hasMoreLocs) {
+            const lt = card.querySelector(".loc-toggle");
+            const lb = card.querySelector(".loc-body");
+            lt.addEventListener("click", () => {
+              const exp = lt.dataset.expanded === "1";
+              if (exp) {
+                lb.innerHTML = locPreview;
+                lt.textContent = `すべて見る（他${locs.length - 3}か所）`;
+                lt.dataset.expanded = "0";
+              } else {
+                lb.innerHTML = locAll;
+                lt.textContent = "とじる";
+                lt.dataset.expanded = "1";
+              }
+            });
+          }
+          card.querySelector(".fav-btn").addEventListener("click", () => {
+            currentPlayer().favs[p.id] = !currentPlayer().favs[p.id];
+            saveState();
+            renderDex();
+          });
+          grid.appendChild(card);
+        }
+
+        const moreBtn = document.getElementById("dexMoreBtn");
+        if (list.length > dexLimit) {
+          moreBtn.style.display = "inline-block";
+          moreBtn.textContent = `もっと見る（あと ${list.length - dexLimit} 匹）`;
+        } else {
+          moreBtn.style.display = "none";
+        }
+      }
+
+      // Evo table
+      function renderEvoTable() {
+        const q = document.getElementById("evoSearch").value.trim().toLowerCase();
+        const tbody = document.getElementById("evoTableBody");
+        tbody.innerHTML = "";
+        const filtered = EVO_ENTRIES.filter(e => {
+          if (evoCat !== "all" && e.cat !== evoCat) return false;
+          if (!q) return true;
+          return (e.target + " " + e.how + " " + e.badge).toLowerCase().includes(q);
+        });
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="3" class="muted">見つかりませんでした。</td></tr>`;
+          return;
+        }
+        for (const e of filtered) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td><span class="badge ${e.color}">${e.badge}</span></td><td><strong>${e.target}</strong></td><td>${e.how}</td>`;
+          tbody.appendChild(tr);
+        }
+      }
+
+      // Type checker
+      function renderTypeGrid() {
+        const grid = document.getElementById("typeGrid");
+        grid.innerHTML = "";
+        for (const t of TYPES) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "type-chip" + (t.id === selectedType ? " selected" : "");
+          btn.style.background = t.color;
+          btn.textContent = t.name;
+          btn.addEventListener("click", () => {
+            selectedType = t.id;
+            renderTypeGrid();
+            renderMatchup();
+          });
+          grid.appendChild(btn);
+        }
+      }
+      function tagsHtml(ids) {
+        if (!ids.length) return `<span class="muted">なし</span>`;
+        return ids.map(id => `<span class="type-tag" style="background:${TYPE_BY_ID[id].color}">${TYPE_BY_ID[id].name}</span>`).join("");
+      }
+      function renderMatchup() {
+        const box = document.getElementById("matchupBox");
+        const sel = TYPE_BY_ID[selectedType];
+        const s2 = [], s05 = [], s0 = [];
+        for (const t of TYPES) {
+          const m = typeMode === "atk" ? (CHART[selectedType]?.[t.id] ?? 1) : (CHART[t.id]?.[selectedType] ?? 1);
+          if (m === 2) s2.push(t.id);
+          else if (m === 0.5) s05.push(t.id);
+          else if (m === 0) s0.push(t.id);
+        }
+        if (typeMode === "atk") {
+          box.innerHTML = `
+            <div style="font-weight:800;margin-bottom:8px;"><span class="type-tag" style="background:${sel.color}">${sel.name}</span> のわざで こうげきするとき</div>
+            <div class="matchup-row"><div class="matchup-label">◎ ばつぐん（2倍）</div><div>${tagsHtml(s2)}</div></div>
+            <div class="matchup-row"><div class="matchup-label">△ いまひとつ（0.5倍）</div><div>${tagsHtml(s05)}</div></div>
+            <div class="matchup-row"><div class="matchup-label">✕ こうかなし（0倍）</div><div>${tagsHtml(s0)}</div></div>`;
+        } else {
+          box.innerHTML = `
+            <div style="font-weight:800;margin-bottom:8px;"><span class="type-tag" style="background:${sel.color}">${sel.name}</span> が こうげきを うけるとき</div>
+            <div class="matchup-row"><div class="matchup-label">◎ じゃくてん（2倍うける）</div><div>${tagsHtml(s2)}</div></div>
+            <div class="matchup-row"><div class="matchup-label">△ たいせい（0.5倍うける）</div><div>${tagsHtml(s05)}</div></div>
+            <div class="matchup-row"><div class="matchup-label">✕ むこう（0倍）</div><div>${tagsHtml(s0)}</div></div>`;
+        }
+      }
+
+      // Bindings
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+      document.querySelectorAll("[data-player]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activePlayer = btn.dataset.player;
+          saveState();
+          renderAllProgress();
+          renderDex();
+        });
+      });
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        state.theme = state.theme === "night" ? "day" : "night";
+        saveState();
+        applyTheme();
+      });
+
+      document.getElementById("dexSearch").addEventListener("input", () => { dexLimit = 48; renderDex(); });
+      document.getElementById("dexTypeFilter").addEventListener("change", () => { dexLimit = 48; renderDex(); });
+      document.getElementById("dexSort").addEventListener("change", () => { dexLimit = 48; renderDex(); });
+      document.getElementById("dexMoreBtn").addEventListener("click", () => { dexLimit += 60; renderDex(); });
+      document.querySelectorAll("[data-gen]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          dexGen = btn.dataset.gen;
+          dexLimit = 48;
+          document.querySelectorAll("[data-gen]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderDex();
+        });
+      });
+
+      document.getElementById("evoSearch").addEventListener("input", renderEvoTable);
+      document.querySelectorAll("[data-ecat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          evoCat = btn.dataset.ecat;
+          document.querySelectorAll("[data-ecat]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderEvoTable();
+        });
+      });
+
+      document.getElementById("modeAtk").addEventListener("click", () => {
+        typeMode = "atk";
+        document.getElementById("modeAtk").classList.add("active");
+        document.getElementById("modeDef").classList.remove("active");
+        renderMatchup();
+      });
+      document.getElementById("modeDef").addEventListener("click", () => {
+        typeMode = "def";
+        document.getElementById("modeDef").classList.add("active");
+        document.getElementById("modeAtk").classList.remove("active");
+        renderMatchup();
+      });
+
+      document.getElementById("playerMemo").addEventListener("input", e => {
+        currentPlayer().memo = e.target.value;
+        saveState();
+      });
+      function showMsg(text) {
+        const el = document.getElementById("toolMsg");
+        el.textContent = text;
+        setTimeout(() => { if (el.textContent === text) el.textContent = ""; }, 3500);
+      }
+      document.getElementById("exportBtn").addEventListener("click", async () => {
+        const text = JSON.stringify(state);
+        try {
+          await navigator.clipboard.writeText(text);
+          showMsg("コピーしました！LINE等で送って「読み込む」で共有できます。");
+        } catch {
+          prompt("下の文字列をコピーしてください：", text);
+        }
+      });
+      document.getElementById("importBtn").addEventListener("click", () => {
+        const input = prompt("共有された文字列を貼り付けてください：");
+        if (!input) return;
+        try {
+          const p = JSON.parse(input);
+          if (!p.players) throw new Error();
+          state = {
+            theme: p.theme === "night" ? "night" : "day",
+            activePlayer: p.activePlayer === "partner" ? "partner" : "me",
+            players: {
+              me: { checks: p.players?.me?.checks || {}, favs: p.players?.me?.favs || {}, memo: p.players?.me?.memo || "" },
+              partner: { checks: p.players?.partner?.checks || {}, favs: p.players?.partner?.favs || {}, memo: p.players?.partner?.memo || "" }
+            }
+          };
+          saveState(); applyTheme(); renderAllProgress(); renderDex();
+          showMsg("読み込みました！");
+        } catch {
+          showMsg("読み込みに失敗しました。");
+        }
+      });
+      document.getElementById("resetPlayerBtn").addEventListener("click", () => {
+        if (!confirm("チェック・おきにいり・メモをリセットしますか？")) return;
+        state.players[state.activePlayer] = { checks: {}, favs: {}, memo: "" };
+        saveState(); renderAllProgress(); renderDex();
+        showMsg("記録をリセットしました。");
+      });
+
+      populateTypeFilter();
+      applyTheme();
+      renderAllProgress();
+      renderDex();
+      renderEvoTable();
+      renderTypeGrid();
+      renderMatchup();
+    })();
+  </script>
+</body>
+</html>
