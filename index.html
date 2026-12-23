@@ -809,6 +809,7 @@
   <nav class="nav-wrap" aria-label="メニュー">
     <div class="nav-tabs">
       <button class="tab-btn active" data-tab="beginner" type="button"><span class="tab-icon">🌱</span><span class="tab-label">はじめて</span></button>
+      <button class="tab-btn" data-tab="chart" type="button"><span class="tab-icon">🗺️</span><span class="tab-label">初心者チャート</span></button>
       <button class="tab-btn" data-tab="home" type="button"><span class="tab-icon">⚡</span><span class="tab-label">便利ボタン</span></button>
       <button class="tab-btn" data-tab="johto" type="button"><span class="tab-icon">🥇</span><span class="tab-label">ジョウト</span></button>
       <button class="tab-btn" data-tab="kanto" type="button"><span class="tab-icon">🥈</span><span class="tab-label">カントー</span></button>
@@ -857,30 +858,6 @@
             ・街に着いたら、まずポケセンで回復＆<strong>レポート（セーブ）</strong>！<br />
             ・迷ったら「ポケギア → マップ」か、街の人に話しかけよう
           </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>🗺️ 迷わない！初心者用かんたん冒険チャート（ジョウト編）</h2>
-        <p class="muted">まずはこの順番どおりに進めばOK。くわしいチェックリストは「ジョウト」タブでも付けられるよ！</p>
-        <div class="table-scroll">
-          <table class="info-table">
-            <thead>
-              <tr><th>順</th><th>行く場所・やること</th><th>ひとことメモ</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>0</strong></td><td><strong>ワカバタウン</strong><br />ウツギはかせの研究所へ</td><td>最初の1匹（チコリータ／ヒノアラシ／ワニノコ）をもらう！</td></tr>
-              <tr><td><strong>1</strong></td><td><strong>ヨシノシティ → 30ばんどうろ</strong><br />ポケモンじいさんの家 → ワカバへ戻る</td><td>戻る途中でライバル戦。<strong>モンスターボール</strong>をもらったら捕獲スタート！</td></tr>
-              <tr><td><strong>2</strong></td><td><strong>キキョウシティ</strong><br />マダツボミのとう → <strong>1個目のジム</strong></td><td>ジムは「ひこう」タイプ。<strong>メリープ</strong>などを捕まえておくと安心。</td></tr>
-              <tr><td><strong>3</strong></td><td><strong>32ばんどうろ → つながりのどうくつ → ヒワダタウン</strong><br />ヤドンのいど → <strong>2個目のジム</strong></td><td>ジムは「むし」タイプ。ヒノアラシやひこう技が有利！</td></tr>
-              <tr><td><strong>4</strong></td><td><strong>ウバメのもり → コガネシティ</strong><br /><strong>3個目のジム</strong></td><td>大きな街！<strong>デパート5F</strong>でせいかく変更が無料。ジムのミルタンクに注意。</td></tr>
-              <tr><td><strong>5</strong></td><td><strong>35ばんどうろ → しぜんこうえん → エンジュシティ</strong><br />やけたとう → <strong>4個目のジム</strong></td><td>ジムは「ゴースト」タイプ。ノーマル技が効かないので別のタイプで攻めよう！</td></tr>
-              <tr><td><strong>6</strong></td><td><strong>5〜7個目のジム（好きな順番でOK！）</strong><br />・タンバ（かくとう）<br />・アサギ（はがね）<br />・チョウジ（こおり）</td><td>まずアサギのとうだいでミカンと話す → 海を渡ってタンバのくすりやで<strong>「ひでんのくすり」</strong>をもらう → とうだいに届けるとアサギジムに挑戦できるよ！</td></tr>
-              <tr><td><strong>7</strong></td><td><strong>コガネシティのラジオ塔</strong><br />ロケット団のイベントをクリア</td><td>7個目のバッジを取るとウツギはかせから電話が来るよ。</td></tr>
-              <tr><td><strong>8</strong></td><td><strong>フスベシティ</strong><br /><strong>8個目のジム</strong> → りゅうのあな</td><td>ジムは「ドラゴン」タイプ。こおり・フェアリー・ドラゴン技が効果ばつぐん！</td></tr>
-              <tr><td><strong>9</strong></td><td><strong>ワカバタウン → チャンピオンロード → ポケモンリーグ</strong></td><td>四天王＆チャンピオンに勝ったら<strong>殿堂入り</strong>！クリア後はカントー地方へ冒険が続くよ！</td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
 
@@ -967,6 +944,262 @@
           <li><strong>コガネデパート5F</strong>で「せいかく」を無料で何度でも変更できます。</li>
           <li><strong>技のまちがいも大丈夫</strong>：手持ちの「そのほか」→「わすれる／おもいだす」でいつでも調整できます。</li>
         </ul>
+      </div>
+      <div class="card">
+        <h2>🗺️ 冒険チャートは専用ページにあるよ！</h2>
+        <p class="muted">街と街のあいだの道路・水道・洞窟で出てくるおすすめポケモン付きの詳細チャートを別タブにまとめました。</p>
+        <div class="btn-row">
+          <button type="button" class="action-btn primary" id="jumpChartBtn">🗺️ 初心者チャートを開く</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED BEGINNER DETAILED CHART -->
+    <section class="panel" id="panel-chart">
+      <div class="card">
+        <h2>🗺️ 初心者用 詳しい冒険チャート（おすすめポケモン付き）</h2>
+        <p>ジョウト地方のスタートから殿堂入りまで、<strong>街と街のあいだ（道路・水道・洞窟・森）で出会えるおすすめポケモン</strong>をすべてまとめました！<br />
+        <span class="muted">※出現する時間帯・レベルは実際のゲームデータ準拠です。昼・夜を変えたいときは「せってい → じかんたい」を使ってね！（記号：昼＝ひる／夜＝よる／波＝なみのり／釣＝つり／岩＝いわくだき・ずつき）</span></p>
+      </div>
+
+      <div class="card">
+        <h2>🌟 序盤：ワカバタウン 〜 キキョウジム（1個目）</h2>
+        <div class="table-scroll">
+          <table class="info-table">
+            <thead><tr><th>区間・イベント</th><th>やること＆攻略のヒント</th><th>おすすめ野生ポケモン</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>ワカバタウン</strong></td>
+                <td>ウツギはかせの研究所で<strong>最初の1匹</strong>（チコリータ／ヒノアラシ／ワニノコ）をもらう。</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>29ばんどうろ</strong><br /><span class="muted">ワカバ→ヨシノ</span></td>
+                <td>まずは道なりに進むだけ。まだボールは持っていないので素通りでOK。</td>
+                <td>・<strong>ポッポ</strong>（昼Lv2-3／ひこう）<br />・<strong>ホーホー</strong>（昼夜Lv2-3／ひこう）<br />・<strong>ハネッコ</strong>（昼Lv2-3／くさ）</td>
+              </tr>
+              <tr>
+                <td><strong>ヨシノシティ → 30ばんどうろ</strong></td>
+                <td>ポケモンじいさんの家でイベント → ワカバへ戻る途中で<strong>ライバル戦</strong>！戻ると<strong>モンスターボール</strong>をもらえて捕獲解禁！</td>
+                <td>・<strong>キャタピー</strong>（昼Lv3-4／むし）<br />・<strong>ニョロモ</strong>（夜Lv4, 釣Lv10-40／みず）</td>
+              </tr>
+              <tr>
+                <td><strong>31ばんどうろ</strong><br /><span class="muted">ヨシノ→キキョウ</span></td>
+                <td>キキョウの「ひこうジム」対策に、ここで<strong>メリープ</strong>か<strong>ピチュー</strong>を捕まえておくと超ラク！</td>
+                <td>・<strong>メリープ</strong>（昼Lv5／でんき）<br />・<strong>ピチュー</strong>（昼Lv5／でんき）<br />・<strong>ゴース</strong>（夜Lv4-5／ゴースト）<br />・<strong>マダツボミ</strong>（昼夜Lv4-5／くさ）</td>
+              </tr>
+              <tr>
+                <td><strong>くらやみのほらあな</strong><br /><span class="muted">31ばんどうろ脇</span></td>
+                <td>寄り道スポット！なんと最初から<strong>ヨーギラス</strong>や<strong>ヒメグマ</strong>が出る超お得ゾーン。</td>
+                <td>・<strong>ヨーギラス</strong>（昼Lv2-4／いわ・じめん）<br />・<strong>ヒメグマ</strong>（昼Lv2／ノーマル）<br />・<strong>イシツブテ</strong>（昼夜Lv3-33／いわ・じめん）</td>
+              </tr>
+              <tr>
+                <td><strong>マダツボミのとう</strong><br /><span class="muted">キキョウシティ内</span></td>
+                <td>上の階のちょうろうを倒して<strong>ひでんマシン「フラッシュ」</strong>を入手。</td>
+                <td>・<strong>ゴース</strong>（昼夜Lv4-6／ゴースト）<br />・<strong>コラッタ</strong>（昼夜Lv3-6／ノーマル）</td>
+              </tr>
+              <tr>
+                <td><strong>キキョウジム（1個目）</strong><br /><span class="muted">ハヤト・ひこう</span></td>
+                <td>弱点は<strong>でんき・いわ・こおり</strong>。メリープやイシツブテがいれば安心！クリア後ポケセンで<strong>タマゴ</strong>をもらおう。</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🌿 序盤〜中盤：ヒワダジム（2個目）〜 コガネジム（3個目）</h2>
+        <div class="table-scroll">
+          <table class="info-table">
+            <thead><tr><th>区間・イベント</th><th>やること＆攻略のヒント</th><th>おすすめ野生ポケモン</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>アルフのいせき</strong><br /><span class="muted">32ばんどうろ脇</span></td>
+                <td>パズルを解くとアンノーンが出る寄り道スポット。</td>
+                <td>・<strong>ネイティ</strong>（昼夜Lv4-6／エスパー）<br />・<strong>アンノーン</strong>（昼夜Lv4-6／エスパー）<br />・<strong>ウパー</strong>（夜Lv4-6／みず・じめん）</td>
+              </tr>
+              <tr>
+                <td><strong>32ばんどうろ</strong><br /><span class="muted">キキョウ→洞窟</span></td>
+                <td>ポケセンがあるので回復＆セーブしよう。メリープを逃していたらここでも出るよ！</td>
+                <td>・<strong>メリープ</strong>（昼夜Lv5-7／でんき）<br />・<strong>ウパー</strong>（昼夜Lv5-7／みず・じめん）<br />・<strong>マダツボミ</strong>（昼Lv7／くさ）</td>
+              </tr>
+              <tr>
+                <td><strong>つながりのどうくつ</strong><br /><span class="muted">32→33ばんどうろ</span></td>
+                <td>暗くはないけど広め。<strong>マリル（フェアリー追加）</strong>や<strong>カラカラ</strong>など頼れる子がたくさん！</td>
+                <td>・<strong>イシツブテ</strong>（昼Lv8-9／いわ・じめん）<br />・<strong>カラカラ</strong>（昼Lv8-22／じめん）<br />・<strong>マリル</strong>（昼Lv8-9／みず・フェアリー）<br />・<strong>イワーク</strong>（昼Lv8-22／いわ・じめん）<br />・<strong>チョンチー</strong>（釣Lv20-40／みず・でんき）</td>
+              </tr>
+              <tr>
+                <td><strong>33ばんどうろ</strong><br /><span class="muted">洞窟→ヒワダ</span></td>
+                <td>雨の降る短い道路。ノーマル・いわ対策に<strong>ワンリキー</strong>が便利。</td>
+                <td>・<strong>ワンリキー</strong>（昼夜Lv8-9／かくとう）<br />・<strong>オニスズメ</strong>（昼Lv8-9／ひこう）</td>
+              </tr>
+              <tr>
+                <td><strong>ヤドンのいど</strong><br /><span class="muted">ヒワダタウン</span></td>
+                <td>ガンテツと会話 → ロケット団を追い払うとジムに挑戦できるよ！</td>
+                <td>・<strong>ヤドン</strong>（昼Lv6-23／みず・エスパー）<br />・<strong>ズバット</strong>（昼Lv5-23／どく・ひこう）</td>
+              </tr>
+              <tr>
+                <td><strong>ヒワダジム（2個目）</strong><br /><span class="muted">ツクシ・むし</span></td>
+                <td>弱点は<strong>ほのお・ひこう・いわ</strong>。ヒノアラシ・ポッポ・イシツブテが大活躍！クリア後、町を出るときに<strong>ライバル戦</strong>。</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>ウバメのもり</strong><br /><span class="muted">ヒワダ→34ばんどうろ</span></td>
+                <td>カモネギを捕まえるイベントをこなして<strong>ひでんマシン「いあいぎり」</strong>入手。</td>
+                <td>・<strong>ナゾノクサ</strong>（昼夜Lv12-13／くさ・どく）<br />・<strong>コダック</strong>（夜Lv13, 波Lv10-19／みず）<br />・<strong>ニョロモ</strong>（釣Lv10-40／みず）</td>
+              </tr>
+              <tr>
+                <td><strong>34ばんどうろ</strong><br /><span class="muted">森→コガネシティ</span></td>
+                <td><strong>そだてや</strong>がある道路。<strong>ケーシィ</strong>は強いけど1ターン目で逃げるので注意（ねむりやボール即投げ！）。</td>
+                <td>・<strong>ケーシィ</strong>（昼夜Lv13-14／エスパー）<br />・<strong>マンキー</strong>（昼Lv14／かくとう）<br />・<strong>ブルー</strong>（昼夜Lv13-14／フェアリー）<br />・<strong>プリン</strong>（昼夜Lv14／ノーマル・フェアリー）<br />・<strong>ヒトデマン</strong>（釣Lv20-40／みず）</td>
+              </tr>
+              <tr>
+                <td><strong>コガネシティ ＆ 3個目ジム</strong><br /><span class="muted">アカネ・ノーマル</span></td>
+                <td>大きな街！<strong>デパート5Fでせいかく変更が無料</strong>＆じてんしゃ屋あり。ジムは「かくとう」が弱点。名物<strong>ミルタンク</strong>は「ころがる」に注意（いわ・ゴースト・かくとうで対策）。</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>👻 中盤：エンジュジム（4個目）</h2>
+        <div class="table-scroll">
+          <table class="info-table">
+            <thead><tr><th>区間・イベント</th><th>やること＆攻略のヒント</th><th>おすすめ野生ポケモン</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>35ばんどうろ</strong><br /><span class="muted">コガネ→しぜんこうえん</span></td>
+                <td><strong>ガーディ</strong>が昼も夜も出る神道路！ほのお枠がいないなら絶対おすすめ。</td>
+                <td>・<strong>ガーディ</strong>（昼夜Lv14-15／ほのお）<br />・<strong>ヤンヤンマ</strong>（昼夜Lv14-18／むし・ひこう）<br />・<strong>ケーシィ</strong>（昼夜Lv15／エスパー）</td>
+              </tr>
+              <tr>
+                <td><strong>しぜんこうえん</strong></td>
+                <td>毎日<strong>むしとりたいかい</strong>を開催！捕まえたむしポケモンは自動でパソコンへ送られて一番立派な子が審査されるよ。</td>
+                <td>・<strong>バタフリー</strong>（昼Lv16）などむしポケモン多数</td>
+              </tr>
+              <tr>
+                <td><strong>36ばんどうろ</strong><br /><span class="muted">公園→37ばんどうろ</span></td>
+                <td>道をふさぐ木にコガネのフラワーショップでもらった<strong>ゼニガメじょうろ</strong>を使うと、ウソッキー戦のあとに通れるよ！</td>
+                <td>・<strong>ガーディ</strong>（昼夜／ほのお）<br />・<strong>マダツボミ</strong>（くさ）</td>
+              </tr>
+              <tr>
+                <td><strong>37ばんどうろ → エンジュシティ</strong></td>
+                <td>37ばんどうろを抜けてエンジュへ。まず<strong>やけたとう</strong>でライバル戦＆伝説3匹（ライコウ・エンテイ・スイクン）を目覚めさせるとジムが開く。</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>エンジュジム（4個目）</strong><br /><span class="muted">マツバ・ゴースト</span></td>
+                <td>弱点は<strong>ゴースト・あく・エスパー</strong>（ゲンガー系はどく持ちなのでエスパーも◎）。<strong>ノーマル技は無効</strong>なので要注意！</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🌊 中盤〜後半：5〜7個目のジム（好きな順番でOK！）</h2>
+        <div class="table-scroll">
+          <table class="info-table">
+            <thead><tr><th>区間・イベント</th><th>やること＆攻略のヒント</th><th>おすすめ野生ポケモン</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>38・39ばんどうろ</strong><br /><span class="muted">エンジュ→アサギシティ</span></td>
+                <td>アサギに向かう途中で<strong>コイル</strong>・<strong>ポニータ</strong>・<strong>ケンタロス</strong>・<strong>ミルタンク</strong>が出現！どれも旅パーティで超強い。</td>
+                <td>・<strong>コイル</strong>（昼夜Lv20-21／でんき・はがね）<br />・<strong>ポニータ</strong>（昼Lv21／ほのお）<br />・<strong>ケンタロス</strong>（昼Lv21／ノーマル）<br />・<strong>ミルタンク</strong>（昼Lv21／ノーマル）<br />・<strong>ゴース</strong>（夜Lv18-21／ゴースト）</td>
+              </tr>
+              <tr>
+                <td><strong>アサギのとうだい</strong><br /><span class="muted">アサギシティ</span></td>
+                <td>最上階のミカンと話すと、病気のデンリュウのためにタンバで<strong>「ひでんのくすり」</strong>を取ってくる流れになるよ。</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>40・41ばんどうろ（水道）</strong><br /><span class="muted">アサギ→タンバシティ</span></td>
+                <td>「なみのり」で西へ進む海。<strong>タッツー</strong>・<strong>マンタイン</strong>・<strong>チョンチー</strong>が狙い目！</td>
+                <td>・<strong>タッツー</strong>（波Lv21-25／みず）<br />・<strong>マンタイン</strong>（波Lv22-26／みず・ひこう）<br />・<strong>チョンチー</strong>（釣Lv20／みず・でんき）<br />・<strong>ヒトデマン</strong>（釣Lv20-40／みず）</td>
+              </tr>
+              <tr>
+                <td><strong>タンバシティ ＆ ジム</strong><br /><span class="muted">シジマ・かくとう</span></td>
+                <td>くすりやで<strong>「ひでんのくすり」</strong>をもらおう！ジムは<strong>ひこう・エスパー・フェアリー</strong>が弱点。クリアすると外で<strong>そらをとぶ</strong>のひでんマシンを入手（5個目でメニュー解禁）。</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>アサギジム</strong><br /><span class="muted">ミカン・はがね</span></td>
+                <td>「ひでんのくすり」をとうだいに届けるとジムが開く！弱点は<strong>ほのお・かくとう・じめん</strong>。ガーディ／ヒノアラシ／イシツブテ／ウパーが有利。</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>42ばんどうろ ＆ スリバチやま</strong><br /><span class="muted">エンジュ→チョウジ</span></td>
+                <td>東へ進んだ先。<strong>グライガー</strong>や<strong>ヘラクロス（岩/木）</strong>、洞窟には<strong>サイホーン</strong>など強力ポケモン揃い！</td>
+                <td>・<strong>グライガー</strong>（昼夜Lv21／じめん・ひこう）<br />・<strong>ヘラクロス</strong>（岩Lv15／むし・かくとう）<br />・<strong>サイホーン</strong>（昼夜Lv21／じめん・いわ）<br />・<strong>ワンリキー</strong>（昼Lv21-28／かくとう）</td>
+              </tr>
+              <tr>
+                <td><strong>43ばんどうろ → いかりのみずうみ</strong><br /><span class="muted">チョウジの北</span></td>
+                <td>北の湖で<strong>あかいギャラドス</strong>のイベント → チョウジの<strong>ロケットだんアジト</strong>を攻略するとジムに挑戦できるよ！</td>
+                <td>・<strong>エアームド</strong>（昼夜Lv24／はがね・ひこう）<br />・<strong>キリンリキ</strong>（昼夜Lv22／ノーマル・エスパー）<br />・<strong>モココ</strong>（昼夜Lv23／でんき）<br />・<strong>ギャラドス</strong>（いかりのみずうみ）</td>
+              </tr>
+              <tr>
+                <td><strong>チョウジジム</strong><br /><span class="muted">ヤナギ・こおり</span></td>
+                <td>弱点は<strong>ほのお・かくとう・いわ・はがね</strong>。7個目のバッジを取るとウツギはかせから電話が来て、<strong>コガネのラジオ塔占拠イベント</strong>が始まるよ！</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🐉 終盤：ラジオ塔 〜 殿堂入り（四天王＆チャンピオン）</h2>
+        <div class="table-scroll">
+          <table class="info-table">
+            <thead><tr><th>区間・イベント</th><th>やること＆攻略のヒント</th><th>おすすめ野生ポケモン</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>コガネシティ：ラジオ塔</strong></td>
+                <td>ロケット団の幹部を全員倒して局長の事件を解決！終わったら東のフスベシティへ向かえるよ。</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>44ばんどうろ</strong><br /><span class="muted">チョウジ→こおりのぬけみち</span></td>
+                <td><strong>エレブー</strong>が野生で出る！でんき枠を補強したいならここがチャンス。</td>
+                <td>・<strong>エレブー</strong>（昼夜Lv36／でんき）<br />・<strong>ニョロゾ</strong>（夜Lv33-34, 波Lv28-32／みず）<br />・<strong>ヘラクロス</strong>（岩Lv20／むし・かくとう）</td>
+              </tr>
+              <tr>
+                <td><strong>こおりのぬけみち</strong><br /><span class="muted">44ばんどうろ→フスベ</span></td>
+                <td>滑る氷のパズル＆岩落としパズルがある洞窟。<strong>次のフスベジム（ドラゴン）対策にこおりポケモンを捕まえておこう！</strong></td>
+                <td>・<strong>ニューラ</strong>（昼夜Lv32-36／あく・こおり）<br />・<strong>ルージュラ</strong>（昼夜Lv32-36／こおり・エスパー）<br />・<strong>ウリムー</strong>（昼Lv21-36／こおり・じめん）<br />・<strong>デリバード</strong>（夜Lv21-36／こおり・ひこう）</td>
+              </tr>
+              <tr>
+                <td><strong>フスベジム（8個目）＆ りゅうのあな</strong><br /><span class="muted">イブキ・ドラゴン</span></td>
+                <td>弱点は<strong>こおり・フェアリー・ドラゴン</strong>。クリア後、後ろの<strong>りゅうのあな</strong>でイベントを済ませるとバッジがもらえる。ミニリュウも釣れるよ！</td>
+                <td>・<strong>ミニリュウ</strong>（波Lv10-19, 釣Lv20-40／ドラゴン）<br />・<strong>ハクリュー</strong>（釣Lv30-40／ドラゴン）<br />・<strong>タッツー</strong>（波Lv10-14／みず）</td>
+              </tr>
+              <tr>
+                <td><strong>45ばんどうろ（下り道）</strong><br /><span class="muted">フスベ→46ばんどうろ</span></td>
+                <td>ワカバタウンへ戻る近道！強いポケモンがたくさんいるのでレベル上げにもぴったり。</td>
+                <td>・<strong>エアームド</strong>（昼Lv37／はがね・ひこう）<br />・<strong>ドンファン</strong>（昼Lv34-35／じめん）<br />・<strong>リングマ</strong>（昼Lv35／ノーマル）<br />・<strong>グライガー</strong>（昼Lv31／じめん・ひこう）<br />・<strong>ミニリュウ</strong>（釣Lv10／ドラゴン）</td>
+              </tr>
+              <tr>
+                <td><strong>27ばんどうろ → 26ばんどうろ</strong><br /><span class="muted">ワカバ東→リーグ受付</span></td>
+                <td>ワカバのウツギはかせに報告 → 東へ「なみのり」。<strong>なんとカントー＆ジョウト御三家が草むらにLv5で出現！</strong></td>
+                <td>・27番：<strong>チコリータ</strong>(昼夜) / <strong>ヒノアラシ</strong>(昼) / <strong>ワニノコ</strong>(夜)<br />・26番：<strong>フシギダネ</strong>(昼夜) / <strong>ヒトカゲ</strong>(昼) / <strong>ゼニガメ</strong>(夜)<br />・ほか：<strong>ヤミカラス</strong>(夜)、<strong>ギャロップ</strong>、<strong>ヘラクロス</strong>(岩)</td>
+              </tr>
+              <tr>
+                <td><strong>チャンピオンロード</strong></td>
+                <td>ポケモンリーグ直前の洞窟。最終進化クラスの強い子が勢ぞろい！回復アイテムを多めに持っていこう。</td>
+                <td>・<strong>ハガネール</strong>（昼Lv45／はがね・じめん）<br />・<strong>サイドン</strong>（昼Lv42／じめん・いわ）<br />・<strong>ゴローニャ</strong>（昼Lv44／いわ・じめん）<br />・<strong>ドンファン</strong>（昼Lv43／じめん）<br />・<strong>ランターン</strong>（釣Lv40／みず・でんき）</td>
+              </tr>
+              <tr>
+                <td><strong>セキエイこうげん（ポケモンリーグ）</strong></td>
+                <td>四天王4人＋チャンピオンの<strong>ワタル（ドラゴン使い）</strong>に勝てば<strong>殿堂入り</strong>！こおり・でんき・いわ・フェアリー技があるとワタル戦がかなり楽になるよ。</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -1727,6 +1960,13 @@
         saveState(); renderAllProgress(); renderDex();
         showMsg("記録をリセットしました。");
       });
+
+      const jumpChartBtn = document.getElementById("jumpChartBtn");
+      if (jumpChartBtn) {
+        jumpChartBtn.addEventListener("click", () => {
+          document.querySelector('[data-tab="chart"]')?.click();
+        });
+      }
 
       const topBtn = document.getElementById("topBtn");
       window.addEventListener("scroll", () => {
