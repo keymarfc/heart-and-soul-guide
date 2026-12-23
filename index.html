@@ -1507,6 +1507,35 @@
         { id: "k_event_pichu", type: "event", title: "トキワのもり：ギザみみピチュー／ヤドンのしっぽ", desc: "クリア後の特別イベント回収。" }
       ];
 
+      const LEGEND_LOCS = {
+        144: "ふたごじま 最深部（25ばんどうろでガラルのすがたに変更可）",
+        145: "10ばんどうろ むじんはつでんしょ付近（25ばんどうろでガラルのすがたに変更可）",
+        146: "シロガネやま 洞窟内（25ばんどうろでガラルのすがたに変更可）",
+        150: "ハナダのどうくつ 最深部",
+        151: "さいはてのことう（クチバシティで「ふるびたかいず」→アサギの港）",
+        243: "ジョウト各地を徘徊（ポケギアのマップで位置確認）",
+        244: "ジョウト各地を徘徊（ポケギアのマップで位置確認）",
+        245: "ミナキイベント（25ばんどうろ等の固定出現）",
+        249: "うずまきじま 最深部（ぎんいろのはね）※倒しても殿堂入りで復活",
+        250: "スズのとう 最上階（にじいろのはね）※倒しても殿堂入りで復活",
+        251: "ウバメのもり ほこら（GSボール）",
+        380: "カントー徘徊 または みなみのことう（むげんのチケット）",
+        381: "カントー徘徊 または みなみのことう（むげんのチケット）",
+        382: "うもれたとう（クリア後イベント）",
+        383: "うもれたとう（クリア後イベント）",
+        384: "うもれたとう（カイオーガ・グラードン捕獲後）",
+        385: "おつきみやま（よる・クリア後イベント）※倒しても殿堂入りで復活",
+        386: "たんじょうのしま（オーロラチケット→アサギの港）",
+        486: "シントいせき／プレート収集クエスト（レジ系を先頭で挑戦）",
+        493: "シントいせき（てんかいのふえ＆全プレート収集後）",
+        785: "メレメレじま（アローラ拡張・クリア後クエスト）",
+        786: "アーカラじま（アローラ拡張・クリア後クエスト）",
+        787: "ウラウラのもり（アローラ拡張・クリア後クエスト）",
+        788: "ポニじま（アローラ拡張・クリア後クエスト）",
+        894: "シントいせき／プレート収集クエスト（クリア後）",
+        895: "シントいせき／プレート収集クエスト（クリア後）"
+      };
+
       const LEGEND_ITEMS = [
         { id: "l_lugia", title: "ルギア", desc: "📍 うずまきじま 最深部（ぎんいろのはねが必要）※倒しても殿堂入りで復活" },
         { id: "l_hooh", title: "ホウオウ", desc: "📍 スズのとう 最上階（にじいろのはねが必要）※倒しても殿堂入りで復活" },
@@ -1680,7 +1709,7 @@
           if (dexGen !== "all" && dexGen !== "fav" && String(p.g) !== dexGen) return false;
           if (tf && !p.t.includes(tf)) return false;
           if (q) {
-            const hay = (p.n + " " + p.ab.join(" ") + " " + p.e.join(" ") + " " + (p.w || []).join(" ") + " " + p.id).toLowerCase();
+            const hay = (p.n + " " + p.ab.join(" ") + " " + p.e.join(" ") + " " + (p.w || []).join(" ") + " " + (LEGEND_LOCS[p.id] || "") + " " + p.id).toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1733,6 +1762,7 @@
             : "";
 
           const locs = p.w || [];
+          const legLoc = LEGEND_LOCS[p.id];
           const hasMoreLocs = locs.length > 3;
           const locPreview = locs.slice(0, 3).join("<br>");
           const locAll = locs.join("<br>");
@@ -1742,7 +1772,12 @@
                 <div class="loc-body">${locPreview}</div>
                 ${hasMoreLocs ? `<button type="button" class="loc-toggle" data-expanded="0">すべて見る（他${locs.length - 3}か所）</button>` : ""}
               </div>`
-            : `<div class="poke-meta muted">📍 野生出現なし（進化・イベント・タマゴ・伝説など）</div>`;
+            : legLoc
+            ? `<div class="poke-locs">
+                <div class="poke-locs-title">🌟 特別・伝説の出現場所</div>
+                <div class="loc-body">${legLoc}</div>
+              </div>`
+            : `<div class="poke-meta muted">📍 野生出現なし（進化・イベント・タマゴなど）</div>`;
 
           card.innerHTML = `
             <div class="poke-head">
