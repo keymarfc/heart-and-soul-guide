@@ -528,6 +528,21 @@
       color: var(--teal);
       margin-bottom: 2px;
     }
+    .poke-evo-box {
+      background: var(--rose-soft);
+      border: 1px solid rgba(224, 92, 122, 0.28);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 11.8px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .poke-evo-title {
+      font-weight: 800;
+      font-size: 11.4px;
+      color: var(--rose);
+      margin-bottom: 2px;
+    }
     .loc-toggle {
       border: 0;
       background: transparent;
@@ -789,6 +804,128 @@
         right: 12px;
       }
     }
+
+    /* Distribution List */
+    .dist-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .dist-stat {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .dist-stat-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .dist-stat-lbl {
+      font-size: 11.2px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .dist-group-title {
+      font-size: 15px;
+      font-weight: 900;
+      margin: 16px 0 8px;
+      padding: 5px 10px;
+      border-left: 4px solid var(--teal);
+      background: var(--bg-soft);
+      border-radius: 0 8px 8px 0;
+    }
+    .dist-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 10px;
+    }
+    .dist-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .dist-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .dist-loc-name {
+      font-size: 14.5px;
+      font-weight: 900;
+    }
+    .dist-loc-count {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .dist-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .dist-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 11.8px;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .dist-chip:hover {
+      border-color: var(--teal);
+    }
+    .dist-chip-name {
+      font-weight: 800;
+    }
+    .dist-chip-lv {
+      font-size: 10.8px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .dist-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 5px;
+      color: #fff;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .dist-b-day { background: #e67e22; }
+    .dist-b-night { background: #4a55a2; }
+    .dist-b-both { background: #2d8f85; }
+    .dist-b-surf { background: #2e86de; }
+    .dist-b-fish { background: #16a085; }
+    .dist-b-rock { background: #8d6e63; }
+    .dist-b-leg { background: #c0392b; }
+    .dist-poke-locs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    @media (max-width: 640px) {
+      .dist-list { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -814,6 +951,7 @@
       <button class="tab-btn" data-tab="johto" type="button"><span class="tab-icon">🥇</span><span class="tab-label">ジョウト</span></button>
       <button class="tab-btn" data-tab="kanto" type="button"><span class="tab-icon">🥈</span><span class="tab-label">カントー</span></button>
       <button class="tab-btn" data-tab="dex" type="button"><span class="tab-icon">📘</span><span class="tab-label">図鑑</span></button>
+      <button class="tab-btn" data-tab="dist" type="button"><span class="tab-icon">📍</span><span class="tab-label">分布リスト</span></button>
       <button class="tab-btn" data-tab="evo" type="button"><span class="tab-icon">✨</span><span class="tab-label">進化・伝説</span></button>
       <button class="tab-btn" data-tab="tools" type="button"><span class="tab-icon">🧮</span><span class="tab-label">相性・メモ</span></button>
     </div>
@@ -1467,6 +1605,49 @@
       </div>
     </section>
 
+    <!-- FULL DISTRIBUTION LIST -->
+    <section class="panel" id="panel-dist">
+      <div class="card">
+        <h2>📍 ポケモン全分布リスト</h2>
+        <p class="muted">ゲーム内の全出現エリア（道路・町・ダンジョン・島）と野生／伝説・特別ポケモンの分布一覧。ポケモン名を押すと<strong>図鑑</strong>で詳しいステータスを開けるよ！</p>
+        <div class="dist-summary" id="distSummary"></div>
+        <div class="controls-row">
+          <button class="filter-btn active" data-dmode="area" type="button">🗺️ エリア別（場所→ポケモン）</button>
+          <button class="filter-btn" data-dmode="poke" type="button">🐾 ポケモン別（ポケモン→場所）</button>
+        </div>
+        <div class="controls-row">
+          <input type="text" class="search-input" id="distSearch" placeholder="エリア名・ポケモン名で検索（例：30ばん、ピカチュウ、シロガネ、アローラ）" />
+          <select class="select-input" id="distMethodFilter" aria-label="出現方法絞り込み">
+            <option value="">すべての出現方法</option>
+            <option value="昼">昼（ひる）</option>
+            <option value="夜">夜（よる）</option>
+            <option value="波">波（なみのり）</option>
+            <option value="釣">釣（つり）</option>
+            <option value="岩">岩（いわくだき）</option>
+          </select>
+        </div>
+        <div class="controls-row" id="distRegionRow">
+          <button class="filter-btn active" data-dregion="all" type="button">すべて</button>
+          <button class="filter-btn" data-dregion="johto" type="button">ジョウト</button>
+          <button class="filter-btn" data-dregion="kanto" type="button">カントー</button>
+          <button class="filter-btn" data-dregion="extra" type="button">拡張・特別</button>
+          <button class="filter-btn" data-dregion="legend" type="button">伝説・幻</button>
+          <span class="muted" id="distCount" style="margin-left:auto;"></span>
+        </div>
+        <div class="muted" style="font-size:11.8px; margin:-4px 0 8px;">
+          記号：
+          <span class="dist-badge dist-b-day">昼</span> ひる　
+          <span class="dist-badge dist-b-night">夜</span> よる　
+          <span class="dist-badge dist-b-both">昼夜</span> ひる・よる　
+          <span class="dist-badge dist-b-surf">波</span> なみのり　
+          <span class="dist-badge dist-b-fish">釣</span> つり　
+          <span class="dist-badge dist-b-rock">岩</span> いわくだき　
+          <span class="dist-badge dist-b-leg">伝説</span> 固定・徘徊・イベント
+        </div>
+        <div id="distContainer"></div>
+      </div>
+    </section>
+
     <!-- EVO & RARE -->
     <section class="panel" id="panel-evo">
       <div class="card">
@@ -1604,6 +1785,92 @@
         { id: "k_event_alola", type: "event", title: "アローラの島＆パルデアのケンタロス交換", desc: "メレメレじまの家で3種のすがたから1匹交換。" },
         { id: "k_event_pichu", type: "event", title: "トキワのもり：ギザみみピチュー／ヤドンのしっぽ", desc: "クリア後の特別イベント回収。" }
       ];
+
+      const SPECIAL_EVOS = {
+        25: ["ライチュウ（かみなりのいし）"],
+        30: ["ニドクイン（つきのいし）"],
+        33: ["ニドキング（つきのいし）"],
+        35: ["ピクシー（つきのいし）"],
+        37: ["キュウコン（ほのおのいし）"],
+        39: ["プクリン（つきのいし）"],
+        42: ["クロバット（なつき度が高い状態でLvUP）"],
+        44: ["ラフレシア（リーフのいし）", "キレイハナ（たいようのいし）"],
+        58: ["ウインディ（ほのおのいし）"],
+        61: ["ニョロボン（みずのいし）", "ニョロトノ（おうじゃのしるしを使う）"],
+        64: ["フーディン（Lv42・通信交換不要）"],
+        67: ["カイリキー（Lv38・通信交換不要）"],
+        70: ["ウツボット（リーフのいし）"],
+        75: ["ゴローニャ（Lv38・通信交換不要）"],
+        79: ["ヤドラン（Lv37）", "ヤドキング（おうじゃのしるしを使う）"],
+        82: ["ジバコイル（かみなりのいしを使う・じばの場所でLvUPでもOK）"],
+        90: ["パルシェン（みずのいし）"],
+        93: ["ゲンガー（Lv42・通信交換不要）"],
+        95: ["ハガネール（メタルコートを使う）"],
+        102: ["ナッシー（リーフのいし）"],
+        108: ["ベロベルト（「ころがる」を覚えてLvUP）"],
+        109: ["マタドガス（Lv35・ガラル姿は25ばんどうろで変更可）"],
+        112: ["ドサイドン（プロテクターを使う）"],
+        113: ["ハピナス（なつき度が高い状態でLvUP）"],
+        114: ["モジャンボ（「げんしのちから」を覚えてLvUP）"],
+        117: ["キングドラ（りゅうのウロコを使う）"],
+        120: ["スターミー（みずのいし）"],
+        123: ["ハッサム（メタルコートを使う）", "バサギリ（くろのきせきを使う）"],
+        125: ["エレキブル（エレキブースターを使う）"],
+        126: ["ブーバーン（マグマブースターを使う）"],
+        133: [
+          "サンダース（かみなりのいし）",
+          "シャワーズ（みずのいし）",
+          "ブースター（ほのおのいし）",
+          "エーフィ（なつき度が高い状態で昼LvUP）",
+          "ブラッキー（なつき度が高い状態で夜LvUP）",
+          "リーフィア（リーフのいし）",
+          "グレイシア（こおりのいし）",
+          "ニンフィア（ひかりのいし）"
+        ],
+        137: ["ポリゴン2（アップグレードを使う）"],
+        172: ["ピカチュウ（なつき度が高い状態でLvUP）"],
+        173: ["ピッピ（なつき度が高い状態でLvUP）"],
+        174: ["プリン（なつき度が高い状態でLvUP）"],
+        175: ["トゲチック（なつき度が高い状態でLvUP）"],
+        176: ["トゲキッス（ひかりのいしを使う）"],
+        190: ["エテボース（「ダブルアタック」を覚えてLvUP）"],
+        191: ["キマワリ（たいようのいし）"],
+        193: ["メガヤンマ（「げんしのちから」を覚えてLvUP）"],
+        198: ["ドンカラス（やみのいしを使う）"],
+        200: ["ムウマージ（やみのいしを使う）"],
+        207: ["グライオン（するどいキバを使う／持たせて夜LvUPでもOK）"],
+        215: ["マニューラ（するどいツメを使う／持たせて夜LvUPでもOK）"],
+        217: ["ガチグマ（ピートブロックを使う）"],
+        221: ["マンムー（「げんしのちから」を覚えてLvUP）"],
+        233: ["ポリゴンZ（あやしいパッチを使う）"],
+        234: ["アヤシシ（「バリアラッシュ」を使う／覚えてLvUP）"],
+        236: [
+          "サワムラー（Lv20：こうげき＞ぼうぎょ）",
+          "エビワラー（Lv20：ぼうぎょ＞こうげき）",
+          "カポエラー（Lv20：こうげき＝ぼうぎょ）"
+        ],
+        265: ["カラサリス／マユルド（Lv7・ランダム分岐）"],
+        271: ["ルンパッパ（みずのいし）"],
+        274: ["ダーテング（リーフのいし）"],
+        281: ["サーナイト（Lv30）", "エルレイド（♂にめざめいし）"],
+        290: ["テッカニン（Lv20）", "ヌケニン（進化時に手持ちの空き＋モンスターボール）"],
+        298: ["マリル（なつき度が高い状態でLvUP）"],
+        299: ["ダイノーズ（かみなりのいしを使う・じばの場所でLvUPでもOK）"],
+        300: ["エネコロロ（つきのいし）"],
+        315: ["ロズレイド（ひかりのいしを使う）"],
+        349: ["ミロカロス（ポロック等で「うつくしさ」を上げてLvUP）"],
+        356: ["ヨノワール（れいかいのぬのを使う）"],
+        361: ["オニゴーリ（Lv42）", "ユキメノコ（♀にめざめいし）"],
+        366: ["ハンテール（しんかいのキバを使う）", "サクラビス（しんかいのウロコを使う）"],
+        406: ["ロゼリア（なつき度が高い状態で昼LvUP）"],
+        433: ["チリーン（なつき度が高い状態で夜LvUP）"],
+        438: ["ウソッキー（「ものまね」を覚えてLvUP）"],
+        439: ["バリヤード（「ものまね」を覚えてLvUP）"],
+        440: ["ラッキー（「まんまるいし」を持たせて昼LvUP）"],
+        446: ["カビゴン（なつき度が高い状態でLvUP）"],
+        458: ["マンタイン（手持ちに「テッポウオ」がいる状態でLvUP）"],
+        979: ["ネギガナイト（ガラル：1回のバトルで急所に3回当てる）"]
+      };
 
       const LEGEND_LOCS = {
         144: "ふたごじま 最深部（25ばんどうろでガラルのすがたに変更可）",
@@ -1807,7 +2074,8 @@
           if (dexGen !== "all" && dexGen !== "fav" && String(p.g) !== dexGen) return false;
           if (tf && !p.t.includes(tf)) return false;
           if (q) {
-            const hay = (p.n + " " + p.ab.join(" ") + " " + p.e.join(" ") + " " + (p.w || []).join(" ") + " " + (LEGEND_LOCS[p.id] || "") + " " + p.id).toLowerCase();
+            const specEvo = (SPECIAL_EVOS[p.id] || []).join(" ");
+            const hay = (p.n + " " + p.ab.join(" ") + " " + p.e.join(" ") + " " + specEvo + " " + (p.w || []).join(" ") + " " + (LEGEND_LOCS[p.id] || "") + " " + p.id).toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1855,7 +2123,13 @@
             </div>`;
           }).join("");
 
-          const evoHtml = p.e.length
+          const specEvos = SPECIAL_EVOS[p.id];
+          const evoHtml = specEvos
+            ? `<div class="poke-evo-box">
+                <div class="poke-evo-title">✨ 進化条件（特殊）</div>
+                <div>${specEvos.join("<br>")}</div>
+              </div>`
+            : p.e.length
             ? `<div class="poke-meta"><strong>進化先：</strong>${p.e.join(" / ")}</div>`
             : "";
 
@@ -1923,6 +2197,277 @@
         } else {
           moreBtn.style.display = "none";
         }
+      }
+
+      // Distribution List (computed directly from DEX_DATA + LEGEND_LOCS)
+      let distMode = "area";
+      let distRegion = "all";
+
+      function parseEncounter(raw) {
+        const m = raw.match(/^([^\(]+)\((.+)\)$/);
+        if (!m) return { loc: raw.trim(), method: "", lv: "" };
+        const loc = m[1].trim();
+        const inner = m[2].trim();
+        const lm = inner.match(/^([^L]*?)(Lv.+)?$/);
+        const method = lm ? lm[1].trim() : inner;
+        const lv = lm && lm[2] ? lm[2].trim() : "";
+        return { loc, method, lv };
+      }
+
+      function classifyLocation(loc) {
+        const extraKeys = ["49ばんどうろ", "50ばんどうろ", "メレメレ", "アーカラ", "ウラウラ", "ポニ", "ラナキラ", "シント", "ゆきのどうくつ"];
+        if (extraKeys.some(k => loc.includes(k))) return "extra";
+        const routeM = loc.match(/^(\d+)ばんどうろ$/);
+        if (routeM) {
+          const num = Number(routeM[1]);
+          if (num >= 1 && num <= 28) return "kanto";
+          if (num >= 29 && num <= 48) return "johto";
+          return "extra";
+        }
+        const kantoNames = [
+          "マサラタウン", "トキワシティ", "ニビシティ", "ハナダシティ", "クチバシティ",
+          "シオンタウン", "タマムシシティ", "セキチクシティ", "ヤマブキシティ", "グレンじま",
+          "トキワのもり", "おつきみやま", "ディグダのあな", "イワヤマトンネル",
+          "ふたごじま", "ハナダのどうくつ", "チャンピオンロード", "さいはてのことう"
+        ];
+        if (kantoNames.includes(loc)) return "kanto";
+        return "johto";
+      }
+
+      function locSortKey(loc) {
+        const routeM = loc.match(/^(\d+)ばんどうろ$/);
+        if (routeM) return [0, Number(routeM[1]), loc];
+        return [1, 0, loc];
+      }
+
+      function methodBadgeHtml(method) {
+        if (!method) return "";
+        if (method === "昼夜") return `<span class="dist-badge dist-b-both">昼夜</span>`;
+        if (method === "昼") return `<span class="dist-badge dist-b-day">昼</span>`;
+        if (method === "夜") return `<span class="dist-badge dist-b-night">夜</span>`;
+        if (method === "波") return `<span class="dist-badge dist-b-surf">波</span>`;
+        if (method === "釣") return `<span class="dist-badge dist-b-fish">釣</span>`;
+        if (method === "岩") return `<span class="dist-badge dist-b-rock">岩</span>`;
+        return `<span class="dist-badge dist-b-both">${method}</span>`;
+      }
+
+      function methodMatches(method, filter) {
+        if (!filter) return true;
+        if (filter === "昼") return method.includes("昼");
+        if (filter === "夜") return method.includes("夜");
+        return method.includes(filter);
+      }
+
+      function buildDistributionData() {
+        const areaMap = new Map();
+        const pokeRows = [];
+        for (const p of DEX_DATA) {
+          const parsed = (p.w || []).map(parseEncounter);
+          for (const e of parsed) {
+            if (!areaMap.has(e.loc)) {
+              areaMap.set(e.loc, { loc: e.loc, region: classifyLocation(e.loc), entries: [] });
+            }
+            areaMap.get(e.loc).entries.push({ id: p.id, name: p.n, method: e.method, lv: e.lv });
+          }
+          const legDesc = LEGEND_LOCS[p.id] || "";
+          if (parsed.length || legDesc) {
+            pokeRows.push({ id: p.id, name: p.n, g: p.g, encs: parsed, legDesc });
+          }
+        }
+        const areas = Array.from(areaMap.values());
+        areas.sort((a, b) => {
+          const ka = locSortKey(a.loc);
+          const kb = locSortKey(b.loc);
+          return ka[0] - kb[0] || ka[1] - kb[1] || a.loc.localeCompare(b.loc, "ja");
+        });
+        for (const a of areas) {
+          a.entries.sort((x, y) => x.id - y.id);
+        }
+        const legends = DEX_DATA
+          .filter(p => LEGEND_LOCS[p.id])
+          .map(p => ({ id: p.id, name: p.n, desc: LEGEND_LOCS[p.id] }))
+          .sort((a, b) => a.id - b.id);
+        return { areas, pokeRows, legends };
+      }
+
+      const DIST_DATA = buildDistributionData();
+
+      function jumpToDex(name) {
+        const input = document.getElementById("dexSearch");
+        if (input) input.value = name;
+        dexGen = "all";
+        dexLimit = 48;
+        document.querySelectorAll("[data-gen]").forEach(b => b.classList.toggle("active", b.dataset.gen === "all"));
+        document.getElementById("dexTypeFilter").value = "";
+        renderDex();
+        document.querySelector('[data-tab="dex"]')?.click();
+      }
+
+      function renderDistSummary() {
+        const sumEl = document.getElementById("distSummary");
+        if (!sumEl) return;
+        const wildCount = DEX_DATA.filter(p => (p.w || []).length > 0).length;
+        const noWildCount = DEX_DATA.length - wildCount - DIST_DATA.legends.length;
+        sumEl.innerHTML = `
+          <div class="dist-stat"><div class="dist-stat-num">${DIST_DATA.areas.length}</div><div class="dist-stat-lbl">出現エリア数</div></div>
+          <div class="dist-stat"><div class="dist-stat-num">${wildCount}</div><div class="dist-stat-lbl">野生出現あり</div></div>
+          <div class="dist-stat"><div class="dist-stat-num">${DIST_DATA.legends.length}</div><div class="dist-stat-lbl">伝説・幻（特別）</div></div>
+          <div class="dist-stat"><div class="dist-stat-num">${Math.max(0, noWildCount)}</div><div class="dist-stat-lbl">進化・タマゴ等</div></div>
+        `;
+      }
+
+      function renderDist() {
+        const container = document.getElementById("distContainer");
+        const countEl = document.getElementById("distCount");
+        const regionRow = document.getElementById("distRegionRow");
+        if (!container) return;
+
+        const q = document.getElementById("distSearch").value.trim().toLowerCase();
+        const mf = document.getElementById("distMethodFilter").value;
+        container.innerHTML = "";
+
+        if (distMode === "area") {
+          regionRow.querySelectorAll("[data-dregion]").forEach(b => b.style.display = "");
+          const groupMeta = [
+            { key: "johto", title: "🥇 ジョウト地方のエリア" },
+            { key: "kanto", title: "🥈 カントー地方のエリア" },
+            { key: "extra", title: "🏝️ 拡張・特別エリア（49・50ばん／アローラ／シント等）" }
+          ];
+          let shownAreas = 0;
+
+          if (distRegion !== "legend") {
+            for (const gm of groupMeta) {
+              if (distRegion !== "all" && distRegion !== gm.key) continue;
+              const matched = [];
+              for (const area of DIST_DATA.areas) {
+                if (area.region !== gm.key) continue;
+                const areaHit = q && area.loc.toLowerCase().includes(q);
+                const entries = area.entries.filter(e => {
+                  if (!methodMatches(e.method, mf)) return false;
+                  if (!q || areaHit) return true;
+                  return e.name.toLowerCase().includes(q) || String(e.id) === q;
+                });
+                if (entries.length) matched.push({ loc: area.loc, entries });
+              }
+              if (!matched.length) continue;
+              shownAreas += matched.length;
+
+              const h = document.createElement("div");
+              h.className = "dist-group-title";
+              h.textContent = `${gm.title}（${matched.length}か所）`;
+              container.appendChild(h);
+
+              const grid = document.createElement("div");
+              grid.className = "dist-list";
+              for (const a of matched) {
+                const card = document.createElement("div");
+                card.className = "dist-card";
+                const chipsHtml = a.entries.map(e => `
+                  <button type="button" class="dist-chip" data-jump="${e.name}" title="${e.name}を図鑑で見る">
+                    <span class="dist-chip-name">${e.name}</span>
+                    ${methodBadgeHtml(e.method)}
+                    ${e.lv ? `<span class="dist-chip-lv">${e.lv}</span>` : ""}
+                  </button>
+                `).join("");
+                card.innerHTML = `
+                  <div class="dist-head">
+                    <span class="dist-loc-name">${a.loc}</span>
+                    <span class="dist-loc-count">${a.entries.length}種</span>
+                  </div>
+                  <div class="dist-chips">${chipsHtml}</div>
+                `;
+                grid.appendChild(card);
+              }
+              container.appendChild(grid);
+            }
+          }
+
+          if ((distRegion === "all" || distRegion === "legend") && !mf) {
+            const matchedLeg = DIST_DATA.legends.filter(l => {
+              if (!q) return true;
+              return l.name.toLowerCase().includes(q) || l.desc.toLowerCase().includes(q) || String(l.id) === q;
+            });
+            if (matchedLeg.length) {
+              const h = document.createElement("div");
+              h.className = "dist-group-title";
+              h.textContent = `🌟 伝説・幻・特別イベント（${matchedLeg.length}匹）`;
+              container.appendChild(h);
+
+              const grid = document.createElement("div");
+              grid.className = "dist-list";
+              for (const l of matchedLeg) {
+                const card = document.createElement("div");
+                card.className = "dist-card";
+                card.innerHTML = `
+                  <div class="dist-head">
+                    <button type="button" class="dist-chip" data-jump="${l.name}" style="padding:2px 7px;">
+                      <span class="dist-chip-name">No.${String(l.id).padStart(3, "0")} ${l.name}</span>
+                      <span class="dist-badge dist-b-leg">伝説</span>
+                    </button>
+                  </div>
+                  <div style="font-size:12.2px; color:var(--text-muted); line-height:1.45;">📍 ${l.desc}</div>
+                `;
+                grid.appendChild(card);
+              }
+              container.appendChild(grid);
+              shownAreas += matchedLeg.length;
+            }
+          }
+
+          countEl.textContent = distRegion === "legend" ? `${shownAreas} 匹` : `${shownAreas} エリア`;
+          if (!container.children.length) {
+            container.innerHTML = `<div class="muted">見つかりませんでした。検索や絞り込みを変えてみてね。</div>`;
+          }
+        } else {
+          // Pokemon -> Locations view
+          regionRow.querySelectorAll("[data-dregion]").forEach(b => b.style.display = "none");
+          const matched = [];
+          for (const row of DIST_DATA.pokeRows) {
+            const encs = row.encs.filter(e => methodMatches(e.method, mf));
+            if (mf && !encs.length) continue;
+            if (!mf && !encs.length && !row.legDesc) continue;
+            if (q) {
+              const nameHit = row.name.toLowerCase().includes(q) || String(row.id) === q;
+              const locHit = encs.some(e => e.loc.toLowerCase().includes(q));
+              const legHit = row.legDesc.toLowerCase().includes(q);
+              if (!nameHit && !locHit && !legHit) continue;
+            }
+            matched.push({ id: row.id, name: row.name, encs, legDesc: row.legDesc });
+          }
+          countEl.textContent = `${matched.length} 匹`;
+          if (!matched.length) {
+            container.innerHTML = `<div class="muted">見つかりませんでした。検索や絞り込みを変えてみてね。</div>`;
+            return;
+          }
+          const wrap = document.createElement("div");
+          wrap.className = "table-scroll";
+          const rowsHtml = matched.map(row => {
+            const locsHtml = row.encs.length
+              ? `<div class="dist-poke-locs">${row.encs.map(e => `
+                  <span class="dist-chip" style="cursor:default;">
+                    <span class="dist-chip-name">${e.loc}</span>
+                    ${methodBadgeHtml(e.method)}
+                    ${e.lv ? `<span class="dist-chip-lv">${e.lv}</span>` : ""}
+                  </span>`).join("")}</div>`
+              : `<span class="dist-badge dist-b-leg">伝説</span> <span style="font-size:12px;">${row.legDesc}</span>`;
+            return `<tr>
+              <td style="white-space:nowrap; font-variant-numeric:tabular-nums;">No.${String(row.id).padStart(3, "0")}</td>
+              <td style="white-space:nowrap;"><button type="button" class="dist-chip" data-jump="${row.name}"><span class="dist-chip-name">${row.name}</span></button></td>
+              <td>${locsHtml}</td>
+            </tr>`;
+          }).join("");
+          wrap.innerHTML = `
+            <table class="info-table">
+              <thead><tr><th>No.</th><th>ポケモン</th><th>出現場所（条件・レベル）</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          `;
+          container.appendChild(wrap);
+        }
+
+        container.querySelectorAll("[data-jump]").forEach(btn => {
+          btn.addEventListener("click", () => jumpToDex(btn.dataset.jump));
+        });
       }
 
       // Evo table
@@ -2031,6 +2576,25 @@
         });
       });
 
+      document.getElementById("distSearch").addEventListener("input", renderDist);
+      document.getElementById("distMethodFilter").addEventListener("change", renderDist);
+      document.querySelectorAll("[data-dmode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          distMode = btn.dataset.dmode;
+          document.querySelectorAll("[data-dmode]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderDist();
+        });
+      });
+      document.querySelectorAll("[data-dregion]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          distRegion = btn.dataset.dregion;
+          document.querySelectorAll("[data-dregion]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderDist();
+        });
+      });
+
       document.getElementById("evoSearch").addEventListener("input", renderEvoTable);
       document.querySelectorAll("[data-ecat]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2118,6 +2682,8 @@
       applyTheme();
       renderAllProgress();
       renderDex();
+      renderDistSummary();
+      renderDist();
       renderEvoTable();
       renderTypeGrid();
       renderMatchup();
